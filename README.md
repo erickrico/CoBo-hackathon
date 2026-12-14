@@ -2,7 +2,7 @@
 
 CoBo is a native iPhone and iPad point of sale for small businesses in Mexico. Import a Shopify catalog, sell from Caja or enter a quick amount, generate a CoDi QR through Pey, and track the payment result and sale.
 
-**Website and demo:** [www.cobo.run](https://www.cobo.run/) · **Judge instructions:** [Testing CoBo](docs/testing/judge-guide.md) · **Contact:** hey@erickri.co
+**Public source:** [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon) · **Website and demo:** [www.cobo.run](https://www.cobo.run/) · **Judge instructions:** [Testing CoBo](docs/testing/judge-guide.md) · **Contact:** hey@erickri.co
 
 ## Current state
 

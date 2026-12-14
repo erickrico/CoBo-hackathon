@@ -6,6 +6,9 @@
 
 - Sitio público y demostración: [www.cobo.run](https://www.cobo.run/).
 - Aplicación: iPhone/iPad mediante TestFlight. **El enlace público externo está pendiente de confirmación.** La revisión de Apple y la disponibilidad para testers externos son pasos distintos de subir el archivo.
+- Build 0.1.0 (2026121210): archivo aceptado por Apple; revisión beta externa y acceso público aún pendientes.
+- Código público: [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon).
+- Aviso de privacidad: [www.cobo.run/privacy](https://www.cobo.run/privacy).
 - El sitio muestra el producto y su demostración; no sustituye la instalación de la app.
 - Puedes crear/iniciar sesión con tu propia cuenta. Si se necesita una cuenta de revisión preparada, sus credenciales deben entregarse por un canal privado, nunca en este repositorio.
 
