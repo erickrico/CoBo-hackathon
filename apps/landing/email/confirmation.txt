@@ -1,0 +1,6 @@
+Confirma tu correo en CoBo
+
+Abre este enlace y pulsa «Confirmar correo»:
+https://ea027c46-9cfb-43c4-9ee2-aaf76eede6b1.frontends.volcano.run/confirm#confirmation_url={{.ConfirmationURL | urlquery}}
+
+Este paso no inicia sesión. Si no solicitaste este correo, puedes ignorarlo.

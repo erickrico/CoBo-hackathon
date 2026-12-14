@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>CoBo</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>COBOAPIBaseURL</key>
+	<string>$(COBO_API_BASE_URL)</string>
+	<key>COBOApplicationBaseURL</key>
+	<string>$(COBO_APPLICATION_BASE_URL)</string>
+	<key>COBOAppIdentifier</key>
+	<string>$(COBO_APP_ID)</string>
+	<key>COBOAuthEmailDelivery</key>
+	<string>$(COBO_AUTH_EMAIL_DELIVERY)</string>
+	<key>COBOAuthPasswordReset</key>
+	<string>$(COBO_AUTH_PASSWORD_RESET)</string>
+	<key>COBOBackendEnv</key>
+	<string>$(COBO_BACKEND_ENV)</string>
+	<key>COBOOAuthCallbackURL</key>
+	<string>$(COBO_OAUTH_CALLBACK_URL)</string>
+	<key>COBOOAuthProviders</key>
+	<string>$(COBO_OAUTH_PROVIDERS)</string>
+	<key>COBOServiceMode</key>
+	<string>$(COBO_SERVICE_MODE)</string>
+	<key>COBOVolcanoAnonKey</key>
+	<string>$(COBO_VOLCANO_ANON_KEY)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>CoBo usa la cámara para tomar la foto de tus productos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>CoBo usa tus fotos para la imagen de tus productos.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Inter-Regular.ttf</string>
+		<string>Inter-Medium.ttf</string>
+		<string>Inter-SemiBold.ttf</string>
+		<string>Newsreader-WelcomeItalic.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,17 @@
+{
+  "name": "cobo-volcano",
+  "private": true,
+  "description": "CoBo backend: Volcano functions, migrations and tests. Functions ship from functions/ (native CommonJS).",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "gen:migrations": "node scripts/gen-migrations.js migrations",
+    "test": "node --test \"tests/backend/unit/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"tests/backend/integration/*.test.js\"",
+    "test:sql": "bash tests/sql/run.sh",
+    "test:pey": "node --test \"tests/pey/*.test.js\"",
+    "test:all": "npm test && npm run test:pey && npm run test:sql && npm run test:integration"
+  },
+  "devDependencies": {
+    "pg": "8.13.1"
+  }
+}

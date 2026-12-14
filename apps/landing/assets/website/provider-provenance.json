@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "device": "CoBo Website B QA — iPhone 17e, iOS 26.5",
+  "deviceId": "5A6FB477-9517-40BF-9948-D158D9410A50",
+  "resultBundle": "/tmp/cobo-provider-showcase-v3.xcresult",
+  "mode": "Isolated native DEMO fixture, no network/provider/payment operations",
+  "source": "Temporary /tmp/cobo-b2-native, ScreenshotScenario and DemoService fixture-only modifications; native view code unchanged",
+  "fixture": "Six provider-specific products with source identity, native model stock/prices/icons; import reports four of six; Shopify and Woo rendered independently",
+  "buildDylibSha256": "f234155b159a9a47db7272e622bd7a1386ed973c2876dc3243f554cd3bcffd16",
+  "productionScenarioUnchanged": true,
+  "initialAttempt": "First capture failed catalog assertions because initial fixture was not persisted; rejected screenshots remain in attachments, second capture exposed missing Shopify inventory identity; final uses attachments-v3 after isolated-store and inventory metadata fixes",
+  "files": [
+    {
+      "source": "/Users/developer/Downloads/CoBo provider showcase evidence/provider-woocommerce-catalog.png",
+      "output": "provider-woocommerce-catalog.webp",
+      "sourceSha256": "23b08f5bf27d8a553d31670e4af52668280a8291228e0bca77e7fac319ae1511",
+      "outputSha256": "c8d0162621ac86e19188ac2088b7fee3b3d51fd770241b621a66e65b19f69102",
+      "width": 1170,
+      "height": 2532,
+      "transform": "Lossless WebP at original resolution; decoded pixels identical",
+      "bytes": 63338
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo provider showcase evidence/provider-woocommerce-import.png",
+      "output": "provider-woocommerce-import.webp",
+      "sourceSha256": "291546dfc9a6b7a979ff48e30746bf764d62d0430a4ecfde5daa1958e04dec3a",
+      "outputSha256": "2194f38f88ac009838d0ed3810dc54bbea343a6b1d64aa21be285bba3ad06ef1",
+      "width": 1170,
+      "height": 2532,
+      "transform": "Lossless WebP at original resolution; decoded pixels identical",
+      "bytes": 44374
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo provider showcase evidence/provider-shopify-catalog.png",
+      "output": "provider-shopify-catalog.webp",
+      "sourceSha256": "ca94160d479e9336f554202c14f2ad4d1c679430d972459077037bc9af102578",
+      "outputSha256": "ea8c14c1245cde7aa4529b1368d7c2ce96f05a8baaa7e1bcb5ef7d0604300c27",
+      "width": 1170,
+      "height": 2532,
+      "transform": "Lossless WebP at original resolution; decoded pixels identical",
+      "bytes": 62846
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo provider showcase evidence/provider-shopify-import.png",
+      "output": "provider-shopify-import.webp",
+      "sourceSha256": "3c7863db833a2f17412512c54ac855d415167a712ad3988ed24e9f3297d21531",
+      "outputSha256": "96ecf5a2e1d4e473113048b3e458ee643518a3b3c3f61f2bb91db9c29f85b5ee",
+      "width": 1170,
+      "height": 2532,
+      "transform": "Lossless WebP at original resolution; decoded pixels identical",
+      "bytes": 41308
+    }
+  ]
+}

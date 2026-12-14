@@ -1,0 +1,19 @@
+// Pey SANDBOX candidate (no real money). PREPARED, NOT RUNNABLE: no isolated sandbox Volcano project or
+// publishable key exists yet, so preflight refuses this config until the operator creates the ignored file below.
+// Choose explicitly: scripts/testflight.py preflight|archive --config Config/release-sandbox.xcconfig --sandbox-backend
+// The ignored include (mode 0600, never committed) must set ONLY the sandbox project's values:
+//   COBO_API_BASE_URL = https:/$()/<sandbox API origin>
+//   COBO_VOLCANO_ANON_KEY = <sandbox project publishable anon key, ak-…>
+// Never point it at the cloud-demo (build/ui-verification) or pilot (build/pilot) project.
+#include "../build/sandbox/cloud.xcconfig"
+COBO_SERVICE_MODE = live
+// The app pins writes to a server reporting providerEnvironment=sandbox; any other environment blocks writes.
+COBO_BACKEND_ENV = sandbox
+// Build number: never set here. scripts/testflight.py appends it after App Store Connect preflight.
+DEVELOPMENT_TEAM = 8V8Z9ZQ725
+// Social sign-in off until the sandbox project has its own provider + webcredentials callback.
+COBO_OAUTH_PROVIDERS =
+COBO_OAUTH_CALLBACK_URL =
+// Off until the sandbox project's SMTP delivery is verified.
+COBO_AUTH_EMAIL_DELIVERY = off
+COBO_AUTH_PASSWORD_RESET = off

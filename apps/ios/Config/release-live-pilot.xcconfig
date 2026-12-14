@@ -1,0 +1,11 @@
+// The ignored include supplies the pilot Volcano auth URL and its publishable anon key.
+#include "../build/pilot/cloud.xcconfig"
+COBO_SERVICE_MODE = live
+COBO_BACKEND_ENV = live
+COBO_APPLICATION_BASE_URL = https:/$()/7jj5x9ggfi.execute-api.us-east-2.amazonaws.com/api
+// Build number: never set here. scripts/testflight.py appends it after App Store Connect preflight.
+DEVELOPMENT_TEAM = 8V8Z9ZQ725
+COBO_OAUTH_PROVIDERS = google
+COBO_OAUTH_CALLBACK_URL = https:/$()/72417802-6f15-4c1f-8608-b1c770ddb6d1.frontends.volcano.run/auth/callback
+COBO_AUTH_EMAIL_DELIVERY = on
+COBO_AUTH_PASSWORD_RESET = off

@@ -1,0 +1,560 @@
+{
+  "shopDomain": "ebuppe-mi.myshopify.com",
+  "currency": "MXN",
+  "taxable": false,
+  "tracked": true,
+  "publishedOnOnlineStore": false,
+  "source": "/Users/developer/orca/workspaces/pey-app/pipefish/apps/ios/CoBo/Services/DemoService.swift",
+  "sourceSha256": "08f2b30cf6659a54048733b520dab8cd861823427d607fe67ec350bd6aae7de0",
+  "publicReference": "https://chimchim.club/",
+  "syntheticStockTotal": 253,
+  "status": "imported_all_40_variants_verified",
+  "products": [
+    {
+      "fixtureIndex": 0,
+      "handle": "cobo-demo-chimchim-01",
+      "title": "Playera Raccoon Racing Club",
+      "productId": "gid://shopify/Product/15559416053854",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-01-01",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228428234846",
+          "inventoryItemId": null
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-01-02",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228428267614",
+          "inventoryItemId": null
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-01-03",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 10,
+          "variantId": "gid://shopify/ProductVariant/68228428300382",
+          "inventoryItemId": null
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-01-04",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 13,
+          "variantId": "gid://shopify/ProductVariant/68228428333150",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559416053854"
+    },
+    {
+      "fixtureIndex": 1,
+      "handle": "cobo-demo-chimchim-02",
+      "title": "Playera Tufty",
+      "productId": "gid://shopify/Product/15559416545374",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-02-01",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228429316190",
+          "inventoryItemId": null
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-02-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228429348958",
+          "inventoryItemId": null
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-02-03",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 10,
+          "variantId": "gid://shopify/ProductVariant/68228429381726",
+          "inventoryItemId": null
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-02-04",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 13,
+          "variantId": "gid://shopify/ProductVariant/68228429414494",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559416545374"
+    },
+    {
+      "fixtureIndex": 2,
+      "handle": "cobo-demo-chimchim-03",
+      "title": "Sobrecamisa El Porky’s",
+      "productId": "gid://shopify/Product/15559416709214",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-03-01",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228430430302",
+          "inventoryItemId": null
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-03-02",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228430463070",
+          "inventoryItemId": null
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-03-03",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 10,
+          "variantId": "gid://shopify/ProductVariant/68228430495838",
+          "inventoryItemId": null
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-03-04",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 13,
+          "variantId": "gid://shopify/ProductVariant/68228430528606",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559416709214"
+    },
+    {
+      "fixtureIndex": 3,
+      "handle": "cobo-demo-chimchim-04",
+      "title": "Playera Espadachín",
+      "productId": "gid://shopify/Product/15559416840286",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-04-01",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228430823518",
+          "inventoryItemId": null
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-04-02",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228430856286",
+          "inventoryItemId": null
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-04-03",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 10,
+          "variantId": "gid://shopify/ProductVariant/68228430889054",
+          "inventoryItemId": null
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-04-04",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 13,
+          "variantId": "gid://shopify/ProductVariant/68228430921822",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559416840286"
+    },
+    {
+      "fixtureIndex": 4,
+      "handle": "cobo-demo-chimchim-05",
+      "title": "Playera Rana Ranchera",
+      "productId": "gid://shopify/Product/15559416873054",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-05-01",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431118430",
+          "inventoryItemId": null
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-05-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228431151198",
+          "inventoryItemId": null
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-05-03",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 10,
+          "variantId": "gid://shopify/ProductVariant/68228431183966",
+          "inventoryItemId": null
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-05-04",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 13,
+          "variantId": "gid://shopify/ProductVariant/68228431216734",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559416873054"
+    },
+    {
+      "fixtureIndex": 5,
+      "handle": "cobo-demo-chimchim-06",
+      "title": "Café Morido",
+      "productId": "gid://shopify/Product/15559417004126",
+      "variants": [
+        {
+          "option": "Solo café",
+          "sku": "COBO-CHIM-06-01",
+          "priceMinor": 30000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431413342",
+          "inventoryItemId": null
+        },
+        {
+          "option": "Café + taza",
+          "sku": "COBO-CHIM-06-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "variantId": "gid://shopify/ProductVariant/68228431446110",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417004126"
+    },
+    {
+      "fixtureIndex": 6,
+      "handle": "cobo-demo-chimchim-07",
+      "title": "Print Espadachín",
+      "productId": "gid://shopify/Product/15559417036894",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-07-01",
+          "priceMinor": 35000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431478878",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417036894"
+    },
+    {
+      "fixtureIndex": 7,
+      "handle": "cobo-demo-chimchim-08",
+      "title": "Print Perro Kaiju",
+      "productId": "gid://shopify/Product/15559417135198",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-08-01",
+          "priceMinor": 35000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431642718",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417135198"
+    },
+    {
+      "fixtureIndex": 8,
+      "handle": "cobo-demo-chimchim-09",
+      "title": "Vaso Taxi Banana",
+      "productId": "gid://shopify/Product/15559417167966",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-09-01",
+          "priceMinor": 21000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431675486",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417167966"
+    },
+    {
+      "fixtureIndex": 9,
+      "handle": "cobo-demo-chimchim-10",
+      "title": "Bandana Taxi Banana",
+      "productId": "gid://shopify/Product/15559417200734",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-10-01",
+          "priceMinor": 64900,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431708254",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417200734"
+    },
+    {
+      "fixtureIndex": 10,
+      "handle": "cobo-demo-chimchim-11",
+      "title": "Llavero Taxi Banana",
+      "productId": "gid://shopify/Product/15559417233502",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-11-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228431741022",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417233502"
+    },
+    {
+      "fixtureIndex": 11,
+      "handle": "cobo-demo-chimchim-12",
+      "title": "Vaso Drunkzilla",
+      "productId": "gid://shopify/Product/15559417397342",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-12-01",
+          "priceMinor": 21000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432003166",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417397342"
+    },
+    {
+      "fixtureIndex": 12,
+      "handle": "cobo-demo-chimchim-13",
+      "title": "Koinobori Neon",
+      "productId": "gid://shopify/Product/15559417462878",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-13-01",
+          "priceMinor": 170000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432068702",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417462878"
+    },
+    {
+      "fixtureIndex": 13,
+      "handle": "cobo-demo-chimchim-14",
+      "title": "Koinobori Spooky",
+      "productId": "gid://shopify/Product/15559417659486",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-14-01",
+          "priceMinor": 170000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432396382",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417659486"
+    },
+    {
+      "fixtureIndex": 14,
+      "handle": "cobo-demo-chimchim-15",
+      "title": "Cuadro Hay un Fantasma",
+      "productId": "gid://shopify/Product/15559417757790",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-15-01",
+          "priceMinor": 280000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432625758",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417757790"
+    },
+    {
+      "fixtureIndex": 15,
+      "handle": "cobo-demo-chimchim-16",
+      "title": "Cuadro Frankensoft",
+      "productId": "gid://shopify/Product/15559417823326",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-16-01",
+          "priceMinor": 180000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432756830",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417823326"
+    },
+    {
+      "fixtureIndex": 16,
+      "handle": "cobo-demo-chimchim-17",
+      "title": "Cuadro Estambracula",
+      "productId": "gid://shopify/Product/15559417856094",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-17-01",
+          "priceMinor": 180000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432789598",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417856094"
+    },
+    {
+      "fixtureIndex": 17,
+      "handle": "cobo-demo-chimchim-18",
+      "title": "Llavero Tigre Pachón",
+      "productId": "gid://shopify/Product/15559417954398",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-18-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228432822366",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417954398"
+    },
+    {
+      "fixtureIndex": 18,
+      "handle": "cobo-demo-chimchim-19",
+      "title": "Llavero Drunkzilla",
+      "productId": "gid://shopify/Product/15559417987166",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-19-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433084510",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559417987166"
+    },
+    {
+      "fixtureIndex": 19,
+      "handle": "cobo-demo-chimchim-20",
+      "title": "Libreta Don Capi",
+      "productId": "gid://shopify/Product/15559418118238",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-20-01",
+          "priceMinor": 22900,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433313886",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559418118238"
+    },
+    {
+      "fixtureIndex": 20,
+      "handle": "cobo-demo-chimchim-21",
+      "title": "Sticker Don Capi",
+      "productId": "gid://shopify/Product/15559418151006",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-21-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433346654",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559418151006"
+    },
+    {
+      "fixtureIndex": 21,
+      "handle": "cobo-demo-chimchim-22",
+      "title": "Sticker Taxi Banana",
+      "productId": "gid://shopify/Product/15559418249310",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-22-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433477726",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559418249310"
+    },
+    {
+      "fixtureIndex": 22,
+      "handle": "cobo-demo-chimchim-23",
+      "title": "Taza Café Morido",
+      "productId": "gid://shopify/Product/15559418282078",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-23-01",
+          "priceMinor": 17000,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433510494",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559418282078"
+    },
+    {
+      "fixtureIndex": 23,
+      "handle": "cobo-demo-chimchim-24",
+      "title": "Sticker Raccoon Race",
+      "productId": "gid://shopify/Product/15559418347614",
+      "variants": [
+        {
+          "option": "Default Title",
+          "sku": "COBO-CHIM-24-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "variantId": "gid://shopify/ProductVariant/68228433641566",
+          "inventoryItemId": null
+        }
+      ],
+      "adminUrl": "https://admin.shopify.com/store/ebuppe-mi/products/15559418347614"
+    }
+  ],
+  "locationId": "gid://shopify/Location/87644045406",
+  "locationName": "Shop location",
+  "productCount": 24,
+  "variantCount": 40,
+  "verification": {
+    "method": "ordered bulk-editor IDs matched to 40 SKU rows; 22 multi-variant IDs independently corroborated by inventory links",
+    "pricesTaxTrackingStockVerified": true,
+    "corroboratedVariantLinks": 22,
+    "storefrontPasswordVerified": true
+  }
+}

@@ -1,0 +1,8 @@
+// Candidate 0.1.0 (3), cloud demo, EMAIL ONLY. Verified confirmation/resend; password reset remains unverified and OFF.
+// Non-secret values only. The public anon key + API settings come from the ignored local file below.
+#include? "../build/ui-verification/cloud.xcconfig"
+
+COBO_OAUTH_PROVIDERS =
+COBO_OAUTH_CALLBACK_URL =
+COBO_AUTH_EMAIL_DELIVERY = on
+COBO_AUTH_PASSWORD_RESET = off

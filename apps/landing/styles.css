@@ -1,0 +1,412 @@
+@font-face{font-family:InterPaper;src:url('/assets/website/Inter-Paper.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:NewsreaderPaper;src:url('/assets/website/Newsreader-PaperItalic.ttf') format('truetype');font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/Inter-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/Inter-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Newsreader;src:url('/assets/fonts/Newsreader-WelcomeItalic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+html{scroll-behavior:smooth;background:#080808;color-scheme:dark}
+body[data-cobo-website]{--canvas:#080808;--body:#c4c4cc;--caption:#b3b3ba;--accent:#8ea4ff;--line:#303034;margin:0;background:var(--canvas);color:#fff;font:400 18px/28px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[data-cobo-website] *,[data-cobo-website] *::before,[data-cobo-website] *::after{box-sizing:border-box}
+[data-cobo-website] :is(h1,h2,h3,p,figure){margin:0}
+[data-cobo-website] :is(a,button,summary){-webkit-tap-highlight-color:transparent}
+[data-cobo-website] a{color:inherit;text-decoration:none}
+[data-cobo-website] a:hover{color:var(--accent)}
+[data-cobo-website] :is(button,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+[data-cobo-website] [hidden]{display:none!important}
+[data-cobo-website] img{display:block;max-width:100%;object-fit:contain}
+[data-cobo-website] button{font:inherit;color:inherit;cursor:pointer}
+[data-cobo-website] .wrap{width:calc(100% - 128px);max-width:1312px;margin-inline:auto}
+[data-cobo-website] .section{padding-block:96px;position:relative;scroll-margin-top:112px}
+[data-cobo-website] .anchor-alias{position:absolute;top:0}
+[data-cobo-website] .skip-link{position:fixed;z-index:100;top:12px;left:16px;padding:12px 20px;background:#fff;color:#080808;translate:0 -160%}
+[data-cobo-website] .skip-link:focus{translate:0}
+[data-cobo-website] .site-header{position:sticky;top:0;z-index:50;background:rgb(8 8 8 / 92%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #292929;font-family:InterPaper,Inter,sans-serif}
+[data-cobo-website] .nav-inner{height:87px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+[data-cobo-website] .wordmark{font:italic 400 36px/44px Newsreader,Georgia,serif}
+[data-cobo-website] nav{display:flex;align-items:center;gap:32px;font-size:15px;line-height:18px}
+[data-cobo-website] .explore{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #666;border-radius:28px;padding:12px 20px}
+[data-cobo-website] .hero{font-family:InterPaper,Inter,sans-serif;padding-block:64px 40px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+[data-cobo-website] h1{font-size:clamp(80px,10vw,144px);font-weight:600;line-height:calc(136 / 144);letter-spacing:-.07em}
+[data-cobo-website] h1 em{font-family:NewsreaderPaper,Newsreader,Georgia,serif;font-weight:400;color:var(--accent)}
+[data-cobo-website] .hero-intro{max-width:640px;font-size:22px;line-height:32px;color:#c4c4c7}
+[data-cobo-website] .hero> :is(h1,p){width:calc(100% - 128px)}
+/* The background owns the full row; only the foreground follows the content wrap. */
+[data-cobo-website] .hero-visual{position:relative;width:100%;isolation:isolate}
+[data-cobo-website] .hero-background{position:absolute;inset:0;overflow:clip;z-index:-1;pointer-events:none}
+[data-cobo-website] .hero-stage{position:relative;height:490px;isolation:isolate}
+[data-cobo-website] .hero-dots,[data-cobo-website] [data-cobo-shader]{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+[data-cobo-website] .hero-dots img{width:100%;height:100%;object-fit:fill}
+[data-cobo-website] [data-cobo-shader]{opacity:.18;mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent)}
+[data-cobo-website] [data-cobo-shader][data-motion=reduced]{opacity:0}
+[data-cobo-website] .hero-stage>.capture{position:absolute;border:1px solid #343434;border-radius:18px;transform-origin:top left}
+[data-cobo-website] .hero-cart{width:210px;height:454px;left:35.366%;top:12px;rotate:-4deg}
+[data-cobo-website] .hero-receipt{width:194px;height:420px;left:53.658%;top:38px;rotate:5deg}
+[data-cobo-website] .hero-shopify{position:absolute;left:13.72%;top:160px;width:190px;height:54px}
+[data-cobo-website] .hero-woo{position:absolute;right:9.91%;top:264px;width:180px;height:47px}
+[data-cobo-website] .hero-codi{position:absolute;right:12.195%;top:80px;width:116px;height:112px}
+[data-cobo-website] figcaption{font-size:12px;line-height:19px;color:var(--caption);text-align:center}
+[data-cobo-website] .hero-stage figcaption{line-height:18px;position:absolute;bottom:0;left:0;right:0}
+[data-cobo-website] .pilot{font-size:13px;line-height:20px;color:var(--caption)}
+[data-cobo-website] h2{font-size:76px;line-height:78px;font-weight:600;letter-spacing:-.055em}
+[data-cobo-website] h3{font-size:30px;line-height:35px;font-weight:400;letter-spacing:-.035em}
+[data-cobo-website] .accent{color:var(--accent)}
+[data-cobo-website] .two-column{display:grid;grid-template-columns:minmax(0,570fr) minmax(0,662fr);gap:clamp(32px,5.55vw,80px);align-items:center}
+[data-cobo-website] .copy{display:flex;flex-direction:column;gap:24px;min-width:0}
+[data-cobo-website] .copy p{color:var(--body)}
+[data-cobo-website] .copy .support{font-size:16px;line-height:26px}
+[data-cobo-website] .copy .muted{color:var(--caption)}
+[data-cobo-website] .capture{height:auto;border-radius:16px;object-fit:contain}
+[data-cobo-website] .screenshot-card{border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+[data-cobo-website] .segments{display:flex;gap:6px;padding:6px;border-radius:99px;background:#252525;max-width:100%;min-width:0}
+[data-cobo-website] .segments button{flex:1 1 0;min-width:0;min-height:52px;display:flex;align-items:center;justify-content:center;padding:14px 10px;border:0;border-radius:inherit;background:transparent;font-size:16px;line-height:20px}
+[data-cobo-website] .segments button[aria-selected=true]{background:#2447c9}
+[data-cobo-website] .segments button img{pointer-events:none}
+[data-cobo-website] .charge-section{border-top:1px solid #292929;padding-block:80px}
+[data-cobo-website] .charge-group{position:relative}
+[data-cobo-website] .charge-group>.charge-segments{position:absolute;z-index:2;width:calc((100% - clamp(32px,5.55vw,80px)) * .46266);max-width:520px;left:0;top:calc(50% + 101px)}
+[data-cobo-website] .charge-copy{padding-bottom:100px}
+[data-cobo-website] .charge-copy h2{font-size:72px;line-height:74px;font-weight:400}
+[data-cobo-website] .charge-card{background:#111;padding-bottom:42px;gap:32px;overflow:clip}
+[data-cobo-website] .charge-montage{position:relative;width:220px;max-width:100%;height:496px}
+[data-cobo-website] .charge-montage img{width:220px;max-width:none;height:auto;transform-origin:top left}
+[data-cobo-website] .montage-left{position:absolute;left:0;top:0;translate:-207px 28px;rotate:-6deg}
+[data-cobo-website] .montage-right{position:absolute;left:0;top:0;translate:208px 18px;rotate:8deg}
+[data-cobo-website] .montage-main{position:relative}
+[data-cobo-website] .integration-section{background:#0c0c0d;padding-block:80px}
+[data-cobo-website] .integration-group{display:flex;flex-direction:column;gap:40px}
+[data-cobo-website] .integration-group>h2{font-weight:400}
+[data-cobo-website] .provider-segments{width:420px;height:68px}
+[data-cobo-website] .provider-segments .logo{width:100px;height:28px}
+[data-cobo-website] .provider-segments button[data-cobo-tab=woocommerce] .logo{width:68px}
+[data-cobo-website] .provider-panel{grid-template-columns:minmax(0,600fr) minmax(0,642fr);gap:clamp(32px,4.86vw,70px)}
+[data-cobo-website] .brand-exchange{display:flex;align-items:center;gap:24px;min-height:58px}
+[data-cobo-website] .brand-exchange>.logo{width:132px;height:38px}
+[data-cobo-website] .brand-exchange>span:not(.wordmark){color:var(--accent);font-size:28px}
+[data-cobo-website] .brand-exchange .wordmark{font-size:48px;line-height:58px}
+[data-cobo-website] .copy .own-catalog{color:var(--caption);font-size:15px;line-height:24px}
+[data-cobo-website] .provider-card{background:#16161a;border:1px solid #303038}
+[data-cobo-website] .provider-card .capture{width:260px;border-radius:18px}
+[data-cobo-website] .import-showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:460px}
+[data-cobo-website] .import-step{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+[data-cobo-website] .import-label{color:var(--body);font-size:14px;line-height:20px;min-height:40px;text-align:center;display:flex;align-items:center}
+[data-cobo-website] .import-showcase .capture{width:100%;max-width:220px;aspect-ratio:1170/2532}
+[data-cobo-website] .showcase-caption{font-size:12px;line-height:19px;color:var(--caption);text-align:center}
+[data-cobo-website] .sales-section{border-top:1px solid #292929}
+[data-cobo-website] .sales-section .copy{gap:28px}
+[data-cobo-website] .sales-card{background:#141416;border:1px solid var(--line);gap:24px}
+[data-cobo-website] .sales-segments{width:390px;height:52px;border-radius:14px;padding:4px;gap:0;background:#222225}
+[data-cobo-website] .sales-segments button{min-height:44px;padding:8px;border-radius:11px}
+[data-cobo-website] .sales-segments button[aria-selected=true]{background:#414149}
+[data-cobo-website] .sales-stage{width:100%;max-width:300px}
+[data-cobo-website] .sales-panel figure{display:flex;flex-direction:column;gap:24px;align-items:center}
+[data-cobo-website] .sales-panel .capture{width:300px}
+[data-cobo-website] .use-cases h2{font-size:80px;line-height:82px;margin-bottom:48px}
+[data-cobo-website] .card-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center}
+[data-cobo-website] .use-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px;padding:32px;border:1px solid var(--line);border-radius:28px;background:#151517}
+[data-cobo-website] .use-card:nth-child(2){min-height:360px;background:#102024;border-color:#24505b}
+[data-cobo-website] .use-card h3{font-size:32px;line-height:36px;font-weight:600}
+[data-cobo-website] .use-card p{color:var(--body);font-size:18px;line-height:28px}
+[data-cobo-website] .use-card{padding:0;gap:0;overflow:hidden;justify-content:flex-start}
+[data-cobo-website] .use-card .case-photo{width:100%;height:230px;object-fit:cover}
+[data-cobo-website] .use-card:nth-child(2) .case-photo{height:290px;object-position:50% 42%}
+[data-cobo-website] .use-card-copy{padding:28px;display:flex;flex-direction:column;gap:20px;min-height:210px}
+[data-cobo-website] .faq-section h2{font-size:72px;line-height:76px;letter-spacing:-.05em;margin-bottom:32px}
+[data-cobo-website] .faq-list{display:flex;flex-direction:column;gap:0;border-bottom:1px solid #333337}
+[data-cobo-website] details{position:relative;border-top:1px solid #333337;padding-block:24px}
+[data-cobo-website] summary{position:relative;list-style:none;cursor:pointer;font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.025em;width:100%;padding-right:48px}
+[data-cobo-website] summary::-webkit-details-marker{display:none}
+[data-cobo-website] .faq-indicator{position:absolute;right:0;top:0;font-size:24px;font-weight:400;color:var(--accent)}
+[data-cobo-website] details[open] .faq-indicator{rotate:45deg}
+[data-cobo-website] [data-cobo-answer]{margin:20px 48px 0 0;max-width:850px;color:var(--body);font-size:16px;line-height:25px}
+/* Footer: page-wide CTA card. The shader canvas is clipped to the card and sits under a scrim, never over text. */
+[data-cobo-website] .site-footer{background:var(--canvas);border-top:1px solid #333337;padding-block:64px 32px;overflow-x:clip}
+[data-cobo-website] .footer-cta-card{position:relative;isolation:isolate;overflow:clip;display:flex;align-items:center;justify-content:center;min-height:clamp(280px,26vw,360px);border:1px solid #2b3036;border-radius:32px;background:#0c1114;font-family:InterPaper,Inter,sans-serif;text-align:center}
+[data-cobo-website] .footer-cta-card>[data-cobo-shader]{z-index:0;border-radius:inherit;opacity:1;mask-image:none;-webkit-mask-image:none}
+[data-cobo-website] .footer-cta-card>[data-cobo-shader][data-motion=reduced]{opacity:.7}
+[data-cobo-website] .footer-cta-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 50% 50%,rgb(8 8 8 / 70%) 0%,rgb(8 8 8 / 28%) 60%,rgb(8 8 8 / 0%) 100%)}
+[data-cobo-website] .footer-cta-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(24px,2.6vw,36px);padding:clamp(48px,5vw,72px) clamp(24px,5vw,72px)}
+[data-cobo-website] .footer-cta-card h2{font-size:clamp(52px,7vw,96px);line-height:1;font-weight:600;letter-spacing:-.055em;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgb(8 8 8 / 45%)}
+[data-cobo-website] .footer-cta-card h2 em{font-family:NewsreaderPaper,Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--accent)}
+[data-cobo-website] .footer-cta-actions{display:flex;justify-content:center}
+[data-cobo-website] .footer-cta-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 28px;border:0;border-radius:999px;background:#fff;color:#080808;font:600 18px/24px InterPaper,Inter,sans-serif;letter-spacing:-.01em}
+[data-cobo-website] .footer-cta-button:disabled{cursor:not-allowed}
+[data-cobo-website] .footer-cta-brand{font:italic 400 24px/24px NewsreaderPaper,Newsreader,Georgia,serif;letter-spacing:0}
+[data-cobo-website] .footer-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:24px}
+[data-cobo-website] .footer-meta .footer-credit{margin:0}
+[data-cobo-website] .footer-top{color:var(--accent);font-size:14px;line-height:22px;padding:11px 0;white-space:nowrap}
+[data-cobo-website] .footer-credit{color:var(--caption);font-size:14px;line-height:22px;margin-top:28px}
+@media(min-width:901px) and (max-width:1190px){
+ [data-cobo-website] h2{font-size:58px;line-height:62px}
+ [data-cobo-website] .charge-copy h2{font-size:56px;line-height:60px}
+ [data-cobo-website] .charge-group>.charge-segments{top:calc(50% + 120px)}
+ [data-cobo-website] .hero-shopify{left:3%;width:150px}
+ [data-cobo-website] .hero-woo{right:0;width:120px}
+ [data-cobo-website] .hero-codi{right:0;width:90px}
+ [data-cobo-website] .hero-cart{left:29%}
+ [data-cobo-website] .hero-receipt{left:57%}
+ [data-cobo-website] .use-card{padding:0}
+ [data-cobo-website] .use-card-copy{padding:24px}
+ [data-cobo-website] .use-card h3{font-size:28px;line-height:33px}
+}
+@media(max-width:900px){
+ [data-cobo-website] .wrap{width:calc(100% - 48px)}
+ [data-cobo-website] .hero> :is(h1,p){width:calc(100% - 48px)}
+ [data-cobo-website] .section{padding-block:48px}
+ [data-cobo-website] .nav-inner{height:72px}
+ [data-cobo-website] nav{gap:20px}
+ [data-cobo-website] .nav-section{display:none}
+ [data-cobo-website] .hero-cart{left:calc(50% - 105px)}
+ [data-cobo-website] .hero-receipt{display:none}
+ [data-cobo-website] .hero-shopify{left:0;width:130px;height:38px}
+ [data-cobo-website] .hero-woo{right:0;width:110px;height:30px}
+ [data-cobo-website] .hero-codi{right:12px;width:90px;height:87px}
+ [data-cobo-website] .two-column{grid-template-columns:minmax(0,1fr);gap:28px}
+ [data-cobo-website] h2,[data-cobo-website] .charge-copy h2{font-size:44px;line-height:46px}
+ [data-cobo-website] .charge-copy h2{font-size:42px;line-height:44px}
+ [data-cobo-website] .charge-copy{min-height:350px;padding-bottom:100px;justify-content:flex-start}
+ [data-cobo-website] .charge-group>.charge-segments{width:100%;max-width:520px;top:254px}
+ [data-cobo-website] .charge-card{min-height:593px}
+ [data-cobo-website] .integration-group{gap:28px}
+ [data-cobo-website] .provider-panel{gap:24px}
+ [data-cobo-website] .provider-card .capture{width:236px}
+ [data-cobo-website] .provider-panel .copy{min-height:391px}
+ [data-cobo-website] .sales-stage{max-width:294px}
+ [data-cobo-website] .sales-panel .capture{width:294px}
+ [data-cobo-website] .sales-segments{width:294px}
+ [data-cobo-website] .use-cases h2{font-size:44px;line-height:46px;margin-bottom:32px}
+ [data-cobo-website] .card-deck{grid-template-columns:1fr;gap:20px}
+ [data-cobo-website] .use-card,[data-cobo-website] .use-card:nth-child(2){min-height:0;padding:24px;border-radius:24px;gap:20px}
+ [data-cobo-website] .use-card h3{font-size:26px;line-height:31px}
+ [data-cobo-website] .use-card p{font-size:16px;line-height:25px}
+ [data-cobo-website] .use-card,[data-cobo-website] .use-card:nth-child(2){padding:0;gap:0}
+ [data-cobo-website] .use-card .case-photo,[data-cobo-website] .use-card:nth-child(2) .case-photo{height:240px}
+ [data-cobo-website] .use-card-copy{padding:24px;min-height:0}
+ [data-cobo-website] .faq-section h2{font-size:44px;line-height:48px}
+ [data-cobo-website] summary{width:100%;font-size:20px;line-height:26px}
+ [data-cobo-website] [data-cobo-answer]{margin:16px 0 0}
+}
+@media(max-width:600px){
+ [data-cobo-website] .site-footer{padding-block:40px 24px}
+ [data-cobo-website] .footer-cta-card{min-height:300px;border-radius:24px}
+ [data-cobo-website] .footer-cta-content{padding:48px 20px;gap:28px;width:100%}
+ [data-cobo-website] .footer-cta-card h2{font-size:clamp(42px,13vw,56px)}
+ [data-cobo-website] .footer-cta-card::after{background:radial-gradient(ellipse 80% 55% at 50% 50%,rgb(8 8 8 / 66%) 0%,rgb(8 8 8 / 24%) 65%,rgb(8 8 8 / 0%) 100%)}
+ [data-cobo-website] .hero{padding-block:40px 32px;gap:24px}
+ [data-cobo-website] h1{font-size:66px;line-height:65px}
+ [data-cobo-website] .hero-intro{font-size:18px;line-height:27px;max-width:342px}
+ [data-cobo-website] .hero-stage{height:424px;max-width:342px}
+ [data-cobo-website] .hero-cart{width:178px;left:23.976%;top:12px}
+ [data-cobo-website] .hero-receipt{display:none}
+ [data-cobo-website] .hero-shopify{width:78px;height:23px;left:0;top:145px}
+ [data-cobo-website] .hero-woo{width:72px;height:20px;right:0;top:245px}
+ [data-cobo-website] .hero-codi{width:64px;height:62px;right:0;top:302px}
+ [data-cobo-website] .charge-copy{min-height:382px}
+ [data-cobo-website] .charge-group>.charge-segments{top:278px;height:84px}
+ [data-cobo-website] .charge-card{padding:24px;gap:16px;min-height:0}
+ [data-cobo-website] .charge-montage{width:228px;height:auto;max-width:100%}
+ [data-cobo-website] .charge-montage .montage-main{width:100%;max-width:100%;height:auto}
+ [data-cobo-website] .montage-left,[data-cobo-website] .montage-right{display:none}
+ [data-cobo-website] .integration-group>h2{font-size:42px;line-height:44px}
+ [data-cobo-website] .provider-panel .copy{min-height:0}
+ [data-cobo-website] .provider-panel .copy>p:first-of-type{min-height:84px}
+ [data-cobo-website] .provider-card{padding:24px}
+ [data-cobo-website] .import-showcase{gap:12px}
+ [data-cobo-website] .import-showcase .capture{width:100%}
+ [data-cobo-website] .import-step{gap:12px}
+ [data-cobo-website] .import-label{font-size:13px;line-height:18px;min-height:36px}
+ [data-cobo-website] .provider-card .showcase-caption{min-height:57px}
+ [data-cobo-website] .brand-exchange{gap:24px}
+ [data-cobo-website] .sales-card{padding:24px}
+}
+@media(max-width:359px){
+ [data-cobo-website] h1{font-size:54px;line-height:56px}
+ [data-cobo-website] .charge-copy{min-height:402px}
+ [data-cobo-website] .charge-group>.charge-segments{top:298px}
+ [data-cobo-website] .brand-exchange{gap:12px}
+ [data-cobo-website] .brand-exchange>.logo{width:112px}
+ [data-cobo-website] .screenshot-card{padding-inline:16px}
+ [data-cobo-website] .hero-cart{left:18%;width:170px}
+ [data-cobo-website] .hero-shopify{width:60px}
+ [data-cobo-website] .hero-woo{width:56px}
+ [data-cobo-website] .provider-panel .copy{min-height:495px}
+ [data-cobo-website] .provider-panel .copy>p:first-of-type{min-height:84px}
+ [data-cobo-website] .provider-card .showcase-caption{min-height:76px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Preserve Paper’s two-capture composition with proportional responsive geometry. */
+[data-cobo-website] .site-header .wordmark{font-family:NewsreaderPaper,Newsreader,serif}
+@media(min-width:601px) and (max-width:900px){
+ [data-cobo-website] .hero-stage{height:380px}
+ [data-cobo-website] .hero-cart{left:30%;top:12px;width:160px;height:auto}
+ [data-cobo-website] .hero-receipt{display:block;left:56%;top:32px;width:148px;height:auto}
+ [data-cobo-website] .hero-shopify{left:0;top:130px;width:126px;height:36px}
+ [data-cobo-website] .hero-codi{right:0;top:55px;width:70px;height:68px}
+ [data-cobo-website] .hero-woo{right:0;top:235px;width:90px;height:24px}
+}
+@media(max-width:600px){
+ [data-cobo-website] .hero-stage{height:390px}
+ [data-cobo-website] .hero-cart{left:17%;top:35px;width:140px;height:auto}
+ [data-cobo-website] .hero-receipt{display:block;left:57%;top:60px;width:129px;height:auto}
+ [data-cobo-website] .hero-shopify{left:0;top:4px;width:78px;height:23px}
+ [data-cobo-website] .hero-codi{right:0;top:0;width:46px;height:45px}
+ [data-cobo-website] .hero-woo{right:0;top:350px;width:70px;height:19px}
+}
+@media(max-width:359px){
+ [data-cobo-website] .hero-cart{left:10%;width:126px}
+ [data-cobo-website] .hero-receipt{left:55%;width:116px}
+}
+
+[data-cobo-website] .hero-benefit{font-size:16px;line-height:24px;color:var(--accent);margin-top:-20px}
+[data-cobo-website] .hero-benefit a,[data-cobo-website] #comisiones-codi a{text-decoration:underline;text-underline-offset:4px}
+[data-cobo-website] #comisiones-codi{scroll-margin-top:112px}
+[data-cobo-website] .charge-group>.charge-segments{top:calc(50% + 152px)}
+@media(min-width:901px) and (max-width:1190px){[data-cobo-website] .charge-group>.charge-segments{top:calc(50% + 196px)}}
+@media(max-width:900px){
+ [data-cobo-website] .charge-copy{min-height:402px}
+ [data-cobo-website] .charge-group>.charge-segments{top:306px}
+}
+@media(max-width:600px){
+ [data-cobo-website] .hero-benefit{margin-top:-12px;font-size:15px;line-height:23px}
+ [data-cobo-website] .charge-copy{min-height:490px}
+ [data-cobo-website] .charge-group>.charge-segments{top:386px}
+}
+@media(max-width:359px){
+ [data-cobo-website] .charge-copy{min-height:610px}
+ [data-cobo-website] .charge-group>.charge-segments{top:506px}
+}
+
+/* Native captures float over the same dither field as the hero; no opaque panels. */
+[data-cobo-website] [data-cobo-showcase]{position:relative;isolation:isolate;background:transparent;border-color:transparent;border-radius:0}
+[data-cobo-website] [data-cobo-showcase]::before{content:"";position:absolute;inset:2% -3% 4%;z-index:-1;pointer-events:none;background:url('/assets/website/hero-dots-desktop.svg') center / auto 100% no-repeat;opacity:.8;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 85%)}
+[data-cobo-website] [data-cobo-showcase="provider"]::before{opacity:.7}
+[data-cobo-website] [data-cobo-showcase] .capture{box-shadow:0 10px 30px #0005}
+[data-cobo-website] .faq-indicator{transition:rotate 180ms ease}
+@media(max-width:900px){[data-cobo-website] [data-cobo-answer]{margin:16px 40px 0 0}}
+@media(max-width:600px){
+ [data-cobo-website] details{padding-block:20px}
+ [data-cobo-website] summary{font-size:19px;line-height:27px;padding-right:36px}
+ [data-cobo-website] [data-cobo-answer]{margin:16px 0 0}
+ [data-cobo-website] [data-cobo-showcase]::before{inset:0;opacity:.52}
+}
+@media(prefers-reduced-motion:reduce){[data-cobo-website] .faq-indicator{transition:none}}
+
+/* Paper revision, 9 December: editorial use-case selector and simplified showcases. */
+[data-cobo-website] .charge-panel{align-items:start}
+[data-cobo-website] .charge-copy{padding-bottom:0;min-height:0}
+[data-cobo-website] .integration-group>h2{text-align:center}
+[data-cobo-website] .provider-segments{align-self:center}
+[data-cobo-website] .import-showcase{max-width:506px;gap:22px}
+[data-cobo-website] .import-showcase .capture{max-width:242px}
+[data-cobo-website] .case-showcase{display:grid;grid-template-columns:398fr 912fr;border:1px solid #292929;border-radius:16px;overflow:hidden;position:relative}
+[data-cobo-website] .case-options{display:flex;flex-direction:column;min-width:0}
+[data-cobo-website] .case-options button{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;text-align:left;padding:20px;border:0;border-left:4px solid transparent;background:#080808;color:#fff;font-family:InterPaper,Inter,sans-serif;cursor:pointer}
+[data-cobo-website] .case-options button+button{border-top:1px solid #333337}
+[data-cobo-website] .case-options button[aria-selected=true]{border-left-color:#8da4ff;background:#222225}
+[data-cobo-website] .case-title{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:36px}
+[data-cobo-website] .case-description{font-size:18px;line-height:28px;color:#c4c4cc}
+[data-cobo-website] .case-stage{min-width:0;height:523px}
+[data-cobo-website] .case-panel{height:100%;overflow:hidden}
+[data-cobo-website] .case-panel img{width:100%;height:100%;object-fit:cover;object-position:center}
+[data-cobo-website] #case-popup-panel img{object-position:50.19% 0%;transform:scale(1.1);transform-origin:50.19% 0%}
+[data-cobo-website] .case-showcase [data-cobo-thumb]{display:none}
+[data-cobo-website] .case-options button:focus-visible{outline-offset:-5px}
+[data-cobo-website] .case-showcase .cobo-motion-status{grid-column:1 / -1;padding:12px 20px}
+@media(min-width:901px){[data-cobo-website] .use-cases{min-height:1160px}}
+@media(max-width:1100px){
+ [data-cobo-website] .case-showcase{grid-template-columns:36% 64%}
+ [data-cobo-website] .case-title{font-size:21px;line-height:28px}
+ [data-cobo-website] .case-description{font-size:16px;line-height:25px}
+}
+@media(max-width:700px){
+ [data-cobo-website] .case-showcase{grid-template-columns:minmax(0,1fr)}
+ [data-cobo-website] .case-stage{height:auto;aspect-ratio:4 / 3}
+ [data-cobo-website] .case-options button{padding:18px 20px;gap:8px}
+ [data-cobo-website] .case-title{font-size:20px;line-height:28px}
+ [data-cobo-website] .case-description{font-size:16px;line-height:24px}
+}
+
+/* The field demo replaces the use-case selector with a single, user-played film. */
+[data-cobo-website] .demo-video-section{min-height:0}
+[data-cobo-website] .demo-video-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:44px}
+[data-cobo-website] .demo-video-heading h2{margin:0}
+[data-cobo-website] .demo-video-heading p{margin:0 0 7px;color:var(--caption);font-size:22px;line-height:1.5}
+[data-cobo-website] .demo-film{margin:0}
+[data-cobo-website] .demo-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0b0b0d;border:1px solid #292929;border-radius:20px}
+[data-cobo-website] .demo-film video:focus-visible{outline:2px solid #8da4ff;outline-offset:6px}
+[data-cobo-website] .demo-film figcaption{display:flex;justify-content:space-between;gap:20px;margin-top:18px;color:var(--caption);font-size:15px;line-height:1.6}
+[data-cobo-website] .demo-film figcaption span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-cobo-website] .demo-film-summary{margin-top:22px;max-width:720px;color:var(--caption);font-size:15px;line-height:1.7}
+[data-cobo-website] .demo-film-summary summary{cursor:pointer;width:fit-content;color:#fff}
+[data-cobo-website] .demo-film-summary p{margin:12px 0 0}
+@media(max-width:700px){
+ [data-cobo-website] .demo-video-heading{display:block;margin-bottom:28px}
+ [data-cobo-website] .demo-video-heading p{margin:20px 0 0;font-size:18px}
+ [data-cobo-website] .demo-film video{border-radius:12px}
+ [data-cobo-website] .demo-film figcaption{font-size:12px;gap:14px}
+}
+
+/* Paper review: platform testing badges, not public download links. */
+[data-cobo-website] .tester-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px auto 12px}
+[data-cobo-website] .tester-badge{display:flex;flex-direction:column;gap:4px;padding:12px 24px;border:1px solid #444;border-radius:12px;text-align:left}
+[data-cobo-website] .tester-badge strong{font-size:18px;line-height:24px;font-weight:600}
+[data-cobo-website] .tester-badge span{font-size:13px;line-height:20px;color:var(--caption)}
+
+[data-cobo-website] .tester-badge strong{display:flex;align-items:center;gap:10px}
+[data-cobo-website] .platform-logo{display:block;width:24px;height:24px;object-fit:contain;flex-shrink:0}
+[data-cobo-website] .tester-badge{padding-inline:18px}
+
+/* Commission comparison: accumulated sales and published provider rates. */
+[data-cobo-website] .fee-comparison{margin-top:12px;max-width:570px}
+[data-cobo-website] .fee-comparison .fee-base{font-size:15px;line-height:1.5;margin:0 0 18px;color:#bfc0c7}
+[data-cobo-website] .fee-base strong{color:#fff;font-weight:600}
+[data-cobo-website] .fee-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-top:1px solid #303136}
+[data-cobo-website] .fee-row>div{display:flex;flex-direction:column;gap:6px}
+[data-cobo-website] .fee-row strong{font-size:17px;font-weight:500}
+[data-cobo-website] .fee-row span{display:block;font-size:13px;line-height:1.4;color:#bfc0c7}
+[data-cobo-website] .fee-row .fee-amount{font-size:38px;line-height:1.05;letter-spacing:-1.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-cobo-website] .fee-amount span{letter-spacing:0;margin-top:6px}
+[data-cobo-website] .fee-row-codi .fee-amount{color:#8ea4ff}
+[data-cobo-website] .fee-row .fee-cost{color:#e8aaa0}
+[data-cobo-website] .fee-comparison .fee-takeaway{font-size:clamp(30px,3.2vw,46px);line-height:1.12;letter-spacing:-1.2px;color:#fff;margin:24px 0 20px}
+[data-cobo-website] .fee-takeaway em{font-family:NewsreaderPaper,Newsreader,serif;color:#8ea4ff;font-weight:400}
+[data-cobo-website] .fee-comparison .fee-note{font-size:12px;line-height:1.6;color:#999ba6;margin:0}
+[data-cobo-website] .fee-note a{color:#b7c1ff;text-underline-offset:3px}
+[data-cobo-website] .fee-base span{font-size:12px}
+[data-cobo-website] .fee-sources{margin-top:16px;color:#bfc0c7;font-size:12px;line-height:1.6}
+[data-cobo-website] .fee-sources summary{cursor:pointer;color:#b7c1ff;padding:8px 0}
+[data-cobo-website] .fee-sources p{font-size:12px;line-height:1.6;margin:12px 0}
+[data-cobo-website] .fee-sources a{color:#b7c1ff;text-underline-offset:3px}
+@media(max-width:420px){[data-cobo-website] .fee-row strong{font-size:15px}[data-cobo-website] .fee-row .fee-amount{font-size:32px}}
+
+/* A personal sales comparison; CoDi is the visual anchor. */
+[data-cobo-website] .fee-number{position:relative;display:inline-block;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums;line-height:1.25!important}
+[data-cobo-website] .fee-comparison .fee-number .fee-digit{display:block;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;margin:0;white-space:nowrap}
+[data-cobo-website] .fee-number .fee-digit-out{position:absolute;inset:0;text-align:inherit;pointer-events:none}
+[data-cobo-website] .fee-sales-value .fee-number{min-width:8ch}
+[data-cobo-website] .fee-row .fee-number{min-width:9ch}
+[data-cobo-website] .charge-copy h2{font-size:clamp(38px,4.5vw,68px);line-height:1.04;letter-spacing:-.055em}
+[data-cobo-website] .fee-comparison{margin-top:30px;max-width:570px}
+[data-cobo-website] .fee-sales label{font-size:15px;color:#bfc0c7}
+[data-cobo-website] .fee-sales-value{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+[data-cobo-website] .fee-sales-value output{font-size:34px;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:#fff}
+[data-cobo-website] .fee-sales-value>span{font-size:12px;color:#999ba6}
+[data-cobo-website] .fee-sales input{display:block;width:100%;height:44px;margin:8px 0 0;appearance:none;background:transparent;cursor:pointer;--fee-progress:14.1414%}
+[data-cobo-website] .fee-sales input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#8ea4ff var(--fee-progress),#34343b var(--fee-progress))}
+[data-cobo-website] .fee-sales input::-moz-range-track{height:4px;border-radius:2px;background:#34343b}
+[data-cobo-website] .fee-sales input::-moz-range-progress{height:4px;background:#8ea4ff}
+[data-cobo-website] .fee-sales input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;border:3px solid #080808;border-radius:50%;background:#b8c2ff;box-shadow:0 0 0 1px #8ea4ff}
+[data-cobo-website] .fee-sales input::-moz-range-thumb{width:16px;height:16px;border:3px solid #080808;border-radius:50%;background:#b8c2ff;box-shadow:0 0 0 1px #8ea4ff}
+[data-cobo-website] .fee-sales input:focus-visible{outline:2px solid #b8c2ff;outline-offset:3px;border-radius:8px}
+[data-cobo-website] .fee-range-limits{display:flex;justify-content:space-between;font-size:11px;color:#999ba6;margin-bottom:22px}
+[data-cobo-website] .fee-row-codi{border:0;background:#8ea4ff0c;border-radius:20px;padding:22px 20px;margin-bottom:12px}
+[data-cobo-website] .fee-row-codi strong{font-size:20px;color:#fff}
+[data-cobo-website] .fee-row-codi .fee-amount{font-size:88px;letter-spacing:-5px;color:#8ea4ff}
+[data-cobo-website] .fee-row-codi .fee-amount span{font-size:12px;color:#b8c2ff}
+[data-cobo-website] .fee-row:not(.fee-row-codi) strong{font-size:14px;color:#bfc0c7}
+[data-cobo-website] .fee-row:not(.fee-row-codi) .fee-amount{font-size:26px;color:#a5a6b0;letter-spacing:-.8px}
+[data-cobo-website] .fee-row a{color:inherit;text-decoration:none}
+[data-cobo-website] .fee-row a:hover{text-decoration:underline;text-underline-offset:4px}
+[data-cobo-website] .fee-row:not(.fee-row-codi) span{font-size:12px;color:#999ba6}
+[data-cobo-website] .fee-comparison .fee-footnote{font-size:11px;line-height:1.6;color:#999ba6;margin:10px 0 0}
+@media(max-width:420px){[data-cobo-website] .fee-row{gap:10px}[data-cobo-website] .fee-row-codi{padding:18px 14px}[data-cobo-website] .fee-row-codi .fee-amount{font-size:74px}[data-cobo-website] .fee-row:not(.fee-row-codi) .fee-amount{font-size:23px}[data-cobo-website] .fee-row:not(.fee-row-codi) strong{font-size:13px}}

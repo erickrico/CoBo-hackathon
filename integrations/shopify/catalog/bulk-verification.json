@@ -1,0 +1,1405 @@
+{
+  "rows": [
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "649.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-10-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Bandana Taxi Banana - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "300.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-06-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Café Morido - Solo café"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-06-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Café Morido - Café + taza"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "1,800.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-17-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Cuadro Estambracula - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "1,800.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-16-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Cuadro Frankensoft - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "2,800.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-15-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Cuadro Hay un Fantasma - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "1,700.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-13-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Koinobori Neon - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "1,700.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-14-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Koinobori Spooky - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "229.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-20-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Libreta Don Capi - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "160.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-19-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Llavero Drunkzilla - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "160.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-11-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Llavero Taxi Banana - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "160.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-18-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Llavero Tigre Pachón - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "549.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-04-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Playera Espadachín - S"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "549.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-04-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Playera Espadachín - M"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "549.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-04-03"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "10"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "10"
+        }
+      ],
+      "title": "Playera Espadachín - L"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "549.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-04-04"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "13"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "13"
+        }
+      ],
+      "title": "Playera Espadachín - XL"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "690.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-01-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Playera Raccoon Racing Club - S"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "690.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-01-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Playera Raccoon Racing Club - M"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "690.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-01-03"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "10"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "10"
+        }
+      ],
+      "title": "Playera Raccoon Racing Club - L"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "690.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-01-04"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "13"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "13"
+        }
+      ],
+      "title": "Playera Raccoon Racing Club - XL"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-05-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Playera Rana Ranchera - S"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-05-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Playera Rana Ranchera - M"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-05-03"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "10"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "10"
+        }
+      ],
+      "title": "Playera Rana Ranchera - L"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-05-04"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "13"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "13"
+        }
+      ],
+      "title": "Playera Rana Ranchera - XL"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-02-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Playera Tufty - S"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-02-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Playera Tufty - M"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-02-03"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "10"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "10"
+        }
+      ],
+      "title": "Playera Tufty - L"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "450.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-02-04"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "13"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "13"
+        }
+      ],
+      "title": "Playera Tufty - XL"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "350.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-07-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Print Espadachín - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "350.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-08-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Print Perro Kaiju - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "949.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-03-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Sobrecamisa El Porky’s - S"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "949.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-03-02"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "7"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "7"
+        }
+      ],
+      "title": "Sobrecamisa El Porky’s - M"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "949.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-03-03"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "10"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "10"
+        }
+      ],
+      "title": "Sobrecamisa El Porky’s - L"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "949.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-03-04"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "13"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "13"
+        }
+      ],
+      "title": "Sobrecamisa El Porky’s - XL"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "35.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-21-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Sticker Don Capi - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "35.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-24-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Sticker Raccoon Race - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "35.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-22-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Sticker Taxi Banana - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "170.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-23-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Taza Café Morido - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "210.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-12-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Vaso Drunkzilla - Default Title"
+    },
+    {
+      "inputs": [
+        {
+          "label": "Precio",
+          "value": "210.00"
+        },
+        {
+          "label": "",
+          "value": "--"
+        },
+        {
+          "checked": false,
+          "label": "Gravar con impuestos",
+          "value": ""
+        },
+        {
+          "label": "SKU",
+          "value": "COBO-CHIM-09-01"
+        },
+        {
+          "checked": true,
+          "label": "Hacer seguimiento de la cantidad",
+          "value": ""
+        },
+        {
+          "label": "Shop location – Disponible",
+          "value": "4"
+        },
+        {
+          "label": "Shop location – On hand",
+          "value": "4"
+        }
+      ],
+      "title": "Vaso Taxi Banana - Default Title"
+    }
+  ],
+  "url": "https://admin.shopify.com/store/ebuppe-mi/bulk/product_variant?resource_name=ProductVariant&edit=price%2Cunit_price_measurement%2Ctaxable%2Csku%2Cinventory_management%2Cinventory_levels.87644045406.on_hand_adjustment%2Cinventory_levels.87644045406.on_hand_adjustment&return_to=%2Fstore%2Febuppe-mi%2Fproducts%2Finventory%3Flocation_id%3D87644045406&managed=true&exclude_variants_with_components=true&location_id=87644045406&order=full_title+asc&ids=68228431708254%2C68228431413342%2C68228431446110%2C68228432789598%2C68228432756830%2C68228432625758%2C68228432068702%2C68228432396382%2C68228433313886%2C68228433084510%2C68228431741022%2C68228432822366%2C68228430823518%2C68228430856286%2C68228430889054%2C68228430921822%2C68228428234846%2C68228428267614%2C68228428300382%2C68228428333150%2C68228431118430%2C68228431151198%2C68228431183966%2C68228431216734%2C68228429316190%2C68228429348958%2C68228429381726%2C68228429414494%2C68228431478878%2C68228431642718%2C68228430430302%2C68228430463070%2C68228430495838%2C68228430528606%2C68228433346654%2C68228433641566%2C68228433477726%2C68228433510494%2C68228432003166%2C68228431675486"
+}

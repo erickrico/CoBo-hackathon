@@ -1,0 +1,91 @@
+name: Backend checks
+on:
+  push:
+    paths: ['volcano/**', 'apps/landing/**', 'docs/contracts/payment-sharing.md', '.github/workflows/backend-checks.yml']
+  pull_request:
+    paths: ['volcano/**', 'apps/landing/**', 'docs/contracts/payment-sharing.md', '.github/workflows/backend-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backend-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  payment-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COBO_PG_IMAGE: mirror.gcr.io/library/postgres:16-alpine
+      COBO_PAYMENT_INTEGRATION: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            volcano/package-lock.json
+            apps/landing/package-lock.json
+      - name: Install backend test adapter and landing dependencies
+        run: |
+          npm ci --prefix volcano
+          npm ci --prefix apps/landing
+      - name: Pull disposable Postgres image
+        run: docker pull --quiet "$COBO_PG_IMAGE"
+      - name: Public payment page and actual SQL integration tests
+        working-directory: apps/landing
+        run: node --test tests/payment.test.mjs tests/payment-integration.test.mjs
+      - name: Build public site without production secrets
+        working-directory: apps/landing
+        run: npm run build
+      - name: Leftover test containers
+        if: always()
+        run: docker ps -aq --filter name=cobo-it- | xargs -r docker rm -f
+
+  fixture-and-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: volcano
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: volcano/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:pey
+
+  # Disposable Postgres 16 only: tests/sql/run.sh and tests/backend/support/harness.js each start
+  # their own throwaway container (`docker run --rm`) and apply every migration. No secrets, no
+  # Volcano cloud project, no Pey network calls (demo client or scripted fixtures).
+  sql-and-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: volcano
+    env:
+      COBO_PG_IMAGE: mirror.gcr.io/library/postgres:16-alpine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: volcano/package-lock.json
+      - run: npm ci
+      - name: Pull disposable Postgres image
+        run: docker pull --quiet "$COBO_PG_IMAGE"
+      - name: Schema, RLS and concurrency tests (migrations applied twice)
+        run: npm run test:sql
+      - name: Service integration tests against the real schema
+        run: npm run test:integration
+      - name: Leftover test containers
+        if: always()
+        run: |
+          docker ps -aq --filter name=cobo-sqltest- --filter name=cobo-it- | xargs -r docker rm -f

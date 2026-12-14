@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo local del panel de negocio de CoBo.">
+  <meta name="theme-color" content="#ffffff">
+  <title>CoBo · Panel de negocio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Panel de negocio">
+      <a class="brand" href="#caja" aria-label="CoBo, ir a Caja">
+        <strong>CoBo</strong><span>Cobro Bonito</span>
+      </a>
+      <nav id="navigation" aria-label="Secciones"></nav>
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">BL</span>
+        <div><strong>Bazar Luna</strong><small>Mi negocio</small></div>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="feedback" class="toast" role="status"></div>
+  <noscript>Activa JavaScript para explorar el panel de prueba de CoBo.</noscript>
+</body>
+</html>

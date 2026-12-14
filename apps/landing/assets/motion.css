@@ -1,0 +1,5 @@
+/* Only real, outer navigation responds to input. Illustrated app scenes stay still. */
+@media(prefers-reduced-motion:no-preference){
+.story-navigation button,.feature-options button,.view-toggle button,.button{transition:background-color 180ms ease-out,color 180ms ease-out}
+}
+.native-amount,.sales-amount,.quick-value,.scene-receipt,.scene-charge{font-variant-numeric:tabular-nums}

@@ -1,0 +1,716 @@
+{
+  "source": "apps/ios/CoBo/Services/DemoService.swift",
+  "sourceSha256": "08f2b30cf6659a54048733b520dab8cd861823427d607fe67ec350bd6aae7de0",
+  "products": [
+    {
+      "fixtureIndex": 0,
+      "title": "Playera Raccoon Racing Club",
+      "type": "variable",
+      "attribute": "Talla",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-01-01",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-0-0",
+          "productId": 21,
+          "variationId": 22,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/playera-raccoon-racing-club/?attribute_talla=S"
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-01-02",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-0-1",
+          "productId": 21,
+          "variationId": 23,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/playera-raccoon-racing-club/?attribute_talla=M"
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-01-03",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 10,
+          "nativeFixtureId": "demo-commerce-0-2",
+          "productId": 21,
+          "variationId": 24,
+          "stockQuantity": 10,
+          "url": "http://127.0.0.1:18888/product/playera-raccoon-racing-club/?attribute_talla=L"
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-01-04",
+          "priceMinor": 69000,
+          "initialSyntheticStock": 13,
+          "nativeFixtureId": "demo-commerce-0-3",
+          "productId": 21,
+          "variationId": 25,
+          "stockQuantity": 13,
+          "url": "http://127.0.0.1:18888/product/playera-raccoon-racing-club/?attribute_talla=XL"
+        }
+      ],
+      "productId": 21,
+      "url": "http://127.0.0.1:18888/product/playera-raccoon-racing-club/",
+      "sku": "COBO-CHIM-01-PARENT"
+    },
+    {
+      "fixtureIndex": 1,
+      "title": "Playera Tufty",
+      "type": "variable",
+      "attribute": "Talla",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-02-01",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-1-0",
+          "productId": 26,
+          "variationId": 27,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/playera-tufty/?attribute_talla=S"
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-02-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-1-1",
+          "productId": 26,
+          "variationId": 28,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/playera-tufty/?attribute_talla=M"
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-02-03",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 10,
+          "nativeFixtureId": "demo-commerce-1-2",
+          "productId": 26,
+          "variationId": 29,
+          "stockQuantity": 10,
+          "url": "http://127.0.0.1:18888/product/playera-tufty/?attribute_talla=L"
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-02-04",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 13,
+          "nativeFixtureId": "demo-commerce-1-3",
+          "productId": 26,
+          "variationId": 30,
+          "stockQuantity": 13,
+          "url": "http://127.0.0.1:18888/product/playera-tufty/?attribute_talla=XL"
+        }
+      ],
+      "productId": 26,
+      "url": "http://127.0.0.1:18888/product/playera-tufty/",
+      "sku": "COBO-CHIM-02-PARENT"
+    },
+    {
+      "fixtureIndex": 2,
+      "title": "Sobrecamisa El Porky’s",
+      "type": "variable",
+      "attribute": "Talla",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-03-01",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-2-0",
+          "productId": 31,
+          "variationId": 32,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/sobrecamisa-el-porkys/?attribute_talla=S"
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-03-02",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-2-1",
+          "productId": 31,
+          "variationId": 33,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/sobrecamisa-el-porkys/?attribute_talla=M"
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-03-03",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 10,
+          "nativeFixtureId": "demo-commerce-2-2",
+          "productId": 31,
+          "variationId": 34,
+          "stockQuantity": 10,
+          "url": "http://127.0.0.1:18888/product/sobrecamisa-el-porkys/?attribute_talla=L"
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-03-04",
+          "priceMinor": 94900,
+          "initialSyntheticStock": 13,
+          "nativeFixtureId": "demo-commerce-2-3",
+          "productId": 31,
+          "variationId": 35,
+          "stockQuantity": 13,
+          "url": "http://127.0.0.1:18888/product/sobrecamisa-el-porkys/?attribute_talla=XL"
+        }
+      ],
+      "productId": 31,
+      "url": "http://127.0.0.1:18888/product/sobrecamisa-el-porkys/",
+      "sku": "COBO-CHIM-03-PARENT"
+    },
+    {
+      "fixtureIndex": 3,
+      "title": "Playera Espadachín",
+      "type": "variable",
+      "attribute": "Talla",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-04-01",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-3-0",
+          "productId": 36,
+          "variationId": 37,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/playera-espadachin/?attribute_talla=S"
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-04-02",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-3-1",
+          "productId": 36,
+          "variationId": 38,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/playera-espadachin/?attribute_talla=M"
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-04-03",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 10,
+          "nativeFixtureId": "demo-commerce-3-2",
+          "productId": 36,
+          "variationId": 39,
+          "stockQuantity": 10,
+          "url": "http://127.0.0.1:18888/product/playera-espadachin/?attribute_talla=L"
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-04-04",
+          "priceMinor": 54900,
+          "initialSyntheticStock": 13,
+          "nativeFixtureId": "demo-commerce-3-3",
+          "productId": 36,
+          "variationId": 40,
+          "stockQuantity": 13,
+          "url": "http://127.0.0.1:18888/product/playera-espadachin/?attribute_talla=XL"
+        }
+      ],
+      "productId": 36,
+      "url": "http://127.0.0.1:18888/product/playera-espadachin/",
+      "sku": "COBO-CHIM-04-PARENT"
+    },
+    {
+      "fixtureIndex": 4,
+      "title": "Playera Rana Ranchera",
+      "type": "variable",
+      "attribute": "Talla",
+      "variants": [
+        {
+          "option": "S",
+          "sku": "COBO-CHIM-05-01",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-4-0",
+          "productId": 41,
+          "variationId": 42,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/playera-rana-ranchera/?attribute_talla=S"
+        },
+        {
+          "option": "M",
+          "sku": "COBO-CHIM-05-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-4-1",
+          "productId": 41,
+          "variationId": 43,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/playera-rana-ranchera/?attribute_talla=M"
+        },
+        {
+          "option": "L",
+          "sku": "COBO-CHIM-05-03",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 10,
+          "nativeFixtureId": "demo-commerce-4-2",
+          "productId": 41,
+          "variationId": 44,
+          "stockQuantity": 10,
+          "url": "http://127.0.0.1:18888/product/playera-rana-ranchera/?attribute_talla=L"
+        },
+        {
+          "option": "XL",
+          "sku": "COBO-CHIM-05-04",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 13,
+          "nativeFixtureId": "demo-commerce-4-3",
+          "productId": 41,
+          "variationId": 45,
+          "stockQuantity": 13,
+          "url": "http://127.0.0.1:18888/product/playera-rana-ranchera/?attribute_talla=XL"
+        }
+      ],
+      "productId": 41,
+      "url": "http://127.0.0.1:18888/product/playera-rana-ranchera/",
+      "sku": "COBO-CHIM-05-PARENT"
+    },
+    {
+      "fixtureIndex": 5,
+      "title": "Café Morido",
+      "type": "variable",
+      "attribute": "Presentación",
+      "variants": [
+        {
+          "option": "Solo café",
+          "sku": "COBO-CHIM-06-01",
+          "priceMinor": 30000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-5-0",
+          "productId": 46,
+          "variationId": 47,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/cafe-morido/?attribute_presentacion=Solo+caf%C3%A9"
+        },
+        {
+          "option": "Café + taza",
+          "sku": "COBO-CHIM-06-02",
+          "priceMinor": 45000,
+          "initialSyntheticStock": 7,
+          "nativeFixtureId": "demo-commerce-5-1",
+          "productId": 46,
+          "variationId": 48,
+          "stockQuantity": 7,
+          "url": "http://127.0.0.1:18888/product/cafe-morido/?attribute_presentacion=Caf%C3%A9+%2B+taza"
+        }
+      ],
+      "productId": 46,
+      "url": "http://127.0.0.1:18888/product/cafe-morido/",
+      "sku": "COBO-CHIM-06-PARENT"
+    },
+    {
+      "fixtureIndex": 6,
+      "title": "Print Espadachín",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-07-01",
+          "priceMinor": 35000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-6-0",
+          "productId": 49,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/print-espadachin/"
+        }
+      ],
+      "productId": 49,
+      "url": "http://127.0.0.1:18888/product/print-espadachin/",
+      "sku": "COBO-CHIM-07-01"
+    },
+    {
+      "fixtureIndex": 7,
+      "title": "Print Perro Kaiju",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-08-01",
+          "priceMinor": 35000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-7-0",
+          "productId": 50,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/print-perro-kaiju/"
+        }
+      ],
+      "productId": 50,
+      "url": "http://127.0.0.1:18888/product/print-perro-kaiju/",
+      "sku": "COBO-CHIM-08-01"
+    },
+    {
+      "fixtureIndex": 8,
+      "title": "Vaso Taxi Banana",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-09-01",
+          "priceMinor": 21000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-8-0",
+          "productId": 51,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/vaso-taxi-banana/"
+        }
+      ],
+      "productId": 51,
+      "url": "http://127.0.0.1:18888/product/vaso-taxi-banana/",
+      "sku": "COBO-CHIM-09-01"
+    },
+    {
+      "fixtureIndex": 9,
+      "title": "Bandana Taxi Banana",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-10-01",
+          "priceMinor": 64900,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-9-0",
+          "productId": 52,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/bandana-taxi-banana/"
+        }
+      ],
+      "productId": 52,
+      "url": "http://127.0.0.1:18888/product/bandana-taxi-banana/",
+      "sku": "COBO-CHIM-10-01"
+    },
+    {
+      "fixtureIndex": 10,
+      "title": "Llavero Taxi Banana",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-11-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-10-0",
+          "productId": 53,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/llavero-taxi-banana/"
+        }
+      ],
+      "productId": 53,
+      "url": "http://127.0.0.1:18888/product/llavero-taxi-banana/",
+      "sku": "COBO-CHIM-11-01"
+    },
+    {
+      "fixtureIndex": 11,
+      "title": "Vaso Drunkzilla",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-12-01",
+          "priceMinor": 21000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-11-0",
+          "productId": 54,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/vaso-drunkzilla/"
+        }
+      ],
+      "productId": 54,
+      "url": "http://127.0.0.1:18888/product/vaso-drunkzilla/",
+      "sku": "COBO-CHIM-12-01"
+    },
+    {
+      "fixtureIndex": 12,
+      "title": "Koinobori Neon",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-13-01",
+          "priceMinor": 170000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-12-0",
+          "productId": 55,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/koinobori-neon/"
+        }
+      ],
+      "productId": 55,
+      "url": "http://127.0.0.1:18888/product/koinobori-neon/",
+      "sku": "COBO-CHIM-13-01"
+    },
+    {
+      "fixtureIndex": 13,
+      "title": "Koinobori Spooky",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-14-01",
+          "priceMinor": 170000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-13-0",
+          "productId": 56,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/koinobori-spooky/"
+        }
+      ],
+      "productId": 56,
+      "url": "http://127.0.0.1:18888/product/koinobori-spooky/",
+      "sku": "COBO-CHIM-14-01"
+    },
+    {
+      "fixtureIndex": 14,
+      "title": "Cuadro Hay un Fantasma",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-15-01",
+          "priceMinor": 280000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-14-0",
+          "productId": 57,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/cuadro-hay-un-fantasma/"
+        }
+      ],
+      "productId": 57,
+      "url": "http://127.0.0.1:18888/product/cuadro-hay-un-fantasma/",
+      "sku": "COBO-CHIM-15-01"
+    },
+    {
+      "fixtureIndex": 15,
+      "title": "Cuadro Frankensoft",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-16-01",
+          "priceMinor": 180000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-15-0",
+          "productId": 58,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/cuadro-frankensoft/"
+        }
+      ],
+      "productId": 58,
+      "url": "http://127.0.0.1:18888/product/cuadro-frankensoft/",
+      "sku": "COBO-CHIM-16-01"
+    },
+    {
+      "fixtureIndex": 16,
+      "title": "Cuadro Estambracula",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-17-01",
+          "priceMinor": 180000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-16-0",
+          "productId": 59,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/cuadro-estambracula/"
+        }
+      ],
+      "productId": 59,
+      "url": "http://127.0.0.1:18888/product/cuadro-estambracula/",
+      "sku": "COBO-CHIM-17-01"
+    },
+    {
+      "fixtureIndex": 17,
+      "title": "Llavero Tigre Pachón",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-18-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-17-0",
+          "productId": 60,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/llavero-tigre-pachon/"
+        }
+      ],
+      "productId": 60,
+      "url": "http://127.0.0.1:18888/product/llavero-tigre-pachon/",
+      "sku": "COBO-CHIM-18-01"
+    },
+    {
+      "fixtureIndex": 18,
+      "title": "Llavero Drunkzilla",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-19-01",
+          "priceMinor": 16000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-18-0",
+          "productId": 61,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/llavero-drunkzilla/"
+        }
+      ],
+      "productId": 61,
+      "url": "http://127.0.0.1:18888/product/llavero-drunkzilla/",
+      "sku": "COBO-CHIM-19-01"
+    },
+    {
+      "fixtureIndex": 19,
+      "title": "Libreta Don Capi",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-20-01",
+          "priceMinor": 22900,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-19-0",
+          "productId": 62,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/libreta-don-capi/"
+        }
+      ],
+      "productId": 62,
+      "url": "http://127.0.0.1:18888/product/libreta-don-capi/",
+      "sku": "COBO-CHIM-20-01"
+    },
+    {
+      "fixtureIndex": 20,
+      "title": "Sticker Don Capi",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-21-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-20-0",
+          "productId": 63,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/sticker-don-capi/"
+        }
+      ],
+      "productId": 63,
+      "url": "http://127.0.0.1:18888/product/sticker-don-capi/",
+      "sku": "COBO-CHIM-21-01"
+    },
+    {
+      "fixtureIndex": 21,
+      "title": "Sticker Taxi Banana",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-22-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-21-0",
+          "productId": 64,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/sticker-taxi-banana/"
+        }
+      ],
+      "productId": 64,
+      "url": "http://127.0.0.1:18888/product/sticker-taxi-banana/",
+      "sku": "COBO-CHIM-22-01"
+    },
+    {
+      "fixtureIndex": 22,
+      "title": "Taza Café Morido",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-23-01",
+          "priceMinor": 17000,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-22-0",
+          "productId": 65,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/taza-cafe-morido/"
+        }
+      ],
+      "productId": 65,
+      "url": "http://127.0.0.1:18888/product/taza-cafe-morido/",
+      "sku": "COBO-CHIM-23-01"
+    },
+    {
+      "fixtureIndex": 23,
+      "title": "Sticker Raccoon Race",
+      "type": "simple",
+      "attribute": null,
+      "variants": [
+        {
+          "option": "",
+          "sku": "COBO-CHIM-24-01",
+          "priceMinor": 3500,
+          "initialSyntheticStock": 4,
+          "nativeFixtureId": "demo-commerce-23-0",
+          "productId": 66,
+          "variationId": null,
+          "stockQuantity": 4,
+          "url": "http://127.0.0.1:18888/product/sticker-raccoon-race/"
+        }
+      ],
+      "productId": 66,
+      "url": "http://127.0.0.1:18888/product/sticker-raccoon-race/",
+      "sku": "COBO-CHIM-24-01"
+    }
+  ],
+  "storeUrl": "http://127.0.0.1:18888",
+  "currency": "MXN",
+  "taxable": false,
+  "tracked": true,
+  "tag": "cobo-demo-chimchim",
+  "imagery": "WooCommerce placeholders; no external image downloads"
+}

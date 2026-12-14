@@ -1,0 +1,50 @@
+name: iOS checks
+on:
+  push:
+    paths: ['apps/ios/**', '.github/workflows/ios-checks.yml']
+  pull_request:
+    paths: ['apps/ios/**', '.github/workflows/ios-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # Pure-logic tests for the manual TestFlight tool (no Xcode, no signing, no network).
+  release-tooling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: testflight.py unit tests
+        run: python3 -m unittest discover -s apps/ios/scripts/tests -v
+      - name: Shell syntax
+        run: bash -n apps/ios/scripts/ci-simulator-tests.sh
+
+  # Unsigned Debug build + unit tests on a simulator, DEMO fixture only. No secrets are
+  # available to this job and it never archives, signs for distribution or uploads.
+  # macos-26 (arm64) lists Xcode 26.6 (17F113) as default plus the iOS 26.5 runtime with an
+  # iPhone 17e, the same toolchain the owner's Mac uses (actions/runner-images macos-26-arm64).
+  simulator-tests:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      COBO_SIM_NAME: iPhone 17e
+      COBO_SIM_OS: '26.5'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes available
+      - name: Unit tests (simulator, demo)
+        run: apps/ios/scripts/ci-simulator-tests.sh
+      - name: Keep result bundle on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoBoTests-xcresult
+          path: apps/ios/build/ci/CoBoTests.xcresult
+          retention-days: 7

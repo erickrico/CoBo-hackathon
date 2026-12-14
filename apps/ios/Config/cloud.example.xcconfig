@@ -1,0 +1,7 @@
+// Template only. Copy into your ignored build configuration and fill locally.
+// Use your public Auth origin and publishable anon key; NEVER a service role key.
+COBO_API_BASE_URL = https:/$()/YOUR_AUTH_ORIGIN
+COBO_VOLCANO_ANON_KEY =
+// Select your separately deployed application API and the matching auth project.
+COBO_APPLICATION_BASE_URL = https:/$()/YOUR_APPLICATION_API_ORIGIN/api
+DEVELOPMENT_TEAM =

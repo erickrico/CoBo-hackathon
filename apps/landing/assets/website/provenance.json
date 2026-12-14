@@ -1,0 +1,119 @@
+{
+  "design": "01M8QQ4NW9SVFDPG07TBAWWKFV/p-4-0/92M-0",
+  "date": "2026-12-07",
+  "native": "Real native DEMO screenshots, not live payment or synchronization evidence. Sales pair is the isolated modified website-multicategory QA fixture, not an unchanged production binary.",
+  "logos": {
+    "shopify": "https://www.shopify.com/brand-assets",
+    "woo": "https://woocommerce.com/wp-content/uploads/2025/01/woo-logos.zip",
+    "codi": "https://www.codi.org.mx/img/recursos/03-header-logo.png"
+  },
+  "decorations": "Hero dot SVGs extracted directly from final Paper JSX; JSX-only style/ID syntax converted to SVG attributes.",
+  "files": [
+    {
+      "source": "/Users/developer/Downloads/CoBo website B evidence/caja-cart.png",
+      "output": "product-sale.webp",
+      "sourceSha256": "f95f73460ba4963ed5beafe0c9ed759d85c3e53cb522538eca879b635eb9bc80",
+      "outputSha256": "5092fff82b490da3ef7773b6dc79b3f7e572bd4d3623020152ff5bed73a3031b",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 58582,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B evidence/quick-185.png",
+      "output": "quick-charge.webp",
+      "sourceSha256": "e0977cb66d15227e6cb6bd96c6e6edde849731fe6f68d8efc7f461b18b01a46c",
+      "outputSha256": "8f0b06875b04d4368bc67e333476bb3a7c67f191f528f0f9d9b661372c4d7861",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 30680,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B evidence/qr.png",
+      "output": "qr-demo.webp",
+      "sourceSha256": "e992f5bef2e642a57c903402d961bbce692c8870d02242ebc6ad569fad25e17b",
+      "outputSha256": "67543168eb28a2af4f887be7635c3386a6744fc642a915c8c9f94419b0ec65ee",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 74412,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B evidence/paid-settled.png",
+      "output": "receipt-demo.webp",
+      "sourceSha256": "c6e906a28218119e866eb6d048cf7abf579c20cd55b79534beef74b6b95b7d2a",
+      "outputSha256": "981066c0c754c6c0a7b137bda552d34316a6b571641f02802a60e37b0c0ab312",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 34010,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B evidence/woocommerce-catalog.png",
+      "output": "woocommerce-catalog.webp",
+      "sourceSha256": "c25175e1afcb675a10249a3d7d002c490f5627933ad4266601b01e1c02356af1",
+      "outputSha256": "9c681cf8cf85977d8288ccf77efb4d9163965388c7ef7472da5d6158566c2605",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 49878,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B2 evidence/shopify-connected.png",
+      "output": "shopify-connection.webp",
+      "sourceSha256": "b861f86b164055abb2d3e760f3fd596e83b5cbc07610269ee38eb70791ff590d",
+      "outputSha256": "7dfe99ee410d0e9333cdbbbcb6fed572b65acde043862d3b8fa88a797f693d57",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 43446,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B2 evidence/multicategory/sales-charts.png",
+      "output": "sales-charts.webp",
+      "sourceSha256": "5031bbfb6bb71ee7e5219e64229c89548dc7533e87dd764591a914c927245fc8",
+      "outputSha256": "90c581cd12ed235cb3c636b01294f5e19342a3f7c9512be4bfd13eb01df70af7",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 49530,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B2 evidence/multicategory/sales-breakdown.png",
+      "output": "sales-breakdown.webp",
+      "sourceSha256": "d802fd4fe359ec6def8cea092e83a0c6987481e89533d2f790c4f5f8fb15b63d",
+      "outputSha256": "06ea5056fa33a389892ebeb2c8d94f7aa1208b74bfe5fba03437832bc4ff620c",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 58842,
+      "transform": "Lossless WebP; original dimensions and pixels, no cropping or overlays"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B2 evidence/shopify.svg",
+      "output": "shopify.svg",
+      "sourceSha256": "bdc6ddd67862d9bb1f8c559e1bb50dd233112ac57b29cac2edcf17ed2e1fe6fa",
+      "outputSha256": "bdc6ddd67862d9bb1f8c559e1bb50dd233112ac57b29cac2edcf17ed2e1fe6fa",
+      "bytes": 3003,
+      "transform": "Unmodified original"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo website B2 evidence/woo.svg",
+      "output": "woo.svg",
+      "sourceSha256": "4b9777512318bf8ae1d012f7d4bab98f749cd665a02d282284ef893bee40770e",
+      "outputSha256": "4b9777512318bf8ae1d012f7d4bab98f749cd665a02d282284ef893bee40770e",
+      "bytes": 1404,
+      "transform": "Unmodified original"
+    },
+    {
+      "source": "/Users/developer/Downloads/CoBo consolidated evidence/codi-official.png",
+      "output": "codi-official.png",
+      "sourceSha256": "5de7666f50c8fff9a6b1c278012588f4a520b042479b70090a05ddc5ec6bf30e",
+      "outputSha256": "5de7666f50c8fff9a6b1c278012588f4a520b042479b70090a05ddc5ec6bf30e",
+      "width": 300,
+      "height": 300,
+      "bytes": 12104,
+      "transform": "Unmodified original"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "checked": "2026-12-07",
+  "files": [
+    {
+      "output": "case-bazaar.webp",
+      "author": "Markus Winkler",
+      "page": "https://www.pexels.com/photo/racks-of-clothes-on-a-street-stall-15484703/",
+      "download": "https://images.pexels.com/photos/15484703/pexels-photo-15484703.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "90378bcf6dd1620988589d42abc68c96ff1afccd1d6acc35ec2c39ee4f100853",
+      "outputSha256": "a2029ca36495b620d0f6484c00655fd0195971da0b5fa971ba5c243cbde358e1",
+      "width": 1000,
+      "height": 667,
+      "transform": "Resize to 1000px wide, WebP quality 85; CSS cover crop for card",
+      "usage": "Illustrative stock photo only, not a CoBo customer or endorsement"
+    },
+    {
+      "output": "case-pop-up.webp",
+      "author": "Ron Lach",
+      "page": "https://www.pexels.com/photo/a-clothes-in-the-store-8311879/",
+      "download": "https://images.pexels.com/photos/8311879/pexels-photo-8311879.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "24e18447437d4559b9f8d96ef8813cd870843980c505ac55f5a646cd16ef9b17",
+      "outputSha256": "2d62b30b75356d4bd9ec32ea840ea39b79b77c23c1d5f11a541f3960dd51a406",
+      "width": 1000,
+      "height": 1500,
+      "transform": "Resize to 1000px wide, WebP quality 85; CSS cover crop for card",
+      "usage": "Illustrative stock photo only, not a CoBo customer or endorsement"
+    },
+    {
+      "output": "case-shop.webp",
+      "author": "Amar Preciado",
+      "page": "https://www.pexels.com/photo/countertop-in-cafe-14110986/",
+      "download": "https://images.pexels.com/photos/14110986/pexels-photo-14110986.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "8435499fac62b74251b3190ef68354f1bd7bc2202a4ba00bf783f00c1047419f",
+      "outputSha256": "d187634e4ab9944bc92935d6967ffa28b1f3a4a2f1e83cd3aa89e294970fb22b",
+      "width": 1000,
+      "height": 1350,
+      "transform": "Resize to 1000px wide, WebP quality 85; CSS cover crop for card",
+      "usage": "Illustrative stock photo only, not a CoBo customer or endorsement"
+    }
+  ]
+}

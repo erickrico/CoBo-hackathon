@@ -1,0 +1,19 @@
+# Copy into the authorized Shopify app setup only after replacing HTTPS placeholders.
+# This is an example, not evidence that app version cobo-1 has been configured.
+client_id = "503961d29ae4649ad2b9ffc229fbc818"
+name = "CoBo"
+application_url = "https://CONNECTOR_API_ID.execute-api.AWS_REGION.amazonaws.com/health"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_inventory,read_locations,read_orders,write_orders,write_inventory"
+
+[auth]
+redirect_urls = ["https://CONNECTOR_API_ID.execute-api.AWS_REGION.amazonaws.com/oauth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["products/create", "products/update", "products/delete", "inventory_levels/update", "inventory_levels/connect", "inventory_levels/disconnect", "locations/create", "locations/update", "locations/delete", "orders/create", "orders/updated", "orders/cancelled", "app/uninstalled", "app/scopes_update"]
+uri = "https://CONNECTOR_API_ID.execute-api.AWS_REGION.amazonaws.com/webhooks/shopify"

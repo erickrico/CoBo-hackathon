@@ -1,0 +1,35 @@
+name: AWS backend
+on:
+  pull_request:
+    paths: ['aws/**', 'apps/landing/**', 'apps/web/**', 'apps/.dockerignore', 'volcano/migrations/**', 'integrations/**', '.github/workflows/aws-checks.yml']
+  push:
+    paths: ['aws/**', 'apps/landing/**', 'apps/web/**', 'apps/.dockerignore', 'volcano/migrations/**', 'integrations/**', '.github/workflows/aws-checks.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r aws/requirements-dev.txt
+      - run: pytest -q aws/tests
+      - run: pytest -q integrations/shopify/tests
+      - run: pytest -q integrations/woocommerce/tests
+      - run: node --test apps/landing/tests/bff-*.test.mjs
+      - run: npx --yes --package aws-cdk@2.1149.0 cdk synth --quiet
+        working-directory: aws
+      - run: npx --yes --package aws-cdk@2.1149.0 cdk synth --quiet -c stage=pilot
+        working-directory: aws
+      - run: python aws/tests/check_routes.py aws/cdk.out/CoBo-pilot.template.json
+      - run: bash aws/tests/rehearse_exports.sh
+      - run: docker build -f apps/landing/Dockerfile -t cobo-web:ci apps
+      - run: bash aws/tests/web_image.sh cobo-web:ci
+      - run: docker build -f aws/push/Dockerfile -t cobo-push:ci aws
+      - run: |
+          docker run --rm --entrypoint python cobo-push:ci -c "import push_delivery; assert push_delivery.handler({}, None) == {'processed': 0}"

@@ -1,0 +1,44 @@
+/* Presentation enhancements are scoped to the consolidated homepage. */
+[data-cobo-website] { --cobo-motion-ease: cubic-bezier(.22,1,.36,1); }
+[data-cobo-website] [data-cobo-segments] { position: relative; isolation: isolate; }
+[data-cobo-website] [data-cobo-tabs]:not([data-cobo-enhanced]) [data-cobo-segments] { visibility:hidden; }
+[data-cobo-website] [data-cobo-thumb] { position:absolute; z-index:0; pointer-events:none; transform-origin:left center; background:var(--cobo-pill-fill,#2447c9); border-radius:inherit; }
+[data-cobo-website] [data-cobo-tabs="sales"] [data-cobo-thumb] { background:#414149; border-radius:11px; }
+[data-cobo-website] [data-cobo-tab] { position:relative; z-index:1; }
+[data-cobo-website] [data-cobo-enhanced="true"] [data-cobo-tab][aria-selected="true"] { background:transparent; }
+[data-cobo-website] [data-cobo-tabs="cases"] [data-cobo-tab][aria-selected="true"] { background:#222225; }
+[data-cobo-website] [data-cobo-panel][hidden] { display:none !important; }
+[data-cobo-website] [data-cobo-stage] { position:relative; }
+[data-cobo-website] [data-cobo-screen] { background-color:#0b0b0b; }
+[data-cobo-website] .cobo-presentation-sweep { position:absolute; z-index:-1; pointer-events:none; left:8%; right:8%; bottom:20%; height:16%; border-bottom:1px solid #74d7e6; border-radius:50%; opacity:0; }
+[data-cobo-website] .import-label { position:relative; }
+[data-cobo-website] .cobo-step-cue { position:absolute; pointer-events:none; left:8%; right:8%; bottom:-5px; height:2px; background:linear-gradient(90deg,#3aabbd,#a4b5ff); transform-origin:left; opacity:0; }
+[data-cobo-website] .cobo-motion-status:empty { display:none; }
+[data-cobo-website] .cobo-motion-status { color:#c4c4cc; font-size:14px; line-height:1.5; }
+[data-cobo-website] [data-cobo-shader] { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+[data-cobo-website] [data-cobo-shader][data-renderer="fallback"] { opacity:0; }
+[data-cobo-website] :is(button,a,summary):focus-visible { outline:2px solid #8ea4ff; outline-offset:5px; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-cobo-website] [data-cobo-card] { transition:translate 180ms var(--cobo-motion-ease),border-color 180ms ease; }
+  [data-cobo-website] [data-cobo-stage] { transition:filter 220ms ease; }
+  [data-cobo-website] [data-cobo-tab] { transition:color 120ms ease; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  [data-cobo-website] [data-cobo-card]:hover { translate:0 -4px; border-color:#3aabbd; }
+  [data-cobo-website] [data-cobo-stage]:hover { filter:drop-shadow(0 0 12px #3aabbd18); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has([data-cobo-website]) { scroll-behavior:auto; }
+  [data-cobo-website] *, [data-cobo-website] *::before, [data-cobo-website] *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  [data-cobo-website] [data-cobo-card] { translate:none !important; }
+}
+
+/* Promote only actively floating layers; tab-hidden and offscreen panels release it. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-cobo-website] .hero-stage[data-cobo-float="running"] > :is(img.capture,.logo,.hero-codi),
+  [data-cobo-website] [data-cobo-float="running"] img.capture[data-cobo-screen] { will-change:translate; }
+}
+
+/* Footer CTA card: the dithering shader is decoration clipped to the card (layout owns the box).
+   JS eases its timeline on hover/keyboard focus; it never takes input. */
+[data-cobo-website] [data-cobo-footer-shader] { pointer-events:none; user-select:none; }

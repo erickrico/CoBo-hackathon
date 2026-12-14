@@ -1,0 +1,35 @@
+name: cobo-woo-pipefish-test
+services:
+  db:
+    image: mariadb@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+    env_file: ../../../.local/woocommerce-test-store/database.env
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  wordpress:
+    image: wordpress@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5
+    ports: ["127.0.0.1:18888:80"]
+    env_file: ../../../.local/woocommerce-test-store/wordpress.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - wordpress:/var/www/html
+  cli:
+    image: wordpress@sha256:28fe400705f700be0f48cb7c0c7f3d408a2bff742acc75560076d74183a7f16a
+    profiles: [tools]
+    user: "0:0"
+    environment:
+      WP_CLI_ALLOW_ROOT: "1"
+    env_file: ../../../.local/woocommerce-test-store/wordpress.env
+    volumes:
+      - wordpress:/var/www/html
+      - ../../../.local/woocommerce-test-store:/secrets
+      - ./fixtures.php:/setup/fixtures.php:ro
+volumes:
+  database:
+  wordpress:

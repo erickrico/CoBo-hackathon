@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Payment-status push (docs/contracts/pending-payments.md §4). Debug builds use the APNs sandbox; archive export
+	     for TestFlight/App Store re-signs this as production. The App ID needs the Push Notifications capability. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Google sign-in: ASWebAuthenticationSession intercepts the https callback only for a verified
+	     webcredentials domain (AASA served by apps/landing). See docs/backend/oauth-web-setup.md. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>webcredentials:ea027c46-9cfb-43c4-9ee2-aaf76eede6b1.frontends.volcano.run</string>
+		<string>webcredentials:72417802-6f15-4c1f-8608-b1c770ddb6d1.frontends.volcano.run</string>
+	</array>
+</dict>
+</plist>

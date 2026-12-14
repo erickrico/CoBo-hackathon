@@ -1,0 +1,21 @@
+{
+  "name": "cobo-public-site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/prepare.mjs && next build",
+    "start": "next start -H 0.0.0.0",
+    "dev": "node scripts/prepare.mjs && next dev",
+    "build:preview": "node scripts/prepare-demo.mjs && npm run build"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "pngjs": "5.0.0"
+  }
+}

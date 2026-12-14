@@ -1,0 +1,30 @@
+# CoBo public website
+
+The reviewed marketing page is `index.html`, `styles.css`, and `assets/`. A small Next.js wrapper serves its HTML verbatim as a prerendered response because Volcano frontends currently require Next.js. The separate dynamic `/p/<token>` payment page requires the server-only `COBO_PAYMENT_SHARE_RESOLVER_URL`; it never receives payment secrets or creates a charge. Missing or invalid resolver configuration returns HTTP 503 from `/p/status` and shows a retryable availability error.
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+`npm run build` copies CSS and assets into ignored `public/`. The original files remain authoritative. The merchant dashboard lives separately in `apps/web`.
+
+Before deployment, obtain approval for the exact HTTPS `payment-share-resolve` HTTP-mode invoke URL from the project holding the originating charge ledger. The website's **CoBo-App** project and **Live-Pilot** ledger are distinct: do not infer a same-project route or choose App as a fallback. Set `COBO_PAYMENT_SHARE_RESOLVER_URL` in the website project's variables to that approved URL, then explicitly select it when deploying. Preserve existing `COBO_AUTH_ANON_KEY` selection for the email recovery routes. Never select service keys or `all` variables for this frontend.
+
+From the repository root, after verifying the linked website project and receiving deployment approval:
+
+```sh
+volcano cloud frontends deploy --name cobo --path apps/landing --framework nextjs --variable-scope scoped --variable COBO_PAYMENT_SHARE_RESOLVER_URL --variable COBO_AUTH_ANON_KEY
+volcano cloud frontends get cobo
+```
+
+Wait for an active deployment and verify marketing HTML/assets, `/p/<invalid-token>` availability behavior and private headers, and an authorized existing-charge link from the correct ledger. Check payable QR/amount/merchant/expiry and verified terminal states without initiating a payment. Configure platform access-log path/body redaction and edge request limits before enabling backend sharing. Early-access email collection and public app distribution remain unimplemented.
+
+For rollback, first disable backend share issuance through its deployment owner, then restore the prior approved frontend build and variable selection. Hiding a page does not cancel an issued provider QR or revoke saved images. Keep the known-good resolver target unchanged unless the ledger owner approves a replacement; verify existing links and private headers after any rollback. This source change does not deploy or enable the backend capability.
+
+See [shared payment page design and tests](../../docs/design/shared-payment-page.md) and [public contract](../../docs/contracts/payment-sharing.md). From this directory, run `node --test tests/*.test.mjs`; enable disposable PostgreSQL integration with `COBO_PAYMENT_INTEGRATION=1 node --test tests/payment-integration.test.mjs`. No live payment is needed.
+
+Live site: https://ea027c46-9cfb-43c4-9ee2-aaf76eede6b1.frontends.volcano.run/
+
+Deployment verified: public HTML matches source and all 10 linked assets return HTTP 200.

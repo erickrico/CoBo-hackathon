@@ -1,0 +1,127 @@
+name: CoBo
+options:
+  bundleIdPrefix: mx.cobo
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: es
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    # TestFlight already has 0.1.0 (2); the next candidate must be higher.
+    CURRENT_PROJECT_VERSION: "3"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+configs:
+  Debug: debug
+  Release: release
+targets:
+  CoBo:
+    type: application
+    platform: iOS
+    sources:
+      - path: CoBo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.cobo.app
+        PRODUCT_NAME: CoBo
+        CODE_SIGN_ENTITLEMENTS: CoBo/CoBo.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+        # Empty by default => deterministic DEMO service. Set both to use LiveService against the CoBo backend.
+        COBO_API_BASE_URL: ""
+        COBO_APPLICATION_BASE_URL: ""
+        COBO_SERVICE_MODE: demo
+        COBO_VOLCANO_ANON_KEY: ""
+        # Public, non-secret. "on" only when the Volcano project really sends auth emails (SMTP). Default off.
+        COBO_AUTH_EMAIL_DELIVERY: "off"
+        # Independent verified password-reset flow; SMTP confirmation alone is insufficient.
+        COBO_AUTH_PASSWORD_RESET: "off"
+        # "demo" when the live backend runs PEY_MODE=demo (cloud demo): shows the DEMO NUBE marker from launch.
+        COBO_BACKEND_ENV: ""
+        # Social sign-in stays OFF unless both are set AND Volcano answers the authorize preflight (see SocialAuth.swift).
+        # e.g. "google". The callback must be an exact https URL on an associated domain (webcredentials) CoBo serves.
+        COBO_OAUTH_PROVIDERS: ""
+        COBO_OAUTH_CALLBACK_URL: ""
+        # Team-prefixed app ID the AASA must list under webcredentials before any provider is shown.
+        COBO_APP_ID: "$(DEVELOPMENT_TEAM).$(PRODUCT_BUNDLE_IDENTIFIER)"
+    info:
+      path: CoBo/Info.plist
+      properties:
+        UIAppFonts:
+          - Inter-Regular.ttf
+          - Inter-Medium.ttf
+          - Inter-SemiBold.ttf
+          - Newsreader-WelcomeItalic.ttf
+        COBOAPIBaseURL: $(COBO_API_BASE_URL)
+        COBOApplicationBaseURL: $(COBO_APPLICATION_BASE_URL)
+        COBOServiceMode: $(COBO_SERVICE_MODE)
+        COBOVolcanoAnonKey: $(COBO_VOLCANO_ANON_KEY)
+        COBOAuthEmailDelivery: $(COBO_AUTH_EMAIL_DELIVERY)
+        COBOAuthPasswordReset: $(COBO_AUTH_PASSWORD_RESET)
+        COBOBackendEnv: $(COBO_BACKEND_ENV)
+        COBOOAuthProviders: $(COBO_OAUTH_PROVIDERS)
+        COBOOAuthCallbackURL: $(COBO_OAUTH_CALLBACK_URL)
+        COBOAppIdentifier: $(COBO_APP_ID)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: CoBo
+        CFBundleDevelopmentRegion: es
+        NSCameraUsageDescription: "CoBo usa la cámara para tomar la foto de tus productos."
+        NSPhotoLibraryUsageDescription: "CoBo usa tus fotos para la imagen de tus productos."
+  CoBoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CoBoTests
+    dependencies:
+      - target: CoBo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.cobo.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/CoBo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CoBo
+        BUNDLE_LOADER: $(TEST_HOST)
+  # Focused gesture evidence (swipe actions, native alerts) on the DEBUG demo fixture. Own scheme, so the regular
+  # CoBo test action stays unit-only and fast.
+  CoBoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CoBoUITests
+    dependencies:
+      - target: CoBo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.cobo.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CoBo
+schemes:
+  CoBo:
+    build:
+      targets:
+        CoBo: all
+        CoBoTests: [test]
+    run:
+      config: Debug
+      environmentVariables:
+        COBO_SERVICE_MODE: demo
+    test:
+      config: Debug
+      targets:
+        - CoBoTests
+  CoBoUITests:
+    build:
+      targets:
+        CoBo: all
+        CoBoUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - CoBoUITests

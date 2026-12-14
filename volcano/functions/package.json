@@ -1,0 +1,9 @@
+{
+  "name": "cobo-functions",
+  "private": true,
+  "description": "Runtime dependency manifest for CoBo Volcano functions (installed by the Volcano runtime; node_modules is never uploaded).",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@volcano.dev/sdk": "2.3.0"
+  }
+}

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local/
+__pycache__/
+.volcano/
+
+# Local credentials and generated artifacts
+.DS_Store
+*.p12
+*.p8
+*.mobileprovision
+# Keep this final rule: Volcano env files must never be uploaded or committed.
+volcano/*.env

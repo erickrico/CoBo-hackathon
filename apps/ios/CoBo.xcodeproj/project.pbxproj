@@ -1,0 +1,916 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		037EE9E017EFE7C883A8C389 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E6DFB86A88C053AE766E6F52 /* Assets.xcassets */; };
+		097862694CF1AFB9BE86F378 /* PaperShaders-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2E5EA9EE7994E17CD76F3D55 /* PaperShaders-LICENSE.txt */; };
+		099796A3BBD26EC02858FEE7 /* PhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D59AEDDB6FF6B9A9A51C8F25 /* PhotoTests.swift */; };
+		0D69075DAB1F1CBA54E4624C /* CajaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E03C121F0282553D4740EE /* CajaView.swift */; };
+		0D9A88D39C377AD444FBFF81 /* LiveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551AA280304684A814656F0F /* LiveService.swift */; };
+		10179CCCCB3723711613BEA8 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ECC44B3A9ABAAFAC9FAD8A22 /* Inter-Regular.ttf */; };
+		1D57143C4DF19ED6B0A2A557 /* VentasChartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8E9076B244C876C99C0020 /* VentasChartTests.swift */; };
+		1D755F69D4E77F3A05B9F068 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = E436323EDB7B6D008B8AE814 /* Components.swift */; };
+		1DA754869A32BB19A7B0252A /* CoBoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73B05269C95C71FC1A8F5E4B /* CoBoService.swift */; };
+		1DB8DFCB2A2C1A0505CFBDA3 /* Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCFF593E4F2266CC134B152 /* Validation.swift */; };
+		23B075391B5FFD2A26BAB48C /* CategoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E77DE8EDBE0372C18A8DCC3 /* CategoryTests.swift */; };
+		23B22063A39E228331138C3E /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3B5278472B55D2E70066CD /* SessionStore.swift */; };
+		24258081909C7211B5AE52F0 /* PaymentPolishTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCB7BC03D85CE3C097D25B7 /* PaymentPolishTests.swift */; };
+		24A619CF43C2521FFB18F273 /* MainShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C65B9963F2C4AE146A650BB4 /* MainShell.swift */; };
+		2754CFAF2E0CC084061043A6 /* DemoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 330AFC5D7078FA4732BAE60B /* DemoService.swift */; };
+		28AB3840C2E98112EDFF18E0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD482AFD3208B48E9BB57FDF /* AppModel.swift */; };
+		2C387E230D9799772FF3DC33 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8183D186728772FF81825E95 /* Platform.swift */; };
+		2D1804670D3CA8DB88F4ACC0 /* ShopifyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D629F04C7848D84FD565A3FD /* ShopifyTests.swift */; };
+		2790D3A2DC2E6DE487318340 /* WooCommerceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04B07F64E58B1E06A7D558F /* WooCommerceTests.swift */; };
+		2DB601DFFF1A38DC60E18BC4 /* CloudMilestoneIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE14A07CE5C2A80EDF1D687E /* CloudMilestoneIntegrationTests.swift */; };
+		3716845898CE192EA7EA2AA3 /* Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D262F959C90CB4064576947B /* Appearance.swift */; };
+		3989741BB77420E00C7D0063 /* Shopify.swift in Sources */ = {isa = PBXBuildFile; fileRef = E32EDCD06F4921180A4FBCD5 /* Shopify.swift */; };
+		B2B463023C037A228704D0E7 /* WooCommerce.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3502AD34E730A4086016816 /* WooCommerce.swift */; };
+		3A1EFBAE7D8C5A4EE1CF0661 /* ProductViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C1CE974AD70C04A5E585F5 /* ProductViews.swift */; };
+		3BA3B18504D0D88BD9B26C30 /* CoBoDitheringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2A7D064247399FD73359EF /* CoBoDitheringTests.swift */; };
+		40D26358F235A13DF93CED9B /* CatalogViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875694093D0A049A4551FCD9 /* CatalogViews.swift */; };
+		42DBDA05637F720F5FB02027 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE42F2093D5212B98ABA40E /* OnboardingFlow.swift */; };
+		44D124F9CE86578E064BE62E /* States.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0B306A734864AD0FF07531 /* States.swift */; };
+		48AE4482ACD86733C2D5A0EE /* PendingSwipeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68132772A38C767C76DDA28F /* PendingSwipeUITests.swift */; };
+		4BB7204776E7A254C7E33AA1 /* PendingChargesViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A128B3E70AE0EBD86717384A /* PendingChargesViews.swift */; };
+		4C50D9498582741D8CA04A77 /* TipViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5166BECE0280CC0173ACB067 /* TipViews.swift */; };
+		563ABB1EC39524BB9281BC20 /* ChargeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CAB7489363D068A95E2D877 /* ChargeViews.swift */; };
+		594EC5ABAE6B7FD7577B51EA /* MotionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D3ABB9BB778C218CD76E88 /* MotionTests.swift */; };
+		5AAAD0F353C535CBC4C38FF3 /* VentasCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68802FAE3B8A6F98EDD38629 /* VentasCharts.swift */; };
+		620ADA91A79F8508F0AB288D /* AuthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1AC514C9BEE1601E9B577AD /* AuthTests.swift */; };
+		62C8C0270CA5ACDCF3C543ED /* Inter-OFL-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 91794046C3092E99ED2AC15A /* Inter-OFL-LICENSE.txt */; };
+		67A0556965974B3B96B5B641 /* SocialAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFF536AFC91A308D5043677 /* SocialAuth.swift */; };
+		6BC7C6292E4315E90073CF6E /* Newsreader-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 433B4234C8A171F0B160F076 /* Newsreader-OFL.txt */; };
+		6E986C9E31F8FC365DABFBF8 /* Tips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95B87EA2882541F451D6930C /* Tips.swift */; };
+		77B546FC1FE093F81EC58D02 /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBBCEA759FB6CADC8399E649 /* CoreTests.swift */; };
+		77CF8DC43264C86E6A6C3468 /* ShopifyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2D7DEFBDEAB346F47EB414 /* ShopifyModel.swift */; };
+		7C4215BB1CFA053CB5B92049 /* WooCommerceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE00BC77D3D75D71BEFC363 /* WooCommerceModel.swift */; };
+		7847EB0D5B050A30E14912E6 /* InteractionStatesGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 549E09617545EF016A60B793 /* InteractionStatesGallery.swift */; };
+		84FDBDDE400412EA12FBBFA2 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752B7CACD465BC7EE6D8556E /* Catalog.swift */; };
+		855E7F94BB98951DBF0DF845 /* Money.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4CF2FB9F9C41D162AF4AF69 /* Money.swift */; };
+		89FA0B7BD64E9DAD211325FD /* ProductPhotos.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDE1628420228590C0ED8A6 /* ProductPhotos.swift */; };
+		9E5ECC512E7238E9011820CE /* LiveCloudPhotoE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 748FC8123DB6C991FD8F5558 /* LiveCloudPhotoE2ETests.swift */; };
+		9ECD549201C87405963AEA81 /* CoBoDitheringBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD0B2DE2A27ABB3AD63A2875 /* CoBoDitheringBackdrop.swift */; };
+		A2E759C2101811464DFE2829 /* SalesReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7572C3EAAEFE00EC33FC7BD5 /* SalesReport.swift */; };
+		A3D21A5465E1F329BCFF4214 /* OnboardingV2Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A50BA11FE98D2253F2EB6D /* OnboardingV2Tests.swift */; };
+		B5E1BED2BB15A3AB9D04F4B7 /* InteractionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9EF64702BF52D5812A1170 /* InteractionStateTests.swift */; };
+		BD36DAD2EFA13516C4CF75FD /* BackNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6099521344F1F4D7AC7D3E /* BackNavigation.swift */; };
+		BE69CFC6F1E49D9151D5295B /* ShopifyViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 276B9D318218CEAD23B56551 /* ShopifyViews.swift */; };
+		0477096EEA7F94FB1C40D283 /* WooCommerceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7899B2C5B7F934E099CA6B6 /* WooCommerceViews.swift */; };
+		C01D8B743C7B47CF15951155 /* PendingPayments.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772999647678E624FF5E13F3 /* PendingPayments.swift */; };
+		C4CFEDD79D921619793B6635 /* CoBoDithering.metal in Sources */ = {isa = PBXBuildFile; fileRef = 2BC204AC0B526570CFE0E048 /* CoBoDithering.metal */; };
+		C9D2B25EB2B7B4448BC4179B /* OnboardingV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98E78162052C4EE7AEB62882 /* OnboardingV2.swift */; };
+		CD144A062E7EE3A88A7F9135 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 73600A0B5E075579F3F006B4 /* Inter-SemiBold.ttf */; };
+		CFBBB62A6E241CC4B6D0658A /* TipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0525B16831CFB491044BA87E /* TipTests.swift */; };
+		D24A3BC8E9E77890FF1400AF /* BankAccountCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10CBD41B853B72D4BD31D7E /* BankAccountCard.swift */; };
+		D30C1B5A9AA8EF2FDE27B4F8 /* PendingPaymentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E4F7F44330A74EDF71BE93 /* PendingPaymentsTests.swift */; };
+		D3E2507F0CF657DA90C6912E /* CoBoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285CA4D6FE7DD5172D35015E /* CoBoApp.swift */; };
+		D9E0B4A974A6C3FD165A12B4 /* BackNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758D1C1173A49C932D18A8BB /* BackNavigationTests.swift */; };
+		DB93B884E5A7E1D7417C8109 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59D810E63D7AA4E851328EA7 /* Models.swift */; };
+		DC22C67C5C4396E3EF7B7FF7 /* PaperShaders-NOTICE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0D7D63A27C03001E181A16BD /* PaperShaders-NOTICE.txt */; };
+		E058432C15FCB53231C00ABF /* VentasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A498C1D5CEB324B22A2A66A /* VentasView.swift */; };
+		E08D15CC8E11CDBC28D7343A /* MainSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA1CF78D19E0B9703AFBF10 /* MainSheets.swift */; };
+		E516EE177C454048D6A5365C /* Newsreader-WelcomeItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 319DC78A836F037B57AA5A3B /* Newsreader-WelcomeItalic.ttf */; };
+		E9BFEC881CC7710FB199A81C /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74A839A1E9087A3D937AE69C /* Motion.swift */; };
+		ECF498727E37DA8565B6C124 /* LocalProductAttributesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E37B46F608B153198FC38D83 /* LocalProductAttributesTests.swift */; };
+		EE6A1667E9CE68A1B71BC892 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0001AE0C3298FD615022A60 /* Theme.swift */; };
+		F6DF983B2D86307E342A2408 /* ScreenshotScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A49616D537B7C5584B599BF /* ScreenshotScenario.swift */; };
+		FB61B38CB8D96BDE5DA3D3AE /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EB036E51EA0AF01611E8BDE5 /* Inter-Medium.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		118748A348596AC1C46EB0A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9D8FEDD7E4DBCFABF4E2757B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 62BE79A82F1C2750BDDB8565;
+			remoteInfo = CoBo;
+		};
+		72D41BB746EE6501F9B2F403 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9D8FEDD7E4DBCFABF4E2757B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 62BE79A82F1C2750BDDB8565;
+			remoteInfo = CoBo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0525B16831CFB491044BA87E /* TipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipTests.swift; sourceTree = "<group>"; };
+		0B3B5278472B55D2E70066CD /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		0CCB7BC03D85CE3C097D25B7 /* PaymentPolishTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentPolishTests.swift; sourceTree = "<group>"; };
+		0D7D63A27C03001E181A16BD /* PaperShaders-NOTICE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "PaperShaders-NOTICE.txt"; sourceTree = "<group>"; };
+		1CAB7489363D068A95E2D877 /* ChargeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChargeViews.swift; sourceTree = "<group>"; };
+		276B9D318218CEAD23B56551 /* ShopifyViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopifyViews.swift; sourceTree = "<group>"; };
+		A7899B2C5B7F934E099CA6B6 /* WooCommerceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WooCommerceViews.swift; sourceTree = "<group>"; };
+		285CA4D6FE7DD5172D35015E /* CoBoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoBoApp.swift; sourceTree = "<group>"; };
+		2A498C1D5CEB324B22A2A66A /* VentasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentasView.swift; sourceTree = "<group>"; };
+		2BC204AC0B526570CFE0E048 /* CoBoDithering.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = CoBoDithering.metal; sourceTree = "<group>"; };
+		2E5EA9EE7994E17CD76F3D55 /* PaperShaders-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "PaperShaders-LICENSE.txt"; sourceTree = "<group>"; };
+		30D3ABB9BB778C218CD76E88 /* MotionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionTests.swift; sourceTree = "<group>"; };
+		319DC78A836F037B57AA5A3B /* Newsreader-WelcomeItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Newsreader-WelcomeItalic.ttf"; sourceTree = "<group>"; };
+		330AFC5D7078FA4732BAE60B /* DemoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoService.swift; sourceTree = "<group>"; };
+		38646044B74AB2FA00E8D357 /* CoBo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CoBo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BFF536AFC91A308D5043677 /* SocialAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialAuth.swift; sourceTree = "<group>"; };
+		3F8E9076B244C876C99C0020 /* VentasChartTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentasChartTests.swift; sourceTree = "<group>"; };
+		433B4234C8A171F0B160F076 /* Newsreader-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Newsreader-OFL.txt"; sourceTree = "<group>"; };
+		4A6099521344F1F4D7AC7D3E /* BackNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackNavigation.swift; sourceTree = "<group>"; };
+		5166BECE0280CC0173ACB067 /* TipViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipViews.swift; sourceTree = "<group>"; };
+		549E09617545EF016A60B793 /* InteractionStatesGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionStatesGallery.swift; sourceTree = "<group>"; };
+		551AA280304684A814656F0F /* LiveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveService.swift; sourceTree = "<group>"; };
+		59D810E63D7AA4E851328EA7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		5BCFF593E4F2266CC134B152 /* Validation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validation.swift; sourceTree = "<group>"; };
+		5EE42F2093D5212B98ABA40E /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		68132772A38C767C76DDA28F /* PendingSwipeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingSwipeUITests.swift; sourceTree = "<group>"; };
+		68802FAE3B8A6F98EDD38629 /* VentasCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VentasCharts.swift; sourceTree = "<group>"; };
+		6E77DE8EDBE0372C18A8DCC3 /* CategoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryTests.swift; sourceTree = "<group>"; };
+		70C1CE974AD70C04A5E585F5 /* ProductViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductViews.swift; sourceTree = "<group>"; };
+		73600A0B5E075579F3F006B4 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.ttf"; sourceTree = "<group>"; };
+		73B05269C95C71FC1A8F5E4B /* CoBoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoBoService.swift; sourceTree = "<group>"; };
+		748FC8123DB6C991FD8F5558 /* LiveCloudPhotoE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCloudPhotoE2ETests.swift; sourceTree = "<group>"; };
+		74A839A1E9087A3D937AE69C /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		752B7CACD465BC7EE6D8556E /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		7572C3EAAEFE00EC33FC7BD5 /* SalesReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalesReport.swift; sourceTree = "<group>"; };
+		758D1C1173A49C932D18A8BB /* BackNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackNavigationTests.swift; sourceTree = "<group>"; };
+		772999647678E624FF5E13F3 /* PendingPayments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingPayments.swift; sourceTree = "<group>"; };
+		8183D186728772FF81825E95 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		875694093D0A049A4551FCD9 /* CatalogViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViews.swift; sourceTree = "<group>"; };
+		8A49616D537B7C5584B599BF /* ScreenshotScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotScenario.swift; sourceTree = "<group>"; };
+		91794046C3092E99ED2AC15A /* Inter-OFL-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Inter-OFL-LICENSE.txt"; sourceTree = "<group>"; };
+		95B87EA2882541F451D6930C /* Tips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tips.swift; sourceTree = "<group>"; };
+		98E78162052C4EE7AEB62882 /* OnboardingV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingV2.swift; sourceTree = "<group>"; };
+		A0001AE0C3298FD615022A60 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A0E03C121F0282553D4740EE /* CajaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CajaView.swift; sourceTree = "<group>"; };
+		A128B3E70AE0EBD86717384A /* PendingChargesViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingChargesViews.swift; sourceTree = "<group>"; };
+		A1AC514C9BEE1601E9B577AD /* AuthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTests.swift; sourceTree = "<group>"; };
+		B3E4F7F44330A74EDF71BE93 /* PendingPaymentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingPaymentsTests.swift; sourceTree = "<group>"; };
+		BC2A7D064247399FD73359EF /* CoBoDitheringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoBoDitheringTests.swift; sourceTree = "<group>"; };
+		BD14C40946EEB7D14A03B220 /* CoBoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoBoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4CF2FB9F9C41D162AF4AF69 /* Money.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Money.swift; sourceTree = "<group>"; };
+		C65B9963F2C4AE146A650BB4 /* MainShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainShell.swift; sourceTree = "<group>"; };
+		CA0B306A734864AD0FF07531 /* States.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = States.swift; sourceTree = "<group>"; };
+		CD0B2DE2A27ABB3AD63A2875 /* CoBoDitheringBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoBoDitheringBackdrop.swift; sourceTree = "<group>"; };
+		CD2D7DEFBDEAB346F47EB414 /* ShopifyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopifyModel.swift; sourceTree = "<group>"; };
+		4FE00BC77D3D75D71BEFC363 /* WooCommerceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WooCommerceModel.swift; sourceTree = "<group>"; };
+		CD482AFD3208B48E9BB57FDF /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		D0A50BA11FE98D2253F2EB6D /* OnboardingV2Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingV2Tests.swift; sourceTree = "<group>"; };
+		D10CBD41B853B72D4BD31D7E /* BankAccountCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankAccountCard.swift; sourceTree = "<group>"; };
+		D262F959C90CB4064576947B /* Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Appearance.swift; sourceTree = "<group>"; };
+		D594953E4D6AC81D8577EA4C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D59AEDDB6FF6B9A9A51C8F25 /* PhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTests.swift; sourceTree = "<group>"; };
+		D629F04C7848D84FD565A3FD /* ShopifyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopifyTests.swift; sourceTree = "<group>"; };
+		A04B07F64E58B1E06A7D558F /* WooCommerceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WooCommerceTests.swift; sourceTree = "<group>"; };
+		DFA1CF78D19E0B9703AFBF10 /* MainSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSheets.swift; sourceTree = "<group>"; };
+		E31838F248CE4C3A8DAB6ECB /* CoBoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoBoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E32EDCD06F4921180A4FBCD5 /* Shopify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shopify.swift; sourceTree = "<group>"; };
+		B3502AD34E730A4086016816 /* WooCommerce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WooCommerce.swift; sourceTree = "<group>"; };
+		E37B46F608B153198FC38D83 /* LocalProductAttributesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalProductAttributesTests.swift; sourceTree = "<group>"; };
+		E436323EDB7B6D008B8AE814 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		E6DFB86A88C053AE766E6F52 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EB036E51EA0AF01611E8BDE5 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.ttf"; sourceTree = "<group>"; };
+		EBBCEA759FB6CADC8399E649 /* CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
+		EC9EF64702BF52D5812A1170 /* InteractionStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionStateTests.swift; sourceTree = "<group>"; };
+		ECC44B3A9ABAAFAC9FAD8A22 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.ttf"; sourceTree = "<group>"; };
+		FCDE1628420228590C0ED8A6 /* ProductPhotos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductPhotos.swift; sourceTree = "<group>"; };
+		FE14A07CE5C2A80EDF1D687E /* CloudMilestoneIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMilestoneIntegrationTests.swift; sourceTree = "<group>"; };
+		FEECC25A9E736C77C4631805 /* CoBo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CoBo.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		003E92FD2CB89B48E553E786 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CD482AFD3208B48E9BB57FDF /* AppModel.swift */,
+				285CA4D6FE7DD5172D35015E /* CoBoApp.swift */,
+				549E09617545EF016A60B793 /* InteractionStatesGallery.swift */,
+				8A49616D537B7C5584B599BF /* ScreenshotScenario.swift */,
+				CD2D7DEFBDEAB346F47EB414 /* ShopifyModel.swift */,
+				4FE00BC77D3D75D71BEFC363 /* WooCommerceModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		156C579B853A5F004C52CB70 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				73B05269C95C71FC1A8F5E4B /* CoBoService.swift */,
+				330AFC5D7078FA4732BAE60B /* DemoService.swift */,
+				551AA280304684A814656F0F /* LiveService.swift */,
+				8183D186728772FF81825E95 /* Platform.swift */,
+				FCDE1628420228590C0ED8A6 /* ProductPhotos.swift */,
+				0B3B5278472B55D2E70066CD /* SessionStore.swift */,
+				3BFF536AFC91A308D5043677 /* SocialAuth.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4DE80C11F51C7BBB82F3BC68 /* CoBoTests */ = {
+			isa = PBXGroup;
+			children = (
+				A1AC514C9BEE1601E9B577AD /* AuthTests.swift */,
+				758D1C1173A49C932D18A8BB /* BackNavigationTests.swift */,
+				6E77DE8EDBE0372C18A8DCC3 /* CategoryTests.swift */,
+				FE14A07CE5C2A80EDF1D687E /* CloudMilestoneIntegrationTests.swift */,
+				BC2A7D064247399FD73359EF /* CoBoDitheringTests.swift */,
+				EBBCEA759FB6CADC8399E649 /* CoreTests.swift */,
+				EC9EF64702BF52D5812A1170 /* InteractionStateTests.swift */,
+				748FC8123DB6C991FD8F5558 /* LiveCloudPhotoE2ETests.swift */,
+				E37B46F608B153198FC38D83 /* LocalProductAttributesTests.swift */,
+				30D3ABB9BB778C218CD76E88 /* MotionTests.swift */,
+				D0A50BA11FE98D2253F2EB6D /* OnboardingV2Tests.swift */,
+				0CCB7BC03D85CE3C097D25B7 /* PaymentPolishTests.swift */,
+				B3E4F7F44330A74EDF71BE93 /* PendingPaymentsTests.swift */,
+				D59AEDDB6FF6B9A9A51C8F25 /* PhotoTests.swift */,
+				D629F04C7848D84FD565A3FD /* ShopifyTests.swift */,
+				A04B07F64E58B1E06A7D558F /* WooCommerceTests.swift */,
+				0525B16831CFB491044BA87E /* TipTests.swift */,
+				3F8E9076B244C876C99C0020 /* VentasChartTests.swift */,
+			);
+			path = CoBoTests;
+			sourceTree = "<group>";
+		};
+		7E1CA68B975DC7FB82B7165E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				752B7CACD465BC7EE6D8556E /* Catalog.swift */,
+				59D810E63D7AA4E851328EA7 /* Models.swift */,
+				C4CF2FB9F9C41D162AF4AF69 /* Money.swift */,
+				772999647678E624FF5E13F3 /* PendingPayments.swift */,
+				7572C3EAAEFE00EC33FC7BD5 /* SalesReport.swift */,
+				E32EDCD06F4921180A4FBCD5 /* Shopify.swift */,
+				B3502AD34E730A4086016816 /* WooCommerce.swift */,
+				95B87EA2882541F451D6930C /* Tips.swift */,
+				5BCFF593E4F2266CC134B152 /* Validation.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		7EC4112A5F4FC892AD7FECEB /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				4A6099521344F1F4D7AC7D3E /* BackNavigation.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		8D925D0D23BC2AAEFEE128D9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38646044B74AB2FA00E8D357 /* CoBo.app */,
+				E31838F248CE4C3A8DAB6ECB /* CoBoTests.xctest */,
+				BD14C40946EEB7D14A03B220 /* CoBoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A90FC2B5390CB1D5B9A178A2 /* CoBo */ = {
+			isa = PBXGroup;
+			children = (
+				FEECC25A9E736C77C4631805 /* CoBo.entitlements */,
+				D594953E4D6AC81D8577EA4C /* Info.plist */,
+				003E92FD2CB89B48E553E786 /* App */,
+				7E1CA68B975DC7FB82B7165E /* Core */,
+				AE5B9B7A32C12EE5F47A31EB /* Design */,
+				B153E49717E5FD35806C019D /* Features */,
+				7EC4112A5F4FC892AD7FECEB /* Navigation */,
+				AA092EE41F2DB6E2CE18B8E2 /* Resources */,
+				156C579B853A5F004C52CB70 /* Services */,
+			);
+			path = CoBo;
+			sourceTree = "<group>";
+		};
+		AA092EE41F2DB6E2CE18B8E2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E6DFB86A88C053AE766E6F52 /* Assets.xcassets */,
+				D4F40985985E869DB628EE02 /* Fonts */,
+				D1D55CDA83AEA574945F1177 /* Licenses */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AE5B9B7A32C12EE5F47A31EB /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				D262F959C90CB4064576947B /* Appearance.swift */,
+				D10CBD41B853B72D4BD31D7E /* BankAccountCard.swift */,
+				2BC204AC0B526570CFE0E048 /* CoBoDithering.metal */,
+				CD0B2DE2A27ABB3AD63A2875 /* CoBoDitheringBackdrop.swift */,
+				E436323EDB7B6D008B8AE814 /* Components.swift */,
+				74A839A1E9087A3D937AE69C /* Motion.swift */,
+				CA0B306A734864AD0FF07531 /* States.swift */,
+				A0001AE0C3298FD615022A60 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		B153E49717E5FD35806C019D /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				F25199C341FC7D40074208FF /* Main */,
+				C40E988D2D72250B4265CBD7 /* Onboarding */,
+				EBD94D332920B679C6934A30 /* Products */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BDDC0ED8E7F2C3114006DDF0 = {
+			isa = PBXGroup;
+			children = (
+				A90FC2B5390CB1D5B9A178A2 /* CoBo */,
+				4DE80C11F51C7BBB82F3BC68 /* CoBoTests */,
+				E30B80DCADDF19AA4C263890 /* CoBoUITests */,
+				8D925D0D23BC2AAEFEE128D9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C40E988D2D72250B4265CBD7 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				5EE42F2093D5212B98ABA40E /* OnboardingFlow.swift */,
+				98E78162052C4EE7AEB62882 /* OnboardingV2.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		D1D55CDA83AEA574945F1177 /* Licenses */ = {
+			isa = PBXGroup;
+			children = (
+				433B4234C8A171F0B160F076 /* Newsreader-OFL.txt */,
+				2E5EA9EE7994E17CD76F3D55 /* PaperShaders-LICENSE.txt */,
+				0D7D63A27C03001E181A16BD /* PaperShaders-NOTICE.txt */,
+			);
+			path = Licenses;
+			sourceTree = "<group>";
+		};
+		D4F40985985E869DB628EE02 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				EB036E51EA0AF01611E8BDE5 /* Inter-Medium.ttf */,
+				91794046C3092E99ED2AC15A /* Inter-OFL-LICENSE.txt */,
+				ECC44B3A9ABAAFAC9FAD8A22 /* Inter-Regular.ttf */,
+				73600A0B5E075579F3F006B4 /* Inter-SemiBold.ttf */,
+				319DC78A836F037B57AA5A3B /* Newsreader-WelcomeItalic.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		E30B80DCADDF19AA4C263890 /* CoBoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				68132772A38C767C76DDA28F /* PendingSwipeUITests.swift */,
+			);
+			path = CoBoUITests;
+			sourceTree = "<group>";
+		};
+		EBD94D332920B679C6934A30 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				875694093D0A049A4551FCD9 /* CatalogViews.swift */,
+				70C1CE974AD70C04A5E585F5 /* ProductViews.swift */,
+			);
+			path = Products;
+			sourceTree = "<group>";
+		};
+		F25199C341FC7D40074208FF /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				A0E03C121F0282553D4740EE /* CajaView.swift */,
+				1CAB7489363D068A95E2D877 /* ChargeViews.swift */,
+				DFA1CF78D19E0B9703AFBF10 /* MainSheets.swift */,
+				C65B9963F2C4AE146A650BB4 /* MainShell.swift */,
+				A128B3E70AE0EBD86717384A /* PendingChargesViews.swift */,
+				276B9D318218CEAD23B56551 /* ShopifyViews.swift */,
+				A7899B2C5B7F934E099CA6B6 /* WooCommerceViews.swift */,
+				5166BECE0280CC0173ACB067 /* TipViews.swift */,
+				68802FAE3B8A6F98EDD38629 /* VentasCharts.swift */,
+				2A498C1D5CEB324B22A2A66A /* VentasView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2BD245F3086A98591B928667 /* CoBoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0580A8AE24F663A45AEB1C2 /* Build configuration list for PBXNativeTarget "CoBoUITests" */;
+			buildPhases = (
+				36FE12E5B21E28BF88837470 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				35DC0E8E8C3DB3FAAD2C96C9 /* PBXTargetDependency */,
+			);
+			name = CoBoUITests;
+			packageProductDependencies = (
+			);
+			productName = CoBoUITests;
+			productReference = BD14C40946EEB7D14A03B220 /* CoBoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		62BE79A82F1C2750BDDB8565 /* CoBo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C366A1387948ADB169B10C0 /* Build configuration list for PBXNativeTarget "CoBo" */;
+			buildPhases = (
+				DC53FB41DBF6F0155D5FD0CA /* Sources */,
+				5650AFB9027935937D5B0319 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CoBo;
+			packageProductDependencies = (
+			);
+			productName = CoBo;
+			productReference = 38646044B74AB2FA00E8D357 /* CoBo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		94531FA96685757BC137ECD5 /* CoBoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DEBD4B0C611CE956901064AE /* Build configuration list for PBXNativeTarget "CoBoTests" */;
+			buildPhases = (
+				C0D13B2114DD8D8F2322BFE2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				173CE90A4E76B01E5F461412 /* PBXTargetDependency */,
+			);
+			name = CoBoTests;
+			packageProductDependencies = (
+			);
+			productName = CoBoTests;
+			productReference = E31838F248CE4C3A8DAB6ECB /* CoBoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9D8FEDD7E4DBCFABF4E2757B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2BD245F3086A98591B928667 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 62BE79A82F1C2750BDDB8565;
+					};
+					62BE79A82F1C2750BDDB8565 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					94531FA96685757BC137ECD5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D2EBD8585061EE236E9CBD20 /* Build configuration list for PBXProject "CoBo" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				es,
+			);
+			mainGroup = BDDC0ED8E7F2C3114006DDF0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8D925D0D23BC2AAEFEE128D9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				62BE79A82F1C2750BDDB8565 /* CoBo */,
+				94531FA96685757BC137ECD5 /* CoBoTests */,
+				2BD245F3086A98591B928667 /* CoBoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5650AFB9027935937D5B0319 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				037EE9E017EFE7C883A8C389 /* Assets.xcassets in Resources */,
+				FB61B38CB8D96BDE5DA3D3AE /* Inter-Medium.ttf in Resources */,
+				62C8C0270CA5ACDCF3C543ED /* Inter-OFL-LICENSE.txt in Resources */,
+				10179CCCCB3723711613BEA8 /* Inter-Regular.ttf in Resources */,
+				CD144A062E7EE3A88A7F9135 /* Inter-SemiBold.ttf in Resources */,
+				6BC7C6292E4315E90073CF6E /* Newsreader-OFL.txt in Resources */,
+				E516EE177C454048D6A5365C /* Newsreader-WelcomeItalic.ttf in Resources */,
+				097862694CF1AFB9BE86F378 /* PaperShaders-LICENSE.txt in Resources */,
+				DC22C67C5C4396E3EF7B7FF7 /* PaperShaders-NOTICE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		36FE12E5B21E28BF88837470 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48AE4482ACD86733C2D5A0EE /* PendingSwipeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D13B2114DD8D8F2322BFE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				620ADA91A79F8508F0AB288D /* AuthTests.swift in Sources */,
+				D9E0B4A974A6C3FD165A12B4 /* BackNavigationTests.swift in Sources */,
+				23B075391B5FFD2A26BAB48C /* CategoryTests.swift in Sources */,
+				2DB601DFFF1A38DC60E18BC4 /* CloudMilestoneIntegrationTests.swift in Sources */,
+				3BA3B18504D0D88BD9B26C30 /* CoBoDitheringTests.swift in Sources */,
+				77B546FC1FE093F81EC58D02 /* CoreTests.swift in Sources */,
+				B5E1BED2BB15A3AB9D04F4B7 /* InteractionStateTests.swift in Sources */,
+				9E5ECC512E7238E9011820CE /* LiveCloudPhotoE2ETests.swift in Sources */,
+				ECF498727E37DA8565B6C124 /* LocalProductAttributesTests.swift in Sources */,
+				594EC5ABAE6B7FD7577B51EA /* MotionTests.swift in Sources */,
+				A3D21A5465E1F329BCFF4214 /* OnboardingV2Tests.swift in Sources */,
+				24258081909C7211B5AE52F0 /* PaymentPolishTests.swift in Sources */,
+				D30C1B5A9AA8EF2FDE27B4F8 /* PendingPaymentsTests.swift in Sources */,
+				099796A3BBD26EC02858FEE7 /* PhotoTests.swift in Sources */,
+				2D1804670D3CA8DB88F4ACC0 /* ShopifyTests.swift in Sources */,
+				2790D3A2DC2E6DE487318340 /* WooCommerceTests.swift in Sources */,
+				CFBBB62A6E241CC4B6D0658A /* TipTests.swift in Sources */,
+				1D57143C4DF19ED6B0A2A557 /* VentasChartTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC53FB41DBF6F0155D5FD0CA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28AB3840C2E98112EDFF18E0 /* AppModel.swift in Sources */,
+				3716845898CE192EA7EA2AA3 /* Appearance.swift in Sources */,
+				BD36DAD2EFA13516C4CF75FD /* BackNavigation.swift in Sources */,
+				D24A3BC8E9E77890FF1400AF /* BankAccountCard.swift in Sources */,
+				0D69075DAB1F1CBA54E4624C /* CajaView.swift in Sources */,
+				84FDBDDE400412EA12FBBFA2 /* Catalog.swift in Sources */,
+				40D26358F235A13DF93CED9B /* CatalogViews.swift in Sources */,
+				563ABB1EC39524BB9281BC20 /* ChargeViews.swift in Sources */,
+				D3E2507F0CF657DA90C6912E /* CoBoApp.swift in Sources */,
+				C4CFEDD79D921619793B6635 /* CoBoDithering.metal in Sources */,
+				9ECD549201C87405963AEA81 /* CoBoDitheringBackdrop.swift in Sources */,
+				1DA754869A32BB19A7B0252A /* CoBoService.swift in Sources */,
+				1D755F69D4E77F3A05B9F068 /* Components.swift in Sources */,
+				2754CFAF2E0CC084061043A6 /* DemoService.swift in Sources */,
+				7847EB0D5B050A30E14912E6 /* InteractionStatesGallery.swift in Sources */,
+				0D9A88D39C377AD444FBFF81 /* LiveService.swift in Sources */,
+				E08D15CC8E11CDBC28D7343A /* MainSheets.swift in Sources */,
+				24A619CF43C2521FFB18F273 /* MainShell.swift in Sources */,
+				DB93B884E5A7E1D7417C8109 /* Models.swift in Sources */,
+				855E7F94BB98951DBF0DF845 /* Money.swift in Sources */,
+				E9BFEC881CC7710FB199A81C /* Motion.swift in Sources */,
+				42DBDA05637F720F5FB02027 /* OnboardingFlow.swift in Sources */,
+				C9D2B25EB2B7B4448BC4179B /* OnboardingV2.swift in Sources */,
+				4BB7204776E7A254C7E33AA1 /* PendingChargesViews.swift in Sources */,
+				C01D8B743C7B47CF15951155 /* PendingPayments.swift in Sources */,
+				2C387E230D9799772FF3DC33 /* Platform.swift in Sources */,
+				89FA0B7BD64E9DAD211325FD /* ProductPhotos.swift in Sources */,
+				3A1EFBAE7D8C5A4EE1CF0661 /* ProductViews.swift in Sources */,
+				A2E759C2101811464DFE2829 /* SalesReport.swift in Sources */,
+				F6DF983B2D86307E342A2408 /* ScreenshotScenario.swift in Sources */,
+				23B22063A39E228331138C3E /* SessionStore.swift in Sources */,
+				3989741BB77420E00C7D0063 /* Shopify.swift in Sources */,
+				B2B463023C037A228704D0E7 /* WooCommerce.swift in Sources */,
+				77CF8DC43264C86E6A6C3468 /* ShopifyModel.swift in Sources */,
+				7C4215BB1CFA053CB5B92049 /* WooCommerceModel.swift in Sources */,
+				BE69CFC6F1E49D9151D5295B /* ShopifyViews.swift in Sources */,
+				0477096EEA7F94FB1C40D283 /* WooCommerceViews.swift in Sources */,
+				67A0556965974B3B96B5B641 /* SocialAuth.swift in Sources */,
+				44D124F9CE86578E064BE62E /* States.swift in Sources */,
+				EE6A1667E9CE68A1B71BC892 /* Theme.swift in Sources */,
+				4C50D9498582741D8CA04A77 /* TipViews.swift in Sources */,
+				6E986C9E31F8FC365DABFBF8 /* Tips.swift in Sources */,
+				1DB8DFCB2A2C1A0505CFBDA3 /* Validation.swift in Sources */,
+				5AAAD0F353C535CBC4C38FF3 /* VentasCharts.swift in Sources */,
+				E058432C15FCB53231C00ABF /* VentasView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		173CE90A4E76B01E5F461412 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 62BE79A82F1C2750BDDB8565 /* CoBo */;
+			targetProxy = 72D41BB746EE6501F9B2F403 /* PBXContainerItemProxy */;
+		};
+		35DC0E8E8C3DB3FAAD2C96C9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 62BE79A82F1C2750BDDB8565 /* CoBo */;
+			targetProxy = 118748A348596AC1C46EB0A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B055BACF272D5190A258048 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CoBo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CoBo";
+			};
+			name = Release;
+		};
+		26A67633741BE11C836FC840 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CoBo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CoBo";
+			};
+			name = Debug;
+		};
+		62256E84AE85E4B7DAA5C27E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CoBo;
+			};
+			name = Debug;
+		};
+		638A254F35A1F7F9663F6835 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CoBo;
+			};
+			name = Release;
+		};
+		9A7A0C4752F422ADEF388CA2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		A91DBD45F08A0FBBE44D756E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		F6CC2B728AE4A11EF75FE5F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COBO_API_BASE_URL = "";
+				COBO_APPLICATION_BASE_URL = "";
+				COBO_APP_ID = "$(DEVELOPMENT_TEAM).$(PRODUCT_BUNDLE_IDENTIFIER)";
+				COBO_AUTH_EMAIL_DELIVERY = off;
+				COBO_AUTH_PASSWORD_RESET = off;
+				COBO_BACKEND_ENV = "";
+				COBO_OAUTH_CALLBACK_URL = "";
+				COBO_OAUTH_PROVIDERS = "";
+				COBO_SERVICE_MODE = demo;
+				COBO_VOLCANO_ANON_KEY = "";
+				CODE_SIGN_ENTITLEMENTS = CoBo/CoBo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CoBo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app;
+				PRODUCT_NAME = CoBo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F8F6FC274D746D9CE817BBC2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COBO_API_BASE_URL = "";
+				COBO_APPLICATION_BASE_URL = "";
+				COBO_APP_ID = "$(DEVELOPMENT_TEAM).$(PRODUCT_BUNDLE_IDENTIFIER)";
+				COBO_AUTH_EMAIL_DELIVERY = off;
+				COBO_AUTH_PASSWORD_RESET = off;
+				COBO_BACKEND_ENV = "";
+				COBO_OAUTH_CALLBACK_URL = "";
+				COBO_OAUTH_PROVIDERS = "";
+				COBO_SERVICE_MODE = demo;
+				COBO_VOLCANO_ANON_KEY = "";
+				CODE_SIGN_ENTITLEMENTS = CoBo/CoBo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CoBo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.app;
+				PRODUCT_NAME = CoBo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C366A1387948ADB169B10C0 /* Build configuration list for PBXNativeTarget "CoBo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6CC2B728AE4A11EF75FE5F1 /* Debug */,
+				F8F6FC274D746D9CE817BBC2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C0580A8AE24F663A45AEB1C2 /* Build configuration list for PBXNativeTarget "CoBoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62256E84AE85E4B7DAA5C27E /* Debug */,
+				638A254F35A1F7F9663F6835 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D2EBD8585061EE236E9CBD20 /* Build configuration list for PBXProject "CoBo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A91DBD45F08A0FBBE44D756E /* Debug */,
+				9A7A0C4752F422ADEF388CA2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DEBD4B0C611CE956901064AE /* Build configuration list for PBXNativeTarget "CoBoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26A67633741BE11C836FC840 /* Debug */,
+				0B055BACF272D5190A258048 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9D8FEDD7E4DBCFABF4E2757B /* Project object */;
+}

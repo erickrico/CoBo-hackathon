@@ -1,0 +1,40 @@
+# Isolated simulator harness; production sources are compiled unchanged, with a test-only app entry point.
+name: RealShareQA
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  CoBo:
+    type: application
+    platform: iOS
+    sources:
+      - path: ../CoBo
+        excludes: [App/CoBoApp.swift, Info.plist]
+      - path: SharingFixtureApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.cobo.realshareqa
+        GENERATE_INFOPLIST_FILE: YES
+        COBO_SERVICE_MODE: demo
+        SWIFT_VERSION: '5.10'
+        CODE_SIGNING_ALLOWED: NO
+        TARGETED_DEVICE_FAMILY: '1'
+  ShareUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PaymentSharingUITests.swift]
+    dependencies:
+      - target: CoBo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.cobo.realshareqa.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  CoBo:
+    build:
+      targets:
+        CoBo: all
+        ShareUITests: [test]
+    test:
+      targets: [ShareUITests]

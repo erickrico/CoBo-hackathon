@@ -1,0 +1,18 @@
+# CoBo AWS connector configuration; contains no secrets.
+client_id = "503961d29ae4649ad2b9ffc229fbc818"
+name = "CoBo"
+application_url = "https://br1ob46lf3.execute-api.us-east-2.amazonaws.com/health"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_inventory,read_locations,read_orders,write_orders,write_inventory"
+
+[auth]
+redirect_urls = ["https://br1ob46lf3.execute-api.us-east-2.amazonaws.com/oauth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["products/create", "products/update", "products/delete", "inventory_levels/update", "inventory_levels/connect", "inventory_levels/disconnect", "locations/create", "locations/update", "locations/delete", "orders/create", "orders/updated", "orders/cancelled", "app/uninstalled", "app/scopes_update"]
+uri = "https://br1ob46lf3.execute-api.us-east-2.amazonaws.com/webhooks/shopify"

@@ -1,0 +1,20 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-12-06T07:36:33.675700Z",
+  "scope": "read-only local preflight; no orders or public auth",
+  "currency": "MXN",
+  "catalog": {
+    "complete": true,
+    "importedCount": 44,
+    "acceptanceFixtureCount": 4,
+    "identitiesMatched": true
+  },
+  "stockBefore": {
+    "10": 28,
+    "11": 18,
+    "13": 10,
+    "parent-12": null,
+    "14": 14
+  },
+  "orderCreates": 0
+}

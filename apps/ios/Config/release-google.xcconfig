@@ -1,0 +1,10 @@
+// Google auth candidate for the CoBo cloud demo. Choose explicitly with -xcconfig.
+#include "../build/ui-verification/cloud.xcconfig"
+COBO_SERVICE_MODE = live
+COBO_BACKEND_ENV = demo
+// Build number: never set here. scripts/testflight.py appends it after App Store Connect preflight.
+DEVELOPMENT_TEAM = 8V8Z9ZQ725
+COBO_OAUTH_PROVIDERS = google
+COBO_OAUTH_CALLBACK_URL = https:/$()/ea027c46-9cfb-43c4-9ee2-aaf76eede6b1.frontends.volcano.run/auth/callback
+COBO_AUTH_EMAIL_DELIVERY = on
+COBO_AUTH_PASSWORD_RESET = off

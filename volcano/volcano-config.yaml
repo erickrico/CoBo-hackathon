@@ -1,0 +1,252 @@
+# CoBo Volcano declarative config. NOT applied this wave (no cloud deploy).
+# Functions must be deployed before `config deploy`; buckets must already exist.
+# Variables are managed with `volcano cloud variables deploy` (volcano.env),
+# so this file intentionally has no `variables` section.
+version: 1
+
+buckets:
+  # Private (no object is ever made public). Owner-prefix policies: a user can
+  # only touch `{their uid}/…`. Paths are `{uid}/products/{productId}/{uploadId}.{ext}`
+  # (contract §4.1). These four policies REPLACE the bucket's default policies
+  # on config deploy (declared policies are fully synced).
+  - name: product-photos
+    file_size_limit: 5242880
+    allowed_mime_types: [image/jpeg, image/png, image/heic]
+    policies:
+      - name: owner-read
+        operation: SELECT
+        definition: "auth.uid() IS NOT NULL AND (storage.foldername(name))[1] = auth.uid()::text"
+      - name: owner-insert
+        operation: INSERT
+        definition: "auth.uid() IS NOT NULL AND (storage.foldername(name))[1] = auth.uid()::text"
+      - name: owner-update
+        operation: UPDATE
+        definition: "auth.uid() IS NOT NULL AND (storage.foldername(name))[1] = auth.uid()::text"
+      - name: owner-delete
+        operation: DELETE
+        definition: "auth.uid() IS NOT NULL AND (storage.foldername(name))[1] = auth.uid()::text"
+
+functions:
+  - name: sales-share
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_PAYMENT_SHARING_ENABLED, COBO_PAYMENT_SHARE_ORIGIN, COBO_PAYMENT_SHARE_SECRET]
+  - name: payment-share-resolve
+    visibility: public
+    invocation_mode: http
+    http_auth_mode: none
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_PAYMENT_SHARING_ENABLED, COBO_PAYMENT_SHARE_ORIGIN, COBO_PAYMENT_SHARE_SECRET]
+  # variable_scope: scoped = least privilege; every listed name must exist in
+  # the target project (cloud: set COBO_DATABASE=app). Volcano also adds names
+  # it detects in the source.
+  - name: merchant-me
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: merchant-profile-upsert
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: bank-account-submit
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: categories-list
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: categories-upsert
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: categories-reorder
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: categories-archive
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: products-list
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: products-upsert
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: products-archive
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: products-import
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: product-photo-prepare
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: product-photo-attach
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: product-photo-remove
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sales-create
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_LIVE_MULTI_CHARGE_ENABLED, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET]
+  - name: sales-get
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sales-list
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  # v0.9 pending payments (docs/contracts/pending-payments.md). Not deployed.
+  - name: sales-cancel
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sales-pending
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  # v0.6 (tips + Ventas reporting). Not deployed.
+  - name: sales-report
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: merchant-settings-update
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: account-delete
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sheets-connect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sheets-sync
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: sheets-disconnect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: devices-register
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_PUSH_ENABLED, APNS_ENVIRONMENTS]
+  # DEMO ONLY: refuses with 501 unless PEY_MODE=demo (persistent demo provider).
+  - name: demo-controls
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE]
+  - name: pey-webhook
+    visibility: public
+    invocation_mode: http
+    http_auth_mode: none
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, PEY_WEBHOOK_SECRET]
+  - name: reconcile-payments
+    visibility: private
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, CRON_SECRET]
+    schedulers:
+      - name: every-minute
+        cron: "* * * * *"
+        enabled: true
+        payload: { cronSecret: "${CRON_SECRET}" }
+  # APNs credentials are scoped to this function only.
+  - name: notifications-dispatch
+    visibility: private
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, CRON_SECRET, COBO_PUSH_ENABLED, APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY, APNS_TOPIC, APNS_ENVIRONMENTS]
+    schedulers:
+      - name: every-minute
+        cron: "* * * * *"
+        enabled: true
+        payload: { cronSecret: "${CRON_SECRET}" }
+
+  - name: shopify-status
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET]
+
+  - name: shopify-connect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET]
+
+  - name: shopify-refresh
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET]
+
+  - name: shopify-disconnect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET]
+
+  - name: shopify-dispatch
+    visibility: private
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CONNECTOR_URL, COBO_SHOPIFY_REQUEST_SECRET, CRON_SECRET]
+    schedulers:
+      - name: every-minute
+        cron: "* * * * *"
+        enabled: true
+        payload: { cronSecret: "${CRON_SECRET}" }
+
+  - name: shopify-bridge
+    visibility: public
+    invocation_mode: http
+    http_auth_mode: none
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_SHOPIFY_CALLBACK_SECRET, COBO_SHOPIFY_CALLBACK_URL]
+
+  - name: woocommerce-status
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET]
+
+  - name: woocommerce-connect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET]
+
+  - name: woocommerce-refresh
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET]
+
+  - name: woocommerce-disconnect
+    visibility: authenticated
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET]
+
+  - name: woocommerce-dispatch
+    visibility: private
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CONNECTOR_URL, COBO_WOOCOMMERCE_REQUEST_SECRET, CRON_SECRET]
+    schedulers:
+      - name: every-minute
+        cron: "* * * * *"
+        enabled: true
+        payload: { cronSecret: "${CRON_SECRET}" }
+
+  - name: woocommerce-bridge
+    visibility: public
+    invocation_mode: http
+    http_auth_mode: none
+    variable_scope: scoped
+    variables: [VOLCANO_API_URL, VOLCANO_ANON_KEY, VOLCANO_SERVICE_KEY, COBO_DATABASE, PEY_MODE, COBO_WOOCOMMERCE_CALLBACK_SECRET, COBO_WOOCOMMERCE_CALLBACK_URL]

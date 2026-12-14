@@ -1,0 +1,56 @@
+{
+  "result": "passed",
+  "recordedAt": "2026-12-06T06:16:06.766153Z",
+  "scope": "isolated local synthetic orders; no Pey charge or public auth",
+  "currency": "MXN",
+  "catalog": {
+    "complete": true,
+    "importedCount": 4,
+    "identitiesMatched": true
+  },
+  "orderCreates": 2,
+  "normal": {
+    "orderId": "18",
+    "state": "synced",
+    "errorCode": null,
+    "exactAccounting": true,
+    "duplicateCreates": 0
+  },
+  "lostResponse": {
+    "orderId": "19",
+    "state": "synced",
+    "errorCode": null,
+    "unknownBeforeReconciliation": true,
+    "recoveredAfterLedgerRestart": true,
+    "duplicateCreates": 0
+  },
+  "stockBefore": {
+    "10": 29,
+    "11": 19,
+    "13": 11,
+    "parent-12": null,
+    "14": 14
+  },
+  "stockAfterNormal": {
+    "10": 28,
+    "11": 19,
+    "13": 10,
+    "parent-12": null,
+    "14": 14
+  },
+  "stockAfterTimeout": {
+    "10": 28,
+    "11": 18,
+    "13": 10,
+    "parent-12": null,
+    "14": 14
+  },
+  "ownStockVariation": true,
+  "siblingAndParentUnchanged": true,
+  "remainingProof": [
+    "Public HTTPS wc-auth callback and KMS/DynamoDB durability",
+    "Native associated-domain return",
+    "Live verified Pey settlement",
+    "Production plugin and online-checkout interaction"
+  ]
+}
