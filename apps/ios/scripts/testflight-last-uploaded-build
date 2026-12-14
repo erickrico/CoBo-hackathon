@@ -1,0 +1,4 @@
+# Highest CFBundleVersion App Store Connect has accepted for mx.cobo.app (any marketing version).
+# Raise it only with `python3 apps/ios/scripts/testflight.py record-upload <n>` after an upload
+# shows up in App Store Connect, and commit the change. 0.1.0 (8) verified on TestFlight 2026-11-22.
+2026121210
