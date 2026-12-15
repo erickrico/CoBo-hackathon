@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import QRCode from 'qrcode';
 import glyphs from './glyphs.svg';
+import shopifyWordmark from '../assets/website/shopify.svg';
 import { createShaderRenderer } from '../assets/website-motion.js';
 import { amountCents, amountKey, dateLabel, folio, fullMoney, MAX_CENTS, money, saleStates, timeLabel } from './checkout.mjs';
 
@@ -67,24 +69,185 @@ function useDithering(canvas, edgeFade = 1) {
     };
   }, [canvas, edgeFade]);
 }
-function Dithering({ className, edgeFade }) {
+/**
+ * The shared shader band. `intensity` mirrors CoBoDitheringBackdrop(intensity:) and is applied once, as opacity
+ * over the page colour (the shader's backfill is the page colour, so this equals native's single multiply).
+ */
+export function Dithering({ className, edgeFade = 0, intensity = 1 }) {
   const canvas = useRef(null);
   useDithering(canvas, edgeFade);
-  return <div className={className} aria-hidden="true"><canvas ref={canvas}/></div>;
+  return <div className={className} aria-hidden="true" style={intensity < 1 ? { opacity: intensity } : undefined}><canvas ref={canvas}/></div>;
 }
 /** Native PaidCheck: the stroke draws in once (0.12 s, 0.7 s), then the seal settles. */
 function PaidSeal() {
   return <span className="paid-seal"><svg viewBox="-10 -10 157 126" aria-hidden="true">
     <path d="M0 53 L48 106 L137 0" pathLength="1"/></svg></span>;
 }
-export function Welcome({ demo, account }) {
-  return <main className="welcome">
+/* Brand marks, inlined from apps/ios Assets.xcassets (brand-google-g, brand-pey-logo) so the PWA ships no new files. */
+const peyPaths = ["M365.504 599.659C365.498 600.22 366.23 600.441 366.534 599.97C374.958 586.913 386.777 570.054 401.095 562.231C416.017 554.077 433.484 550 453.493 550C476.895 550 498.092 555.946 517.084 567.837C536.077 579.728 551 596.715 561.852 618.798C573.044 640.881 578.64 666.532 578.64 695.75C578.64 724.968 573.044 750.788 561.852 773.212C551 795.295 536.077 812.452 517.084 824.683C498.092 836.574 476.895 842.519 453.493 842.519C433.823 842.519 416.356 838.442 401.095 830.288C386.773 822.463 375.42 812.448 367.033 800.242C366.72 799.785 365.992 800.005 365.992 800.559V971.211C365.992 972.751 364.728 974 363.186 974C316.945 974 279 936.533 279 890.316V556.866C279 555.326 280.25 554.077 281.791 554.077H301.327C323.826 554.077 354.931 571.089 364.595 593.919C365.272 595.518 365.53 597.255 365.512 598.992L365.504 599.659ZM490.122 695.75C490.122 674.006 484.017 657.019 471.808 644.788C459.937 632.218 445.184 625.933 427.548 625.933C410.252 625.933 395.499 632.218 383.289 644.788C371.419 657.359 365.484 674.516 365.484 696.26C365.484 718.003 371.419 735.16 383.289 747.731C395.499 760.301 410.252 766.587 427.548 766.587C444.845 766.587 459.598 760.301 471.808 747.731C484.017 734.821 490.122 717.494 490.122 695.75Z","M889.398 691.673C889.398 706.228 876.881 717.154 862.319 717.154H691.597C691.272 717.154 691.016 717.433 691.043 717.757C692.48 735.13 698.06 748.519 707.783 757.923C717.957 767.096 730.336 771.683 744.92 771.683C765.981 771.683 780.816 763.046 789.424 745.773C789.909 744.799 790.893 744.163 791.982 744.163H879.197C881.017 744.163 882.35 745.877 881.854 747.627C876.946 764.933 868.608 780.596 856.84 794.615C844.63 809.564 829.199 821.285 810.546 829.779C791.892 838.272 771.035 842.519 747.972 842.519C720.162 842.519 695.404 836.574 673.698 824.683C651.992 812.792 635.035 795.805 622.825 773.721C610.616 751.638 604.511 725.817 604.511 696.26C604.511 666.702 610.446 640.881 622.317 618.798C634.526 596.715 651.484 579.728 673.189 567.837C694.895 555.946 719.823 550 747.972 550C775.444 550 799.862 555.776 821.229 567.327C842.595 578.878 859.214 595.356 871.084 616.76C883.294 638.163 889.398 663.135 889.398 691.673ZM797.58 668.74C799.122 668.74 800.378 667.491 800.311 665.952C799.71 652.306 794.643 641.344 785.109 633.067C774.935 624.234 762.217 619.817 746.955 619.817C732.371 619.817 719.992 624.064 709.818 632.558C700.664 640.462 694.742 651.457 692.051 665.541C691.731 667.218 693.042 668.74 694.75 668.74H797.58Z","M1217.21 554.077C1219.21 554.077 1220.56 556.116 1219.78 557.956L1065.02 922.494C1051.89 953.411 1021.54 973.49 987.941 973.49H954.077C952.052 973.49 950.701 971.403 951.531 969.557L1014.78 828.981C1014.84 828.84 1014.84 828.679 1014.78 828.536L901.025 557.947C900.252 556.109 901.603 554.077 903.598 554.077H938.203C973.271 554.077 1004.62 575.92 1016.76 608.805L1061.66 730.508C1061.84 730.995 1062.53 730.994 1062.71 730.507L1107.2 609.003C1119.28 576.015 1150.68 554.077 1185.83 554.077H1217.21Z"];
+export function PeyMark({ width = 44 }) {
+  return <svg className="pey-mark" viewBox="279 550 941 424" width={width} height={width * 424 / 941} role="img" aria-label="Pey">
+    {peyPaths.map(d => <path key={d.slice(0, 12)} d={d} fill="#0067F1"/>)}</svg>;
+}
+export function GoogleMark({ size = 20 }) {
+  return <svg aria-hidden="true" viewBox="0 0 48 48" width={size} height={size} className="glyph">
+    <path d="M43.61 20.46H24v7.92h11.3c-.49 2.55-1.96 4.71-4.17 6.16v5.12h6.75c3.93-3.62 6.2-8.95 6.2-15.28 0-1.45-.13-2.84-.47-4.2z" fill="#4285F4"/>
+    <path d="M24 44c5.6 0 10.3-1.86 13.73-5.04l-6.75-5.12c-1.87 1.25-4.26 2-6.98 2-5.4 0-9.98-3.65-11.63-8.56H5.41v5.29A20.74 20.74 0 0 0 24 44z" fill="#34A853"/>
+    <path d="M12.37 27.28a12.4 12.4 0 0 1 0-7.92v-5.29H5.41a20.7 20.7 0 0 0 0 18.5z" fill="#FBBC05"/>
+    <path d="M24 10.8c3.06 0 5.79 1.05 7.95 3.13l5.96-5.96A20 20 0 0 0 24 2.6 20.74 20.74 0 0 0 5.41 14.07l6.96 5.29C14.02 14.45 18.6 10.8 24 10.8z" fill="#EA4335"/></svg>;
+}
+function LockGlyph({ size = 17 }) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} className="glyph" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>;
+}
+/** Native RingSpinner: 18 px, 2 px stroke on a 25% track, one turn per 0.9 s. Decorative; the verb carries meaning. */
+export function Spinner() { return <span className="spinner" aria-hidden="true"/>; }
+/** Native LoadingLabel: spinner + explicit verb ("Validando…"), cross-faded in over 150 ms. */
+export function LoadingLabel({ verb }) { return <span className="loading-label"><Spinner/>{verb}</span>; }
+
+/**
+ * Welcome (native WelcomeView, Paper p-7-2). Backward compatible: with only {demo, account} it renders the
+ * public trial welcome unchanged. With `google` and/or `email` it renders the merchant sign-in welcome:
+ * Google (secondary, "Conectando…" while `googleState` is 'connecting') and correo; with Google absent or
+ * 'unavailable', correo becomes the primary action. `store` and `demo` add small tertiary trial links.
+ * googleState: 'loading' (providers not known yet) | 'idle' | 'connecting' | 'unavailable'.
+ */
+export function Welcome({ demo, account, google, email, store, googleState = 'idle', error }) {
+  const merchant = Boolean(google || email);
+  const connecting = googleState === 'connecting';
+  const offersGoogle = Boolean(google) && googleState !== 'unavailable';
+  return <main className={merchant ? 'welcome merchant-welcome' : 'welcome'}>
     <Dithering className="welcome-art" edgeFade={1}/>
     <div className="intro"><span className="wordmark">CoBo</span><h1>Tu negocio,<br/>listo para cobrar.</h1><p>Tus productos y cobros, en un solo lugar.</p></div>
-    <div className="welcome-actions"><button className="primary" onClick={account}><Glyph name="caja" size={21}/>Abrir Tienda de Erick</button>
+    {merchant ? <div className="welcome-actions" aria-busy={connecting || undefined}>
+      {error && <InlineNote>{error}</InlineNote>}
+      {googleState === 'loading' ? <p className="welcome-loading" role="status"><Spinner/><span className="visually-hidden">Cargando opciones de acceso</span></p>
+      : offersGoogle ? <>
+        <button className="secondary google" aria-label={connecting ? 'Conectando con Google' : undefined} aria-disabled={connecting || undefined}
+          onClick={() => { if (!connecting) google(); }}><GoogleMark/>{connecting ? <LoadingLabel verb="Conectando…"/> : 'Continuar con Google'}</button>
+        {email && <button className="secondary" disabled={connecting} onClick={email}><Glyph name="mail" size={20}/>Continuar con correo</button>}
+      </> : email && <button className="primary" onClick={email}><Glyph name="mail" size={20}/>Continuar con correo</button>}
+      {(store || demo) && <div className="welcome-alt">
+        {store && <button className="strong-link small" disabled={connecting} onClick={store}>Probar la tienda de Erick<small>Cobros reales con Pey de hasta $30 MXN</small></button>}
+        {demo && <button className="strong-link small" disabled={connecting} onClick={demo}>Probar sin dinero real</button>}
+      </div>}
+    </div>
+    : <div className="welcome-actions"><button className="primary" onClick={account}><Glyph name="caja" size={21}/>Abrir Tienda de Erick</button>
       <small>Shopify · Cobros reales con Pey de hasta $30 MXN.</small>
-      <button className="secondary" onClick={demo}>Probar sin dinero real</button></div>
+      <button className="secondary" onClick={demo}>Probar sin dinero real</button></div>}
   </main>;
+}
+
+/* ───────── Merchant onboarding building blocks (native OnboardingFlow / Components.swift) ───────── */
+
+/**
+ * Native NavigationStack push/pop. Call with the state update that swaps the step; `direction` is 'forward'
+ * or 'back'. Uses the View Transitions API where present (old page slides -30% and dims under the new one,
+ * 350 ms), otherwise the keyed .onboarding-step entrance animation runs. Reduced motion: an instant update
+ * plus the 150 ms opacity fade in CSS.
+ */
+let active = null;
+export function stepTransition(update, direction = 'forward') {
+  const root = document.documentElement;
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return; }
+  root.dataset.stepNav = direction === 'back' ? 'back' : 'forward';
+  const transition = document.startViewTransition(() => { let result; flushSync(() => { result = update(); }); return result; });
+  const clear = () => { if (active === transition) { active = null; delete root.dataset.stepNav; } };
+  // A newer navigation skips this one; that is expected, not an error (ready/updateCallbackDone reject).
+  transition.ready.catch(() => {}); transition.updateCallbackDone.catch(() => {});
+  transition.finished.then(clear, clear);
+  active = transition;
+}
+/**
+ * Hash-route version of stepTransition. Setting location.hash renders on the later `hashchange` event, so a
+ * plain synchronous update would let the View Transition capture the old screen twice. This waits for the
+ * event and React's commit before the new snapshot is taken (300 ms safety timeout).
+ */
+export function hashStep(path, direction = 'forward') {
+  const target = '#' + path.replace(/^#/, '');
+  if (location.hash === target || (target === '#' && !location.hash)) return;
+  stepTransition(() => new Promise(resolve => {
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; removeEventListener('hashchange', done); setTimeout(resolve, 0); };
+    addEventListener('hashchange', done);
+    setTimeout(done, 300);
+    location.hash = target;
+  }), direction);
+}
+/**
+ * One pushed screen. Re-keyed per `id`, so it replays the push (or pop with `back`) entrance and moves
+ * focus to its heading, like VoiceOver after a native push. Put the nav, content and actions inside.
+ */
+export function OnboardingStep({ id, back = false, art, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const heading = ref.current?.querySelector('h1');
+    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  }, [id]);
+  return <section key={id} ref={ref} className={'onboarding-step' + (back ? ' is-back' : '')}>
+    {art && <Dithering className={'onboarding-art' + (art === 'review' ? ' tall' : '')} intensity={art === 'review' ? .75 : art === 'store' ? .5 : .35}/>}
+    {children}</section>;
+}
+/** Native OnboardingNav: 64 px row, 44 px round back (or a spacer), 4 px progress segments, optional end slot. */
+export function OnboardingNav({ back, step = 0, steps = 2, end }) {
+  return <div className="onboarding-nav">
+    {back ? <button className="round" aria-label="Atrás" onClick={back}><Glyph name="back"/></button> : <span className="nav-spacer"/>}
+    {step > 0 ? <div className="onboarding-segments" role="img" aria-label={'Paso ' + Math.min(step, steps) + ' de ' + steps}>
+      {Array.from({ length: steps }, (_, i) => <span key={i} className={i < step ? 'done' : undefined}/>)}</div> : <span className="nav-fill"/>}
+    {end || <span className="nav-spacer"/>}
+  </div>;
+}
+/** Native PillField: 13/16 label, 56 px r28 field fill, 1.5 px inset error ring (no layout shift), linked error. */
+export function Field({ label, error, hint, id, className = '', ...input }) {
+  const auto = useId();
+  const fieldId = id || auto;
+  const note = error ? fieldId + '-error' : hint ? fieldId + '-hint' : undefined;
+  return <div className={'onboarding-field' + (error ? ' is-error' : '') + (className ? ' ' + className : '')}>
+    <label className="field-label" htmlFor={fieldId}>{label}</label>
+    <div className="pill"><input id={fieldId} aria-invalid={error ? true : undefined} aria-describedby={note} {...input}/></div>
+    {error ? <p className="field-error" id={note}>{error}</p> : hint && <p className="field-hint" id={note}>{hint}</p>}
+  </div>;
+}
+/** Native InlineNote: r18, 16 padding, 19 px alert glyph; an error splits into a bold first sentence + muted rest. */
+export function InlineNote({ children, tone = 'error', title }) {
+  const text = typeof children === 'string' ? children : null;
+  const cut = tone === 'error' && !title && text ? text.indexOf('. ') : -1;
+  const head = title || (cut > 0 ? text.slice(0, cut + 1) : null);
+  const body = cut > 0 ? text.slice(cut + 2) : children;
+  return <div className={'inline-note' + (tone === 'error' ? ' is-error' : '')} role={tone === 'error' ? 'alert' : 'status'}>
+    <span className="note-glyph" aria-hidden="true">{tone === 'error' ? '!' : <Glyph name="check" size={19}/>}</span>
+    <div>{head && <strong>{head}</strong>}{body && <p>{body}</p>}</div></div>;
+}
+/** Native consent row (Paper 7DH-0): the whole row toggles; 22 px r5 box, 1.5 px ink stroke, ink fill + check. */
+export function Checkbox({ checked, onChange, disabled, children }) {
+  return <label className="consent"><input type="checkbox" checked={checked} disabled={disabled} onChange={e => onChange(e.target.checked)}/>
+    <span className="box" aria-hidden="true"><Glyph name="check" size={15}/></span><span>{children}</span></label>;
+}
+/** Native ReviewAccountView banner (Paper FR1). Copy is the owner's; the estimate is the provider's upper bound. */
+export function ActivationBanner({ title = 'Puede tardar hasta 5 días hábiles.', children = 'Pey registra tu cuenta con Banxico.' }) {
+  return <div className="activation-banner"><PeyMark width={40}/><strong>{title}</strong><p>{children}</p></div>;
+}
+/** Native footer line: lock + "Integración segura con" + Pey mark. */
+export function SecureLine() {
+  return <p className="secure-line"><LockGlyph/><span>Integración segura con</span><PeyMark width={44}/></p>;
+}
+/** Native providerCard: dark r24 card, wordmark, tinted 32 px arrow disc. Shopify only on the web. */
+export function StoreCard({ onClick, disabled, label = 'Conectar Shopify' }) {
+  return <button className="store-card shopify" aria-label={label} disabled={disabled} onClick={onClick}>
+    <img src={shopifyWordmark} alt="" width="132" height="38"/><span className="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>;
+}
+/** Native HeroSquare (circle): 76 px surface disc with a 34 px glyph. */
+export function HeroGlyph({ name = 'clock' }) { return <span className="hero-glyph" aria-hidden="true"><Glyph name={name} size={34}/></span>; }
+/**
+ * Native "Trayendo tu catálogo": shows only what the server reported. `count` null renders no number;
+ * there is deliberately no progress bar or percentage (the import API reports no fraction).
+ */
+export function ImportStatus({ title = 'Trayendo tu catálogo', count = null, location, busy, children }) {
+  return <div className="import-status" aria-busy={busy || undefined}>
+    <h1>{title}</h1>{location && <p className="lede">Desde {location}, tu ubicación principal.</p>}
+    {count !== null && <p className="import-count"><output aria-live="polite">{count}</output><small>{count === 1 ? 'producto' : 'productos'}</small></p>}
+    {busy && count === null && <p className="import-note" role="status"><Spinner/>Consultando el estado de la importación…</p>}
+    {children}</div>;
 }
 function ProductArt({ product, local }) {
   const [failed, setFailed] = useState(false);
@@ -126,9 +289,10 @@ function Variants({ variants, cart, adjust, close }) {
     <button className="secondary" onClick={close}>Listo</button>
   </dialog>;
 }
-export function Catalog({ products, categories, firstName, local, cart, adjust, inventory, business, manage }) {
+/** `merchant` + `ownerId`: a signed-in merchant's own catalog; favourites are scoped per identity, `note` replaces the trial line. */
+export function Catalog({ products, categories, firstName, local, cart, adjust, inventory, business, manage, merchant, ownerId, note }) {
   const [query, setQuery] = useState('');
-  const favoriteKey = 'cobo.pwa.quick.' + (local ? 'demo' : 'shopify');
+  const favoriteKey = 'cobo.pwa.quick.' + (merchant ? 'merchant.' + (ownerId || 'anon') : local ? 'demo' : 'shopify');
   const [favorites, setFavorites] = useState(() => {
     try { return JSON.parse(localStorage.getItem(favoriteKey)) || products.filter(p => p.quickAccess).map(p => p.group || p.id); }
     catch { return []; }
@@ -156,6 +320,7 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
     <h1>{inventory ? 'Productos' : 'Hola, ' + firstName}</h1>
     {inventory ? <p className="store-note">Elige los productos de acceso rápido para este dispositivo.</p>
       : local ? <p className="store-note">Demo · Pagos simulados</p>
+      : merchant ? (note || business) && <p className="store-note">{note || business}</p>
       : <p className="store-note">{business} · Shopify · Máximo $30 MXN</p>}
     <div className="filters"><label className="search"><Glyph name="search" size={19}/><input aria-label="Buscar productos" type="search" placeholder="Buscar productos" value={query} onChange={e => setQuery(e.target.value)}/></label>
       {search ? <small className="search-note">Resultados en todas las categorías</small> : !inventory && <div className="chips" aria-label="Categorías">{options.map(([id, label]) => <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}><Glyph name={id === 'quick' ? 'bolt' : 'box'} size={18}/>{label}</button>)}</div>}
@@ -186,7 +351,9 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
     {picking && groups.has(picking) && <Variants variants={groups.get(picking)} cart={cart} adjust={adjust} close={() => setPicking(null)}/>}
   </div>;
 }
-export function Keypad({ submit, disabled, local }) {
+/** `merchant`: the merchant's own business and server-provided `maxCents` (the server stays the authority). */
+export function Keypad({ submit, disabled, local, merchant, business, maxCents }) {
+  const cap = merchant ? maxCents ?? Infinity : MAX_CENTS;
   const [entry, setEntry] = useState('');
   const [concept, setConcept] = useState('');
   const press = key => setEntry(previous => amountKey(previous, key));
@@ -202,10 +369,10 @@ export function Keypad({ submit, disabled, local }) {
   const cents = amountCents(entry);
   const [whole, fraction] = entry.split('.');
   return <div className="content quick">
-    {local ? <input aria-label="Concepto (opcional)" className="concept" placeholder="Concepto (opcional)" maxLength={40} value={concept} onChange={e => setConcept(e.target.value)}/> : <div className="quick-destination"><span>Tienda de Erick</span><span className={cents > MAX_CENTS ? "limit" : ""}>Máximo $30 MXN</span></div>}
+    {local ? <input aria-label="Concepto (opcional)" className="concept" placeholder="Concepto (opcional)" maxLength={40} value={concept} onChange={e => setConcept(e.target.value)}/> : <div className="quick-destination"><span>{merchant ? business : 'Tienda de Erick'}</span>{Number.isFinite(cap) && <span className={cents > cap ? "limit" : ""}>Máximo {money(cap)} MXN</span>}</div>}
     <div className="keypad-group"><div className="entered"><output aria-label="Monto">{money(Number(whole || 0) * 100)}{fraction !== undefined ? '.' + fraction : ''}</output><small>MXN</small></div>
       <div className="keys">{['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(key => <button key={key} aria-label={key === '⌫' ? 'Borrar dígito' : key} onClick={() => press(key)}>{key}</button>)}</div>
-      <button className="primary" disabled={disabled || !cents || (!local && cents > MAX_CENTS)} onClick={() => submit({ kind: 'quick', amountCents: cents, ...(concept.trim() ? { concept: concept.trim() } : {}) }, cents)}>Crear código <Glyph name="qr" size={20}/></button>
+      <button className="primary" disabled={disabled || !cents || (!local && cents > cap)} onClick={() => submit({ kind: 'quick', amountCents: cents, ...(concept.trim() ? { concept: concept.trim() } : {}) }, cents)}>Crear código <Glyph name="qr" size={20}/></button>
     </div></div>;
 }
 function QR({ value }) {
@@ -247,12 +414,12 @@ export function Receipt({ sale, business, mode }) {
       {sale.tipCents > 0 && <div><dt>Propina</dt><dd>{money(sale.tipCents)}</dd></div>}
       <div><dt>Total MXN</dt><dd><strong>{money(sale.totalCents)}</strong></dd></div><div><dt>Estado</dt><dd>{saleStates[sale.status] || 'En revisión'}</dd></div></dl></div>;
 }
-export function Sales({ report, period, setPeriod, open, local }) {
+export function Sales({ report, period, setPeriod, open, local, merchant }) {
   return <div className="content sales"><div className="segments">{[['day','Día'],['week','Semana']].map(([id, label]) => <button key={id} aria-pressed={period === id} onClick={() => setPeriod(id)}>{label}</button>)}</div>
     <p className="muted">{period === 'day' ? 'Hoy' : 'Esta semana'} · {dateLabel(Date.now())}</p>
     {!report ? <p role="status">Consultando ventas…</p> : <><span className="muted">Total cobrado</span><h1>{fullMoney(report.summary.paid.totalCents)}</h1>
-      <p className="pending-total">Pendiente {fullMoney(report.summary.pending.totalCents)}</p><h2>{local ? 'Historial de ventas' : 'Ventas de este navegador'}</h2>
-      {!local && <small>Hasta 50 cobros recientes de este dispositivo.</small>}
+      <p className="pending-total">Pendiente {fullMoney(report.summary.pending.totalCents)}</p><h2>{local || merchant ? 'Historial de ventas' : 'Ventas de este navegador'}</h2>
+      {!local && !merchant && <small>Hasta 50 cobros recientes de este dispositivo.</small>}
       {report.sales.length ? <ul className="sale-list">{report.sales.map(s => <li key={s.id}><button onClick={() => open(s)}><span><strong>{folio(s)}</strong><small>{timeLabel(s.createdAt)} · {s.concept || (s.kind === 'quick' ? 'Cobro rápido' : 'Venta con productos')}</small></span><span><strong>{money(s.totalCents)}</strong><small className={'status ' + s.status}>{saleStates[s.status] || 'En revisión'}</small></span></button></li>)}</ul>
         : <p className="empty">Las ventas de este periodo aparecerán aquí.</p>}
 </>}

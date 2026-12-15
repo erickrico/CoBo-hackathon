@@ -26,8 +26,8 @@ if [ "$mode" = '--check' ]; then
     exit 0
 fi
 # Volcano 0.74 selects the project with `use`; frontend commands have no --project flag.
-# This existing cobo frontend serves www.cobo.run and was verified to select ONLY
-# COBO_AUTH_ANON_KEY in scoped mode. Preserve that selection explicitly; do not
+# This existing cobo frontend serves www.cobo.run. Preserve legacy recovery and
+# the isolated merchant auth/application selections explicitly; do not
 # recreate the frontend, change its domain, or broaden access to project secrets.
 volcano_cli() {
     env -u VOLCANO_GITHUB_RELEASES_URL -u VOLCANO_CLI_RELEASES_URL volcano "$@"
@@ -35,7 +35,8 @@ volcano_cli() {
 volcano_cli use "$project" >/dev/null
 volcano_cli cloud frontends get cobo >/dev/null
 volcano_cli cloud frontends deploy --name cobo --path "$tmp/sitio" --framework nextjs \
-    --variable-scope scoped --variable COBO_AUTH_ANON_KEY
+    --variable-scope scoped --variable COBO_AUTH_ANON_KEY \
+    --variable COBO_MERCHANT_AUTH_ANON_KEY --variable COBO_MERCHANT_APPLICATION_BASE_URL
 echo 'Comprobando https://www.cobo.run/app…'
 attempts=0
 while [ "$attempts" -lt 36 ]; do

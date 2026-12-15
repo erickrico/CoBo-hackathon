@@ -35,6 +35,15 @@ export const RPC_ALLOWLIST = new Set([
   'categories-upsert',
   'categories-archive',
   'merchant-settings-update',
+  'pey-account-connect',
+  'shopify-status',
+  'shopify-connect',
+  'shopify-refresh',
+  'shopify-disconnect',
+  'sales-pending',
+  'sales-cancel',
+  'sales-share',
+  'categories-reorder',
 ]);
 
 const MAX_RPC_BYTES = 512 * 1024;
@@ -48,7 +57,7 @@ function sanitizePayload(rawPayload) {
   return clean;
 }
 
-export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher = fetch, nowMs } = {}) {
+export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher = fetch, nowMs, cookieNames, applicationBaseUrl = process.env.COBO_APPLICATION_BASE_URL } = {}) {
   if (!checkSameOriginPost(request)) {
     return coboError(403, 'FORBIDDEN', 'Cross-origin request rejected');
   }
@@ -57,7 +66,7 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
   }
   const key = getAnonKey(anonKey);
   const resolvedApiUrl = resolveApiUrlOrNull(apiUrl);
-  const applicationUrl = applicationApiUrl(resolvedApiUrl);
+  const applicationUrl = applicationApiUrl(resolvedApiUrl, applicationBaseUrl);
   if (!key || !resolvedApiUrl || !applicationUrl) {
     return coboError(503, 'UNAVAILABLE', 'Service unavailable');
   }
@@ -82,6 +91,23 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
   }
 
   const cleanPayload = sanitizePayload(rawPayload);
+  if (['userId', 'user_id', 'merchantId', 'merchant_id', 'tenantId'].some(k => Object.hasOwn(cleanPayload, k))) {
+    return coboError(400, 'INVALID_REQUEST', 'Merchant identity is determined by the session');
+  }
+
+  // A merchant key may only reach the explicitly configured application API,
+  // never the auth/function proxy (which can retain invocation payloads).
+  if (functionName === 'pey-account-connect') {
+    if (!applicationBaseUrl || new URL(applicationUrl).protocol !== 'https:' ||
+        new URL(applicationUrl).host === new URL(resolvedApiUrl).host) {
+      return coboError(503, 'UNAVAILABLE', 'Merchant Pey connection is not configured');
+    }
+    if (Object.keys(cleanPayload).some(k => !['apiKey', 'expectedPaymentMode', 'ownershipConfirmed'].includes(k)) ||
+        typeof cleanPayload.apiKey !== 'string' || !cleanPayload.apiKey.trim() || cleanPayload.apiKey.length > 4096 ||
+        cleanPayload.expectedPaymentMode !== 'live' || cleanPayload.ownershipConfirmed !== true) {
+      return coboError(400, 'INVALID_REQUEST', 'A merchant key and explicit ownership confirmation are required');
+    }
+  }
 
   return withSessionRefresh(
     request,
@@ -111,6 +137,12 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
           return jsonResponse(data, 200);
         }
 
+        // Never reflect a provider's error body for a credential-bearing request.
+        if (functionName === 'pey-account-connect') {
+          return coboError(response.status, 'PEY_CONNECTION_FAILED', 'Unable to connect this Pey account', {
+            retryable: response.status === 429 || response.status >= 500,
+          });
+        }
         return jsonResponse(
           normalizeUpstreamError(response.status, data, 'Upstream function request failed'),
           response.status
@@ -119,6 +151,6 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
         return coboError(502, 'TRANSPORT_ERROR', 'Upstream function request failed', { retryable: true });
       }
     },
-    { anonKey: key, apiUrl: resolvedApiUrl, fetcher, nowMs }
+    { anonKey: key, apiUrl: resolvedApiUrl, fetcher, nowMs, cookieNames }
   );
 }

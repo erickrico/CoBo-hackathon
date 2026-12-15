@@ -10,14 +10,14 @@
 - Build 0.1.0 (2026121210): archivo aceptado por Apple; revisión beta externa y acceso público aún pendientes.
 - Código público: [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon).
 - Aviso de privacidad: [www.cobo.run/privacy](https://www.cobo.run/privacy).
-- La caja web no requiere invitación ni inicio de sesión. La configuración de una cuenta propia, llave Pey y tienda Shopify sigue siendo un flujo separado de la app nativa.
+- La tienda de Erick y la simulación no requieren invitación ni inicio de sesión. La web también incluye un flujo separado para tu propio comercio: Google/correo, perfil, activación Pey o posponer, llave propia en Ajustes y Shopify o catálogo vacío. La activación y los cobros dependen de permisos verificados por el servidor; no se garantiza habilitación inmediata. El inicio de sesión del piloto y las lecturas autenticadas se verificaron; el recorrido completo de Google y la configuración de banco/llave/tienda propios aún requieren aceptación en producción.
 - Para la app nativa, puedes crear/iniciar sesión con tu propia cuenta. Las credenciales de una cuenta de revisión preparada se entregan por un canal privado, nunca en este repositorio.
 
 ## Primero: probar desde el navegador
 
 1. Abre la caja móvil en Safari o Chrome. En Safari puedes usar **Compartir → Agregar a inicio** para instalar el acceso PWA; la prueba en un iPhone físico aún debe confirmarse.
 2. Elige **Probar sin dinero real** para recorrer Caja, selección de productos, cobro rápido, QR de prueba, pago simulado y comprobante. Este modo funciona con datos locales y no genera cobros live.
-3. Vuelve al inicio y elige **Abrir Tienda de Erick** para consultar su catálogo Shopify autorizado. Revisa fotos, precios y variantes; suma productos y comprueba el total. Puedes detenerte antes de generar el QR.
+3. Vuelve al inicio y elige **Probar la tienda de Erick** para consultar su catálogo Shopify autorizado. Revisa fotos, precios y variantes; suma productos y comprueba el total. Puedes detenerte antes de generar el QR.
 4. Solo si acuerdas un pago real, confirma primero el monto exacto. La caja acepta entre **$0.01 y $30 MXN por cobro**, con límite también en el servidor. El dinero se dirige a Tienda de Erick; verifica el destinatario en tu banco. No necesitas ni debes recibir la llave Pey del dueño.
 5. Tras un pago, consulta la confirmación y la venta. No vuelvas a cobrar ante un resultado incierto. Un pedido Shopify o actualización de inventario debe comprobarse por separado.
 

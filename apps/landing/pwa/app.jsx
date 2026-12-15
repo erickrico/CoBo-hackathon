@@ -6,6 +6,7 @@ import {
 } from './checkout.mjs';
 import { Catalog, Charge, Glyph, Header, Keypad, Nav, Receipt, Sales, Welcome } from './views.jsx';
 import './styles.css';
+import { MerchantEntry } from './onboarding.jsx';
 
 const go = route => { location.hash = route; };
 const message = error => error instanceof TypeError || error.name === 'TimeoutError'
@@ -237,7 +238,7 @@ function App() {
   const page = Object.hasOwn(titles, screen) ? screen : 'caja';
   return <div className="device">{space === 'demo' || space === 'tienda'
     ? <Workspace key={space} space={space} page={page} id={id}/>
-    : <Welcome demo={() => go('demo/caja')} account={() => go('tienda/caja')}/>}</div>;
+    : <MerchantEntry screen={space === 'merchant' ? screen : undefined} id={space === 'merchant' ? id : undefined}/>}</div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./sw.js').catch(() => {});

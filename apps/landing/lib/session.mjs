@@ -11,6 +11,8 @@ export const ACCESS_COOKIE = 'access_token';
 export const REFRESH_COOKIE = 'refresh_token';
 export const OAUTH_STATE_COOKIE = 'oauth_state';
 
+export const DEFAULT_COOKIE_NAMES = Object.freeze({ access: ACCESS_COOKIE, refresh: REFRESH_COOKIE, oauth: OAUTH_STATE_COOKIE });
+
 const REFRESH_MAX_AGE_SECONDS = 30 * 24 * 60 * 60;
 const PROACTIVE_REFRESH_SKEW_MS = 60 * 1000;
 
@@ -33,36 +35,36 @@ export function parseCookies(request) {
   return cookies;
 }
 
-export function buildSessionCookies({ accessToken, refreshToken, expiresIn }, isHttps) {
+export function buildSessionCookies({ accessToken, refreshToken, expiresIn }, isHttps, names = DEFAULT_COOKIE_NAMES) {
   const secure = isHttps ? '; Secure' : '';
   const accessMaxAge = Number.isFinite(expiresIn) && expiresIn > 0 ? Math.floor(expiresIn) : 3600;
   const cookies = [
-    `${ACCESS_COOKIE}=${encodeURIComponent(accessToken)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${accessMaxAge}${secure}`,
+    `${names.access}=${encodeURIComponent(accessToken)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${accessMaxAge}${secure}`,
   ];
   if (typeof refreshToken === 'string' && refreshToken.length > 0) {
     cookies.push(
-      `${REFRESH_COOKIE}=${encodeURIComponent(refreshToken)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${REFRESH_MAX_AGE_SECONDS}${secure}`
+      `${names.refresh}=${encodeURIComponent(refreshToken)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${REFRESH_MAX_AGE_SECONDS}${secure}`
     );
   }
   return cookies;
 }
 
-export function clearSessionCookies(isHttps) {
+export function clearSessionCookies(isHttps, names = DEFAULT_COOKIE_NAMES) {
   const secure = isHttps ? '; Secure' : '';
   return [
-    `${ACCESS_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`,
-    `${REFRESH_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`,
+    `${names.access}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`,
+    `${names.refresh}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`,
   ];
 }
 
-export function buildOAuthStateCookie(value, isHttps, maxAgeSeconds = 600) {
+export function buildOAuthStateCookie(value, isHttps, maxAgeSeconds = 600, names = DEFAULT_COOKIE_NAMES) {
   const secure = isHttps ? '; Secure' : '';
-  return `${OAUTH_STATE_COOKIE}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
+  return `${names.oauth}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
 }
 
-export function clearOAuthStateCookie(isHttps) {
+export function clearOAuthStateCookie(isHttps, names = DEFAULT_COOKIE_NAMES) {
   const secure = isHttps ? '; Secure' : '';
-  return `${OAUTH_STATE_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
+  return `${names.oauth}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
 }
 
 // Used solely as a proactive expiry hint before calling upstream; never trust
@@ -192,10 +194,10 @@ export async function refreshSession({ refreshToken, anonKey, apiUrl, fetcher = 
   }
 }
 
-function refreshFailureResponse(failed, isHttps) {
+function refreshFailureResponse(failed, isHttps, names) {
   if (failed.clearCookies) {
     return coboError(401, 'UNAUTHENTICATED', 'Authentication required', {
-      setCookies: clearSessionCookies(isHttps),
+      setCookies: clearSessionCookies(isHttps, names),
     });
   }
   const retryable = failed.status === 429 || failed.status >= 500;
@@ -209,7 +211,7 @@ function refreshFailureResponse(failed, isHttps) {
 }
 
 export async function withSessionRefresh(request, action, deps = {}) {
-  const { anonKey, apiUrl, fetcher = fetch, nowMs = Date.now() } = deps;
+  const { anonKey, apiUrl, fetcher = fetch, nowMs = Date.now(), cookieNames: names = DEFAULT_COOKIE_NAMES } = deps;
   const key = getAnonKey(anonKey);
   const resolvedApiUrl = resolveApiUrlOrNull(apiUrl);
   if (!key || !resolvedApiUrl) {
@@ -217,8 +219,8 @@ export async function withSessionRefresh(request, action, deps = {}) {
   }
   const isHttps = isHttpsRequest(request);
   const cookies = parseCookies(request);
-  let accessToken = cookies[ACCESS_COOKIE] || null;
-  let refreshToken = cookies[REFRESH_COOKIE] || null;
+  let accessToken = cookies[names.access] || null;
+  let refreshToken = cookies[names.refresh] || null;
   if (!accessToken && !refreshToken) {
     return coboError(401, 'UNAUTHENTICATED', 'Authentication required');
   }
@@ -236,14 +238,14 @@ export async function withSessionRefresh(request, action, deps = {}) {
     });
     hasRefreshed = true;
     if (!refreshed.ok) {
-      return refreshFailureResponse(refreshed, isHttps);
+      return refreshFailureResponse(refreshed, isHttps, names);
     }
     accessToken = refreshed.accessToken;
     refreshToken = refreshed.refreshToken;
     refreshedUser = refreshed.user;
     rotatedCookies = buildSessionCookies(
       { accessToken, refreshToken, expiresIn: refreshed.expiresIn },
-      isHttps
+      isHttps, names
     );
   }
 
@@ -266,14 +268,14 @@ export async function withSessionRefresh(request, action, deps = {}) {
       });
       hasRefreshed = true;
       if (!refreshed.ok) {
-        return refreshFailureResponse(refreshed, isHttps);
+        return refreshFailureResponse(refreshed, isHttps, names);
       }
       accessToken = refreshed.accessToken;
       refreshToken = refreshed.refreshToken;
       refreshedUser = refreshed.user;
       rotatedCookies = buildSessionCookies(
         { accessToken, refreshToken, expiresIn: refreshed.expiresIn },
-        isHttps
+        isHttps, names
       );
       result = await action({
         accessToken,
@@ -285,12 +287,12 @@ export async function withSessionRefresh(request, action, deps = {}) {
       });
       if (result.status === 401) {
         return coboError(401, 'UNAUTHENTICATED', 'Authentication required', {
-          setCookies: clearSessionCookies(isHttps),
+          setCookies: clearSessionCookies(isHttps, names),
         });
       }
     } else {
       return coboError(401, 'UNAUTHENTICATED', 'Authentication required', {
-        setCookies: clearSessionCookies(isHttps),
+        setCookies: clearSessionCookies(isHttps, names),
       });
     }
   }

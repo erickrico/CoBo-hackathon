@@ -53,8 +53,8 @@ function rpcRequest(fn, body, headers = {}) {
   });
 }
 
-test('RPC allowlist covers all 23 functions and rejects non-allowlisted functions before upstream', async () => {
-  assert.equal(RPC_ALLOWLIST.size, 23);
+test('RPC allowlist covers merchant functions and rejects non-allowlisted functions before upstream', async () => {
+  assert.equal(RPC_ALLOWLIST.size, 32);
   const expected = [
     'merchant-me', 'merchant-profile-upsert', 'bank-account-submit',
     'products-list', 'products-upsert', 'products-archive', 'products-import',
@@ -62,6 +62,8 @@ test('RPC allowlist covers all 23 functions and rejects non-allowlisted function
     'sales-create', 'sales-get', 'sales-list', 'sales-report', 'demo-controls',
     'sheets-connect', 'sheets-sync', 'sheets-disconnect', 'account-delete',
     'categories-list', 'categories-upsert', 'categories-archive', 'merchant-settings-update',
+    'pey-account-connect', 'shopify-status', 'shopify-connect', 'shopify-refresh', 'shopify-disconnect',
+    'sales-pending', 'sales-cancel', 'sales-share', 'categories-reorder',
   ];
   for (const name of expected) {
     assert.ok(RPC_ALLOWLIST.has(name), `missing ${name}`);

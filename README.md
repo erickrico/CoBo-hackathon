@@ -6,12 +6,12 @@ CoBo is a point of sale for small businesses in Mexico, with a native iPhone/iPa
 
 ## Open the judge checkout
 
-Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. The page and PWA manifest are publicly accessible, verified December 15, 2026; the **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** remains a backup entry point. No TestFlight invitation or merchant login is needed for this web experience. Installation in Safari on a physical iPhone still needs confirmation.
+Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. The page and PWA manifest are publicly accessible, verified December 15, 2026; the **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** remains a backup entry point. No TestFlight invitation is needed. Erick’s store and the simulated demo remain accessible without merchant login. Installation in Safari on a physical iPhone still needs confirmation.
 
-- **Abrir Tienda de Erick:** browse the authorized Shopify catalog and create real CoDi charges to that store, capped at **$30 MXN per charge** on the server. Agree the exact test amount before generating a QR. This is a real store checkout, not a free simulation.
+- **Probar la tienda de Erick:** browse the authorized Shopify catalog and create real CoDi charges to that store, capped at **$30 MXN per charge** on the server. Agree the exact test amount before generating a QR. This is a real store checkout, not a free simulation.
 - **Probar sin dinero real:** a separate local demo with non-payable QR codes and simulated confirmation. It does not call the live charge-creation API.
 
-The public checkout is intentionally a single-store experience. It does not provide merchant login, accept a judge's Pey key, or connect an arbitrary Shopify store; those remain native app flows. Each browser/origin has separate visitor history. The web visuals approximate the native app and respect reduced motion; Safari haptics and device-tilt effects are not provided.
+The web app now also includes a separate merchant flow: Google/email login, profile, capability-gated Pey activation or skip, the merchant’s own Pey key in Settings, Shopify authorization/import or a blank catalog, and their own Caja/sales. Merchant sessions use isolated HttpOnly cookies; keys are not stored in browser storage. Erick’s trial remains a single-store checkout with separate visitor history. Live pilot sign-in and read-only merchant APIs were verified; full browser Google completion and user-driven bank/key/store setup remain acceptance checks. The web visuals approximate the native app and respect reduced motion; Safari haptics and device-tilt effects are not provided.
 
 ## Current state
 

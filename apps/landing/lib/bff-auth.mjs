@@ -15,9 +15,7 @@ import {
   resolveApiUrlOrNull,
 } from './bff-http.mjs';
 import {
-  OAUTH_STATE_COOKIE,
-  ACCESS_COOKIE,
-  REFRESH_COOKIE,
+  DEFAULT_COOKIE_NAMES,
   buildOAuthStateCookie,
   buildSessionCookies,
   clearOAuthStateCookie,
@@ -59,7 +57,7 @@ function buildRedirectLocation(dashboardPath, errorCode = null) {
   if (errorCode) {
     url.searchParams.set('auth_error', errorCode);
   }
-  return `${url.pathname}${url.search}`;
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function redirectResponse(location, status, setCookies) {
@@ -129,7 +127,7 @@ export async function signIn(request, deps = {}) {
           refreshToken: data.refresh_token,
           expiresIn: data.expires_in,
         },
-        isHttps
+        isHttps, deps.cookieNames
       );
       return jsonResponse({ authenticated: true, user: safeUser(data.user) }, 200, { setCookies });
     }
@@ -263,7 +261,7 @@ export async function logout(request, deps = {}) {
   }
   const isHttps = isHttpsRequest(request);
   const cookies = parseCookies(request);
-  const refreshToken = cookies[REFRESH_COOKIE];
+  const refreshToken = cookies[(deps.cookieNames || DEFAULT_COOKIE_NAMES).refresh];
   const key = getAnonKey(deps.anonKey);
   const apiUrl = resolveApiUrlOrNull(deps.apiUrl);
   const fetcher = deps.fetcher || fetch;
@@ -286,7 +284,7 @@ export async function logout(request, deps = {}) {
     }
   }
 
-  return jsonResponse({ ok: true }, 200, { setCookies: clearSessionCookies(isHttps) });
+  return jsonResponse({ ok: true }, 200, { setCookies: clearSessionCookies(isHttps, deps.cookieNames) });
 }
 
 export async function getSession(request, deps = {}) {
@@ -299,7 +297,7 @@ export async function getSession(request, deps = {}) {
     return coboError(503, 'UNAVAILABLE', 'Authentication service unavailable');
   }
   const cookies = parseCookies(request);
-  if (!cookies[ACCESS_COOKIE] && !cookies[REFRESH_COOKIE]) {
+  if (!cookies[(deps.cookieNames || DEFAULT_COOKIE_NAMES).access] && !cookies[(deps.cookieNames || DEFAULT_COOKIE_NAMES).refresh]) {
     return jsonResponse({ authenticated: false, user: null }, 200);
   }
 
@@ -356,20 +354,21 @@ export async function startGoogleOAuth(request, deps = {}) {
 
   const state = randomBytes(32).toString('hex');
   const isHttps = isHttpsRequest(request);
-  const stateCookieValue = JSON.stringify({ state, redirectUrl: callbackUrl });
+  const returnPath = new URL(request.url).searchParams.get('returnTo') === 'merchant' ? '/app/#merchant' : null;
+  const stateCookieValue = JSON.stringify({ state, redirectUrl: callbackUrl, returnPath });
   const target = new URL(`${apiUrl}/auth/oauth/google/authorize`);
   target.searchParams.set('anon_key', key);
   target.searchParams.set('redirect_url', callbackUrl);
   target.searchParams.set('response_mode', 'code');
   target.searchParams.set('client_state', state);
 
-  return redirectResponse(target.toString(), 307, [buildOAuthStateCookie(stateCookieValue, isHttps)]);
+  return redirectResponse(target.toString(), 307, [buildOAuthStateCookie(stateCookieValue, isHttps, 600, deps.cookieNames)]);
 }
 
 export async function handleWebOAuthCallback(request, deps = {}) {
   const isHttps = isHttpsRequest(request);
-  const clearState = clearOAuthStateCookie(isHttps);
-  const dashboardPath = safeDashboardPath(deps.dashboardPath ?? process.env.COBO_WEB_DASHBOARD_PATH);
+  const clearState = clearOAuthStateCookie(isHttps, deps.cookieNames);
+  let dashboardPath = safeDashboardPath(deps.dashboardPath ?? process.env.COBO_WEB_DASHBOARD_PATH);
 
   const key = getAnonKey(deps.anonKey);
   const apiUrl = resolveApiUrlOrNull(deps.apiUrl);
@@ -393,11 +392,13 @@ export async function handleWebOAuthCallback(request, deps = {}) {
   const cookies = parseCookies(request);
   let stored;
   try {
-    stored = JSON.parse(cookies[OAUTH_STATE_COOKIE] || '');
+    stored = JSON.parse(cookies[(deps.cookieNames || DEFAULT_COOKIE_NAMES).oauth] || '');
   } catch {
     stored = null;
   }
   const storedState = stored && typeof stored.state === 'string' ? stored.state : null;
+  // Only this fixed destination can be selected by the initiating web client.
+  if (stored?.returnPath === '/app/#merchant') dashboardPath = stored.returnPath;
   const storedRedirectUrl = stored && typeof stored.redirectUrl === 'string' ? stored.redirectUrl : null;
   let validRedirectUrl = false;
   if (storedRedirectUrl) {
@@ -458,7 +459,7 @@ export async function handleWebOAuthCallback(request, deps = {}) {
           refreshToken: data.refresh_token,
           expiresIn: data.expires_in,
         },
-        isHttps
+        isHttps, deps.cookieNames
       );
       return redirectResponse(buildRedirectLocation(dashboardPath), 302, [clearState, ...sessionCookies]);
     }

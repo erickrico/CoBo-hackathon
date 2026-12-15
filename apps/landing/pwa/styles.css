@@ -11,6 +11,9 @@
   --thumb: #fff; --secondary-fill: #fff; --secondary-border: #d6d6d6; --primary-pressed: #333;
   --disabled-fill: #e7e7e7; --disabled-ink: #666; --tag-bg: #fff6e5; --tag-ink: #866323; --tab-hairline: transparent;
   --soft-pressed: #e7e7e7; --secondary-border-pressed: #bdbdbd; --key-fill: #f7f7f7; --key-border: #f2f2f2; --key-pressed: #d6d6d6;
+  /* Onboarding v2 (Paper p-7-2): CB.fieldFill, textBanner, errorBg, google role, outline. */
+  --field-fill: #f7f7f7; --banner: #737373; --error-bg: #fdecea; --google-fill: #fff; --google-border: #d6d6d6;
+  --google-pressed: #e7e7e7; --google-loading: #f5f5f5; --outline: #ddd; --step: cubic-bezier(.32,.72,0,1);
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0c0c0d; --ink: #f2f2f2; --on-ink: #111; --muted: #a3a3a8; --surface: #1c1c1e;
@@ -18,7 +21,9 @@
     --warm-bg: #2e2610; --green: #5fd08b; --green-bg: #0f2a1b; --error: #ff7a6e;
     --thumb: #3a3a3d; --secondary-fill: #1c1c1e; --secondary-border: #3a3a3d; --primary-pressed: #cfcfd2;
     --disabled-fill: #2a2a2d; --disabled-ink: #939398; --tag-bg: #2a2a2d; --tag-ink: #c7c7cc; --tab-hairline: #2a2a2d;
-    --soft-pressed: #2e2e31; --secondary-border-pressed: #4a4a4e; --key-fill: #1c1c1e; --key-border: #232326; --key-pressed: #3a3a3d; }
+    --soft-pressed: #2e2e31; --secondary-border-pressed: #4a4a4e; --key-fill: #1c1c1e; --key-border: #232326; --key-pressed: #3a3a3d;
+    --field-fill: #1c1c1e; --banner: #a3a3a8; --error-bg: #3a1a17; --google-fill: #f2f2f2; --google-border: #f2f2f2;
+    --google-pressed: #cfcfd2; --google-loading: #f2f2f2; --outline: #3a3a3d; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--outer); color: var(--ink); -webkit-text-size-adjust: 100%; }
@@ -77,6 +82,182 @@ small, .muted { color: var(--muted); }
 .welcome-actions { margin-top: auto; padding-top: 38px; display: grid; gap: 12px; }
 .welcome-actions button { min-height: 56px; }
 .welcome-actions small { text-align: center; font-size: .75rem; line-height: 1.4; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Merchant welcome (native WelcomeView): Google secondary (role .google) + correo, tertiary trial links ── */
+.merchant-welcome .intro { margin-top: clamp(128px, calc(44.4dvh - env(safe-area-inset-top)), 375px); }
+.merchant-welcome .welcome-actions { padding-top: 32px; }
+.secondary.google { background: var(--google-fill); border-color: var(--google-border); color: #111; }
+.secondary.google:active:enabled { background: var(--google-pressed); border-color: var(--secondary-border-pressed); }
+.secondary.google[aria-disabled="true"] { background: var(--google-loading); cursor: progress; }
+.secondary.google .glyph { margin-right: -1px; }
+.welcome-loading { display: grid; place-items: center; min-height: 56px; }
+.welcome-alt { display: grid; justify-items: center; gap: 0; margin-top: 2px; }
+.strong-link { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 4px 12px;
+  border-radius: 22px; font-size: .875rem; line-height: 1.125rem; font-weight: 500; color: var(--ink); text-align: center; }
+.strong-link:active:enabled { filter: none; background: var(--soft-pressed); }
+.strong-link:disabled { opacity: 1; color: var(--disabled-ink); }
+.strong-link small { font-size: .75rem; line-height: 1rem; font-weight: 400; }
+.strong-link.small { font-size: .8125rem; }
+/* Native RingSpinner + LoadingLabel */
+.spinner { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: inline-block;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
+.loading-label { display: inline-flex; align-items: center; gap: 10px; }
+
+/* ── Merchant onboarding (native OnboardingFlow, Components.swift, ReviewAccountView, ShopifyViews) ── */
+.merchant-onboarding { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; isolation: isolate; overflow: hidden; }
+.onboarding-step { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; isolation: isolate; background: var(--bg); }
+.onboarding-art { position: absolute; inset: 0 0 auto; height: 300px; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 5%, transparent); mask-image: linear-gradient(#000 5%, transparent); }
+.onboarding-art.tall { height: 360px; }
+/* Light: the white-backfilled dots read stronger than native behind labels; soften and fade earlier. */
+@media (prefers-color-scheme: light) { .onboarding-art { filter: opacity(.6); -webkit-mask-image: linear-gradient(#000, transparent 72%); mask-image: linear-gradient(#000, transparent 72%); } }
+.onboarding-art canvas { display: block; width: 100%; height: 100%; }
+.onboarding-nav { flex-shrink: 0; display: flex; align-items: center; gap: 20px; height: 64px; margin-top: env(safe-area-inset-top); padding-inline: 20px; }
+.nav-spacer { width: 44px; height: 44px; flex-shrink: 0; }
+.nav-fill { flex: 1; }
+.onboarding-segments { flex: 1; display: flex; gap: 6px; }
+.onboarding-segments span { flex: 1; height: 4px; border-radius: 4px; background: var(--line); transition: background-color .2s ease-out; }
+.onboarding-segments span.done { background: var(--ink); }
+.onboarding-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 20px 32px;
+  display: flex; flex-direction: column; gap: 20px; }
+.onboarding-content h1, .import-status h1 { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -.05em; font-weight: 500; white-space: pre-line; }
+.onboarding-content h1:focus { outline: none; }
+.onboarding-content .lede, .import-status .lede { margin-top: -8px; color: var(--muted); font-size: .9375rem; line-height: 1.375rem; }
+.onboarding-content .body { color: var(--muted); font-size: .875rem; line-height: 1.3125rem; }
+.onboarding-actions { flex-shrink: 0; display: grid; gap: 16px; padding: 12px 20px max(16px, env(safe-area-inset-bottom)); background: var(--bg); }
+.onboarding-actions > .text-button, .onboarding-actions > .strong-link { width: 100%; }
+.legal-line, .account-line { text-align: center; color: var(--banner); font-size: .8125rem; line-height: 1.25rem; }
+.legal-line a, .account-line button { color: var(--ink); font-weight: 500; text-decoration: none; min-height: 44px; }
+/* PillField */
+.onboarding-field { display: grid; gap: 8px; }
+.field-label { color: var(--muted); font-size: .8125rem; line-height: 1rem; }
+.onboarding-field .pill { display: flex; align-items: center; gap: 16px; min-height: 56px; padding-inline: 20px; border-radius: 28px;
+  background: var(--field-fill); cursor: text; transition: box-shadow .12s ease-out; }
+.onboarding-field input { flex: 1; min-width: 0; min-height: 54px; border: 0; background: transparent; outline: none; font-size: 1.0625rem; line-height: 1.375rem; color: var(--ink); }
+.onboarding-field input::placeholder { color: var(--muted); }
+.onboarding-field .pill:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.onboarding-field.is-error .pill { box-shadow: inset 0 0 0 1.5px var(--error); }
+.onboarding-field.is-error .pill:has(input:focus-visible) { outline-color: var(--error); }
+.field-error, .field-hint { font-size: .8125rem; line-height: 1rem; }
+.field-error { color: var(--error); }
+.field-hint { color: var(--muted); padding-left: 20px; }
+.onboarding-field.secret input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; letter-spacing: .02em; }
+/* InlineNote */
+.inline-note { display: flex; align-items: flex-start; gap: 10px; padding: 16px; border-radius: 18px; background: var(--field-fill); font-size: .875rem; line-height: 1.25rem; }
+.inline-note.is-error { background: var(--error-bg); }
+.inline-note strong { display: block; font-weight: 500; }
+.inline-note p { color: var(--banner); }
+.inline-note > div { flex: 1; min-width: 0; }
+.note-glyph { flex-shrink: 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; color: var(--ink); }
+.inline-note.is-error .note-glyph { background: var(--error); color: var(--error-bg); font-size: .75rem; font-weight: 700; }
+/* Consent checkbox (Paper 7DH-0) */
+.consent { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; cursor: pointer; color: var(--muted); font-size: .8125rem; line-height: 1.1875rem; position: relative; }
+.consent input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; }
+.consent .box { flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid var(--ink); background: var(--bg);
+  display: grid; place-items: center; color: transparent; transition: background-color .12s ease-out; }
+.consent:active .box { background: var(--soft-pressed); }
+.consent input:checked + .box { background: var(--ink); color: var(--on-ink); }
+.consent input:checked:active + .box, .consent:active input:checked + .box { background: var(--primary-pressed); border-color: var(--primary-pressed); }
+.consent input:focus-visible + .box { outline: 3px solid var(--accent); outline-offset: 2px; }
+.consent input:disabled ~ * { opacity: .55; }
+/* Pey activation */
+.activation-banner { display: grid; gap: 8px; justify-items: start; padding: 16px; border-radius: 20px; background: var(--field-fill); }
+.activation-banner strong { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.activation-banner p { color: var(--banner); font-size: .8125rem; line-height: 1.1875rem; }
+.pey-mark { display: block; flex-shrink: 0; }
+.secure-line { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 28px; color: var(--muted); font-size: .75rem; line-height: 1rem; }
+.hero-glyph { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--surface); color: var(--ink); }
+.status-card { display: grid; gap: 12px; padding: 20px; border-radius: 24px; background: var(--field-fill); font-size: .875rem; line-height: 1.3125rem; }
+.status-card hr { width: 100%; height: 1px; border: 0; margin: 0; background: var(--outline); }
+/* Online store (native providerCard) */
+.store-options { display: grid; gap: 16px; padding-top: 12px; }
+.store-benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--muted); font-size: .75rem; line-height: 1rem; }
+.store-benefits li { display: flex; align-items: center; gap: 8px; }
+.store-card { --tint: 149 191 70; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 88px; padding: 20px;
+  border-radius: 24px; color: #fff; border: 1px solid rgb(var(--tint) / .35);
+  background: linear-gradient(135deg, rgb(var(--tint) / .16), #141414) #141414; }
+.store-card img { width: 132px; height: 38px; object-fit: contain; object-position: left; }
+.store-arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(var(--tint) / .2); color: #ffffffe6; }
+.store-card:active:enabled { filter: brightness(1.15); }
+.store-skip { display: grid; gap: 4px; justify-items: center; text-align: center; }
+.store-skip small { font-size: .8125rem; line-height: 1.1875rem; }
+/* Import (native "Trayendo tu catálogo"): server counts only, never a fabricated progress bar. */
+.import-status { display: grid; gap: 20px; }
+.import-count { display: flex; align-items: baseline; gap: 10px; }
+.import-count output { font-size: 4rem; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.import-note { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .875rem; line-height: 1.3125rem; }
+.import-note.slow { color: var(--warm); }
+/* Merchant settings (own Pey key, store, account) */
+.merchant-settings { display: grid; gap: 8px; }
+.merchant-settings h2 { margin: 20px 0 4px; font-size: 1.0625rem; line-height: 1.375rem; letter-spacing: 0; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding-block: 8px; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.settings-row > span:last-child, .settings-row small { color: var(--muted); text-align: end; }
+.settings-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .875rem; letter-spacing: .02em; overflow-wrap: anywhere; }
+@media (max-width: 345px) {
+  .onboarding-content, .onboarding-actions { padding-inline: 16px; }
+  .onboarding-nav { padding-inline: 16px; gap: 12px; }
+  .onboarding-content h1, .import-status h1, .intro h1 { font-size: 1.875rem; line-height: 2.25rem; }
+  .store-card { padding: 16px; } .store-card img { width: 112px; }
+  .import-count output { font-size: 3.25rem; }
+}
+/* ── Integration fixes (audit of onboarding.jsx 1f408ad/7f62cbf) ── */
+/* Forms inside a step: native VStack(spacing: 20) between fields, error and CTA. */
+.onboarding-content form { display: grid; gap: 20px; }
+.onboarding-content form > .text-button, .onboarding-content > .text-button { min-height: 44px; font-size: .875rem; }
+/* Body copy in a step is bodyLong 14/21 secondary, never full-ink 16. */
+.onboarding-content > p:not(.lede):not(.error):not([role="status"]), .onboarding-content form > p, .import-status p { color: var(--muted); font-size: .875rem; line-height: 1.3125rem; }
+.onboarding-content form > p.muted { margin-top: -12px; font-size: .8125rem; line-height: 1.25rem; padding-left: 20px; }
+/* Step-level error: the InlineNote surface, aligned to the gutter (not the full-bleed .error banner). */
+.onboarding-content .error { margin: 0; padding: 14px 16px; border-radius: 18px; background: var(--error-bg); color: var(--error); font-size: .875rem; line-height: 1.25rem; }
+/* Inline links (Términos, Aviso de privacidad): ink, medium, underlined; never browser blue. */
+.onboarding-content a:not(.primary):not(.secondary), .onboarding-actions a:not(.primary):not(.secondary) { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a.primary, a.secondary { text-decoration: none; }
+.onboarding-actions > small { display: block; text-align: center; color: var(--muted); font-size: .8125rem; line-height: 1.1875rem; margin-top: -8px; }
+/* Import: the server's product count is the hero number, as in ShopifyViews. */
+.import-status > strong { display: block; font-size: 4rem; line-height: 1.2; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.import-status > strong + p { margin-top: -16px; }
+/* Caja: activation status sits in the gutter and stays compact so the catalog keeps the screen. */
+.app-main > .activation-banner { margin: 8px 20px 0; padding: 12px 14px; gap: 4px; border-radius: 18px; }
+.app-main > .activation-banner .pey-mark { width: 32px; height: auto; }
+.app-main > .activation-banner p { font-size: .75rem; line-height: 1.0625rem; }
+.app-main > .text-button { width: auto; display: flex; margin: 0 auto; padding-inline: 16px; font-size: .875rem; }
+.app-main > .content:not(.catalog):not(.account):not(.quick):not(.sales):not(.charge):not(.receipt) { display: grid; gap: 12px; padding-top: 8px; padding-bottom: 56px; }
+/* Consecutive blank-Caja blocks read as one group; only the last clears the tab bar. */
+.app-main > .content:not(.catalog):not(.account):not(.quick):not(.sales):not(.charge):not(.receipt):has(+ .content) { padding-bottom: 0; }
+.app-main > .content:not(.catalog):not(.account):not(.quick):not(.sales):not(.charge):not(.receipt) > p:only-of-type { color: var(--muted); font-size: .875rem; line-height: 1.3125rem; text-align: center; }
+/* Settings: section rhythm like Ajustes (title, card, section heading, body, field, consent, CTA). */
+.merchant-settings form { display: grid; gap: 16px; }
+.merchant-settings > p { font-size: .875rem; line-height: 1.3125rem; }
+.merchant-settings > h1 { font-size: 2.125rem; line-height: 2.5rem; }
+/* Bank activation (native BankAccountView / ReviewAccountView / BankAccountCard). */
+.bank-entity { display: flex; height: 48px; padding: 2px 4px; border-radius: 26px; background: var(--surface); }
+.bank-entity button, .bank-entity label { flex: 1; display: grid; place-items: center; min-height: 44px; margin-block: 0; border-radius: 22px; font-size: .9375rem; color: var(--muted); cursor: pointer; }
+.bank-entity input { position: absolute; opacity: 0; pointer-events: none; }
+.bank-entity [aria-pressed="true"], .bank-entity [aria-checked="true"], .bank-entity label:has(input:checked) { background: var(--thumb); color: var(--accent); font-weight: 500; box-shadow: 0 1px 4px #0002; }
+.bank-entity label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bank-name { color: var(--muted); font-size: .8125rem; line-height: 1rem; padding-left: 20px; margin-top: -12px; }
+.bank-review { display: grid; gap: 14px; padding: 20px; border-radius: 24px; background: var(--field-fill); }
+.bank-review > div, .bank-review dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bank-review dl { display: grid; gap: 14px; margin: 0; }
+.bank-review dt, .bank-review .label { color: var(--muted); font-size: .8125rem; line-height: 1rem; }
+.bank-review dd { margin: 0; text-align: end; font-size: .9375rem; line-height: 1.3125rem; overflow-wrap: anywhere; }
+.bank-review .clabe, .bank-review [data-clabe] { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.bank-review hr { width: 100%; height: 1px; border: 0; margin: 0; background: var(--outline); }
+.bank-review strong { font-size: 1rem; font-weight: 500; }
+@media (max-width: 345px) { .bank-review { padding: 16px; } .bank-review > div, .bank-review dl > div { flex-direction: column; gap: 2px; } .bank-review dd { text-align: start; } }
+/* Short viewports (320×568, landscape phones): a pinned CTA stack (consent + primary + skip + secure line,
+   ~260 px) would leave ~240 px for the form. Instead the whole step scrolls as one column: the nav stays
+   sticky, the content takes its natural height, and the actions follow it (still bottom-aligned when the
+   content is short). Every disclosure and 44 px+ target is unchanged; only the pinning is released. */
+@media (max-height: 620px) {
+  .merchant-welcome .intro { margin-top: 112px; }
+  .onboarding-step { overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 64px; }
+  .onboarding-nav { position: sticky; top: 0; z-index: 1; background: var(--bg); height: 56px; }
+  .onboarding-content { flex: 1 0 auto; overflow: visible; padding-top: 12px; padding-bottom: 20px; gap: 16px; }
+  .onboarding-actions { gap: 8px; padding-top: 4px; }
+  .onboarding-actions .secure-line { min-height: 20px; }
+}
 .tabs { flex-shrink: 0; min-height: calc(60px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tab-hairline); background: var(--tabs);
   display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 0 10px max(6px, env(safe-area-inset-bottom));
   box-shadow: 0 -7px 18px color-mix(in srgb, var(--bg) 83%, transparent); }
@@ -224,6 +405,45 @@ small, .muted { color: var(--muted); }
   @keyframes check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes rings-in { 0%, 85% { opacity: 0; } 100% { opacity: 1; } }
   .cart-footer, dialog[open] { animation: slideUp .24s ease-out; }
-  @keyframes breathe { from { opacity: .35; } to { opacity: .8; } }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .primary, .secondary, .strong-link { transition: transform .12s ease-out, background-color .12s ease-out, border-color .12s ease-out; }
+  .strong-link:active:enabled { transform: none; }
+  .spinner { animation: spin .9s linear infinite; }
+  .loading-label, .inline-note, .field-error { animation: fade .15s ease-out; }
+  .merchant-welcome .welcome-actions .inline-note { animation-duration: .2s; }
+  /* NavigationStack push/pop fallback (no View Transitions): the new screen slides in over 350 ms. */
+  .onboarding-step { animation: step-push .35s var(--step) both; }
+  .onboarding-step.is-back { animation-name: step-pop; }
+  :root[data-step-nav] .onboarding-step { animation: none; }
+  @keyframes step-push { from { transform: translateX(40%); opacity: 0; } }
+  @keyframes step-pop { from { transform: translateX(-30%); opacity: 0; } }
+  /* View Transitions: the full native pair: old -30% + dim under the new one; pop reverses with old on top. */
+  :root[data-step-nav] .onboarding-step { view-transition-name: onboarding-step; }
+  :root[data-step-nav]::view-transition-old(root), :root[data-step-nav]::view-transition-new(root) { animation: none; }
+  ::view-transition-old(onboarding-step), ::view-transition-new(onboarding-step) { animation: .35s var(--step) both; mix-blend-mode: normal; }
+  ::view-transition-old(onboarding-step) { animation-name: vt-under-out; }
+  ::view-transition-new(onboarding-step) { animation-name: vt-over-in; }
+  :root[data-step-nav="back"]::view-transition-old(onboarding-step) { animation-name: vt-over-out; z-index: 1; }
+  :root[data-step-nav="back"]::view-transition-new(onboarding-step) { animation-name: vt-under-in; }
+  @keyframes vt-over-in { from { transform: translateX(100%); box-shadow: -8px 0 24px #0000; } to { box-shadow: -8px 0 24px #0000001a; } }
+  @keyframes vt-over-out { to { transform: translateX(100%); } }
+  @keyframes vt-under-out { to { transform: translateX(-30%); filter: brightness(.9); } }
+  @keyframes vt-under-in { from { transform: translateX(-30%); filter: brightness(.9); } }
+  :root[data-step-nav] .route-fade { animation: none; }
+  /* Step ↔ non-step (welcome, Caja): no pair to push, so crossfade like the native route change. */
+  ::view-transition-old(onboarding-step):only-child { animation: .25s ease-out both fade-out; }
+  ::view-transition-new(onboarding-step):only-child { animation: .25s ease-out both fade; }
+  :root[data-step-nav]::view-transition-old(root):only-child, :root[data-step-nav]::view-transition-new(root):only-child { animation: none; }
+  @keyframes fade-out { to { opacity: 0; } }
+  /* Route crossfade (welcome ↔ onboarding ↔ Caja), like CoBoApp's .transition(.opacity). */
+  .route-fade { animation: fade .25s ease-out; }
 }
+@media (prefers-reduced-motion: reduce) {
+  /* Reduce Motion: opacity only, like ControlMotion.swap; shaders draw a still frame (useDithering). */
+  .onboarding-step, .route-fade, .loading-label, .inline-note { animation: fade .15s ease-out; }
+  .spinner { animation: spin 1.8s linear infinite; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { from { opacity: .35; } to { opacity: .8; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (forced-colors: active) { .onboarding-segments span.done, .consent input:checked + .box { background: CanvasText; } .spinner { border-top-color: CanvasText; } }
