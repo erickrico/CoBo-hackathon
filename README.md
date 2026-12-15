@@ -6,12 +6,13 @@ CoBo is a point of sale for small businesses in Mexico, with a native iPhone/iPa
 
 ## Open the judge checkout
 
-Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. The page and PWA manifest are publicly accessible, verified December 15, 2026; the **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** remains a backup entry point. No TestFlight invitation is needed. Erick’s store and the simulated demo remain accessible without merchant login. Installation in Safari on a physical iPhone still needs confirmation.
+Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. The page and PWA manifest are publicly accessible, verified December 15, 2026; the **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** remains a backup entry point. No TestFlight invitation is needed. Erick’s store remains accessible without merchant login. The simulated web checkout has been removed. Installation in Safari on a physical iPhone still needs confirmation.
 
 - **Probar la tienda de Erick:** browse the authorized Shopify catalog and create real CoDi charges to that store, capped at **$30 MXN per charge** on the server. Agree the exact test amount before generating a QR. This is a real store checkout, not a free simulation.
-- **Probar sin dinero real:** a separate local demo with non-payable QR codes and simulated confirmation. It does not call the live charge-creation API.
 
-The web app now also includes a separate merchant flow: Google/email login, profile, capability-gated Pey activation or skip, the merchant’s own Pey key in Settings, Shopify authorization/import or a blank catalog, and their own Caja/sales. Merchant sessions use isolated HttpOnly cookies; keys are not stored in browser storage. Erick’s trial remains a single-store checkout with separate visitor history. Live pilot sign-in and read-only merchant APIs were verified; full browser Google completion and user-driven bank/key/store setup remain acceptance checks. The web visuals approximate the native app and respect reduced motion; Safari haptics and device-tilt effects are not provided.
+The web app now also includes a separate merchant flow: Google/email login, profile, capability-gated Pey activation or skip, the merchant’s own Pey key in Settings, Shopify authorization/import or a blank catalog, and their own Caja/sales. Merchant sessions use isolated HttpOnly cookies; keys are not stored in browser storage. Erick’s trial remains a single-store checkout with separate visitor history. Live pilot sign-in and read-only merchant APIs were verified; the browser Google sign-in round trip was also verified in production. Fresh-account bank/key/store setup remains an acceptance check. The web visuals approximate the native app and respect reduced motion; Safari haptics and device-tilt effects are not provided.
+
+The December 15 web release adds visible loading states, retained content during refresh, iOS-style compact navigation on scroll, and a shader-only welcome background. Build and regression tests passed; the deployed assets were verified against the merged release.
 
 ## Current state
 
@@ -26,9 +27,9 @@ A working live flow depends on the deployed backend enabling payments and commer
 
 ## Try CoBo
 
-Start with the [Spanish judge walkthrough](docs/testing/judge-guide.md) for the public checkout and local simulation. The guide also documents native installation, sign-in, Pey setup, Shopify import, and expected results. Native merchant setup uses your own account and store or separately supplied reviewer access; do not share the developer's login or Pey key.
+Start with the [Spanish judge walkthrough](docs/testing/judge-guide.md) for the public checkout and merchant onboarding. The guide also documents native installation, sign-in, Pey setup, Shopify import, and expected results. Native merchant setup uses your own account and store or separately supplied reviewer access; do not share the developer's login or Pey key.
 
-The web checkout provides a review path without installing iOS. It is not a replacement for the native merchant account and integration setup.
+The web checkout provides a review path without installing iOS. It also includes merchant sign-in and account/integration setup, subject to backend permissions.
 
 ## Repository layout
 

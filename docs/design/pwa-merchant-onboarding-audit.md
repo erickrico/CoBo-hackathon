@@ -88,3 +88,42 @@ Flow issues for the onboarding.jsx owner (not changed here):
 6. The Shopify status line shows the raw English state ("connecting", "connected"). Map it to Spanish. "Revisar estado" appears before any connection attempt.
 7. Profile: "Sesión iniciada como … · Cambiar cuenta" should be one centred `.account-line`, and the CTA belongs in `.onboarding-actions`.
 8. Ajustes repeats "Ajustes" in the header and the h1.
+
+## Loading-state audit (task_d2d5dc47a4d0)
+
+Native conventions (`Design/States.swift`, `Components.swift`, `CoBoApp.swift` StartupSplashView, CajaView, VentasView, CatalogViews):
+no skeletons and no percentages. A busy control keeps its idle fill and shows `RingSpinner` + verb (`LoadingLabel`). First loads show a centred ring + caption ("Cargando productos…"). The splash shows the wordmark + "Preparando tu tienda", and after 8 s "Está tomando un poco más de tiempo…". Background refresh keeps content and adds a small accent ring ("Actualizando catálogo"). Paging shows a 44 pt ring row.
+
+Web primitives (46f124a): `LoadingState` (with a `splash` variant and the 8 s slow label), `RefreshIndicator`, `LoadingRow` and `BusyLabel`. `[aria-busy="true"]` styling keeps primary, secondary, google and text fills with an auto ring and never takes the disabled grey; `aria-disabled` without busy looks disabled. New props: Catalog/Sales `refreshing`, Sales null-report first load, Keypad `busy`, and Charge `refreshing` (explicit "Consultar estado" only; polls stay quiet). Reduced motion slows the ring (1.8 s) and keeps the verb. Status regions are `role=status aria-live=polite`.
+
+Primitive evidence (harness, 390x844 and 320x568, light and dark, reduce and no-preference, 0 page errors): busy primary #111111 (light) and #F2F2F2 (dark) with the ring; secondary #F6F6F6 and #1C1C1E; google loading #F5F5F5; disabled stays #E7E7E7 grey. The slow label appears after the delay, and the splash label sits 40 px above the bottom safe area.
+
+Baseline on flow fce169e, before integration (fixture :4191 harness, every API call delayed 3–5 s, 390x844 light reduce):
+| Screen | Observed | Required |
+|---|---|---|
+| Session check | Frame h1 "Abriendo tu cuenta…" + "Consultando tu sesión." with no ring | `LoadingState splash` |
+| Merchant snapshot | h1 "Preparando tu cuenta…", blank body, and Reintentar/Cambiar cuenta shown while still loading | `LoadingState`; actions only after an error |
+| Caja catalog | plain "Consultando tus productos…" left-aligned under the Pey card and "Ajustes de mi cuenta" link | `LoadingState "Cargando productos…"`; card and link removed (user request); refresh keeps the grid |
+| Ventas | `LoadingState "Consultando ventas…"` in layout | ok (46f124a) |
+| Login busy | grey disabled "Conectando…" | aria-busy primary "Iniciando sesión…" / "Creando cuenta…" |
+| Store and settings during slow load | content visible, no false state | ok |
+
+The functional owner (dispatch ctx_d06727a0d2f5 / UI terminal) accepted the contract. They are removing the Caja activation card and settings link (settings stays on the avatar), keeping products, report and account state through refresh, and keeping the charge review visible while busy. A live re-audit of :4191 is still needed once their SHA lands.
+
+### Integrated audit: flow 58a24b8 (primitives as 0d7927d), task_638a1a52d4ae
+
+Live :4191 with `?bank=pending&slow=2000`, using in-memory fixture credentials. Combos: 390x844 light/reduce, 390x844 dark/motion, 320x568 light/motion and 320x568 dark/reduce. All four had 0 page errors and 0 non-asset network requests. The fixture's `createSale` throws, so no charge was created.
+
+| Check | Result |
+|---|---|
+| Boot / reload | Splash with wordmark + "Preparando tu tienda", no step chrome |
+| Login | aria-busy primary "Iniciando sesión…" keeps #111 / #F2F2F2 fill with ring; not grey |
+| Profile / bank submit / product save | "Guardando…", "Enviando solicitud…", "Guardando…" busy with fill kept; consent and "Lo haré después" are dimmed while sending |
+| Store | "Consultando Shopify…" LoadingState; no invented count |
+| Caja first load | centred "Consultando tus productos…"; Pey card and "Ajustes de mi cuenta" link absent on every screen; settings on the avatar |
+| Caja refresh (focus) | product grid and 2-item cart ($70) kept; "Actualizando catálogo" ring by "Hola, Ana" |
+| Ventas | first load uses LoadingState; switching Día to Semana keeps $0.00 with "Actualizando ventas" ring |
+| Charge | Cobrar stays disabled with the not-ready guidance. Charge creation and polling are not exercised (fixture forbids payment creation) |
+| Overflow | 0, except mid-slide frames of the forward step transition (motion on), which settle to 0 |
+
+Corrections (design workspace, styles only): the session-recheck `RefreshIndicator` was a stray ring top-left that pushed the shell down by about 13 px. It now sits in the header's trailing slot and takes no layout. The cart guidance "Para cobrar, revisa la activación en Ajustes." broke into three block lines. It is now one muted caption line with an inline underlined ink link; the hit area grows to 43 px without moving the line. Slow copy verified with `slow=10000` at 320 dark: the splash reads "Preparando tu tienda" at 1 s and "Está tomando un poco más de tiempo…" at 9 s. Not verified: the charge/receipt poll, and :4190, which was not touched.

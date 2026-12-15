@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import QRCode from 'qrcode';
+import { observeNavigationScroll } from './navigation-scroll.mjs';
 import glyphs from './glyphs.svg';
 import shopifyWordmark from '../assets/website/shopify.svg';
 import { createShaderRenderer } from '../assets/website-motion.js';
@@ -21,10 +22,18 @@ export function Header({ title, back, profile, initial, right, mode }) {
   </header>;
 }
 export function Nav({ page, open }) {
-  return <nav className="tabs" aria-label="Navegación principal">
-    <button aria-current={page === 'caja' ? 'page' : undefined} onClick={() => open('caja')}><Glyph name="caja" />Caja</button>
-    <button className="fast-tab" onClick={() => open('rapido')}><span><Glyph name="bolt" size={28}/></span>Cobro rápido</button>
-    <button aria-current={page === 'ventas' ? 'page' : undefined} onClick={() => open('ventas')}><Glyph name="ventas"/>Ventas</button>
+  const [compact, setCompact] = useState(false);
+  const nav = useRef(null);
+  useEffect(() => {
+    setCompact(false);
+    if (!['caja', 'ventas'].includes(page)) return;
+    const root = nav.current?.parentElement.querySelector('.app-main');
+    if (root) return observeNavigationScroll(root, setCompact);
+  }, [page]);
+  return <nav ref={nav} className={'tabs' + (compact ? ' compact' : '')} aria-label="Navegación principal">
+    <button aria-label="Caja" aria-current={page === 'caja' ? 'page' : undefined} onClick={() => open('caja')}><Glyph name="caja"/><span className="tab-label">Caja</span></button>
+    <button aria-label="Cobro rápido" className="fast-tab" onClick={() => open('rapido')}><span className="quick-circle"><Glyph name="bolt" size={26}/></span><span className="tab-label">Cobro rápido</span></button>
+    <button aria-label="Ventas" aria-current={page === 'ventas' ? 'page' : undefined} onClick={() => open('ventas')}><Glyph name="ventas"/><span className="tab-label">Ventas</span></button>
   </nav>;
 }
 /**
@@ -104,15 +113,37 @@ function LockGlyph({ size = 17 }) {
 export function Spinner() { return <span className="spinner" aria-hidden="true"/>; }
 /** Native LoadingLabel: spinner + explicit verb ("Validando…"), cross-faded in over 150 ms. */
 export function LoadingLabel({ verb }) { return <span className="loading-label"><Spinner/>{verb}</span>; }
+/** Button content: idle children, or the native spinner + verb while `busy` (pair with aria-busy on the button). */
+export function BusyLabel({ busy, verb, children }) { return busy ? <LoadingLabel verb={verb}/> : children; }
+/**
+ * First load with nothing to show yet (native ProgressView("Cargando productos…") / StartupSplashView).
+ * Never a skeleton or a percentage. After `delay` ms the label becomes the native "taking longer" line.
+ * `splash`: the session check: wordmark + "Preparando tu tienda", no step chrome, no spinner (as native).
+ */
+export function LoadingState({ label = 'Cargando…', slowLabel = 'Está tomando un poco más de tiempo…', splash = false, delay = 8000, children }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), delay); return () => clearTimeout(timer); }, [delay]);
+  if (splash) return <div className="loading-splash" role="status" aria-live="polite">
+    <span className="wordmark" aria-hidden="true">CoBo</span><p>{slow ? slowLabel : label === 'Cargando…' ? 'Preparando tu tienda' : label}</p></div>;
+  return <div className="loading-state" role="status" aria-live="polite"><Spinner/><span>{slow ? slowLabel : label}</span>{children}</div>;
+}
+/** Background refresh beside content that stays visible (native accent ProgressView "Actualizando catálogo"). */
+export function RefreshIndicator({ label = 'Actualizando…' }) {
+  return <span className="refresh-indicator" role="status" aria-live="polite"><Spinner/><span className="visually-hidden">{label}</span></span>;
+}
+/** Loading more at the end of a list (native 44 pt RingSpinner row). */
+export function LoadingRow({ label = 'Cargando más…' }) {
+  return <div className="loading-row" role="status" aria-live="polite"><Spinner/><span className="visually-hidden">{label}</span></div>;
+}
 
 /**
- * Welcome (native WelcomeView, Paper p-7-2). Backward compatible: with only {demo, account} it renders the
+ * Welcome (native WelcomeView, Paper p-7-2). Backward compatible: with only {account} it renders the
  * public trial welcome unchanged. With `google` and/or `email` it renders the merchant sign-in welcome:
  * Google (secondary, "Conectando…" while `googleState` is 'connecting') and correo; with Google absent or
- * 'unavailable', correo becomes the primary action. `store` and `demo` add small tertiary trial links.
+ * 'unavailable', correo becomes the primary action. `store` adds the real-store trial link.
  * googleState: 'loading' (providers not known yet) | 'idle' | 'connecting' | 'unavailable'.
  */
-export function Welcome({ demo, account, google, email, store, googleState = 'idle', error }) {
+export function Welcome({ account, google, email, store, googleState = 'idle', error }) {
   const merchant = Boolean(google || email);
   const connecting = googleState === 'connecting';
   const offersGoogle = Boolean(google) && googleState !== 'unavailable';
@@ -127,14 +158,13 @@ export function Welcome({ demo, account, google, email, store, googleState = 'id
           onClick={() => { if (!connecting) google(); }}><GoogleMark/>{connecting ? <LoadingLabel verb="Conectando…"/> : 'Continuar con Google'}</button>
         {email && <button className="secondary" disabled={connecting} onClick={email}><Glyph name="mail" size={20}/>Continuar con correo</button>}
       </> : email && <button className="primary" onClick={email}><Glyph name="mail" size={20}/>Continuar con correo</button>}
-      {(store || demo) && <div className="welcome-alt">
+      {store && <div className="welcome-alt">
         {store && <button className="strong-link small" disabled={connecting} onClick={store}>Probar la tienda de Erick<small>Cobros reales con Pey de hasta $30 MXN</small></button>}
-        {demo && <button className="strong-link small" disabled={connecting} onClick={demo}>Probar sin dinero real</button>}
       </div>}
     </div>
     : <div className="welcome-actions"><button className="primary" onClick={account}><Glyph name="caja" size={21}/>Abrir Tienda de Erick</button>
       <small>Shopify · Cobros reales con Pey de hasta $30 MXN.</small>
-      <button className="secondary" onClick={demo}>Probar sin dinero real</button></div>}
+      </div>}
   </main>;
 }
 
@@ -290,7 +320,7 @@ function Variants({ variants, cart, adjust, close }) {
   </dialog>;
 }
 /** `merchant` + `ownerId`: a signed-in merchant's own catalog; favourites are scoped per identity, `note` replaces the trial line. */
-export function Catalog({ products, categories, firstName, local, cart, adjust, inventory, business, manage, merchant, ownerId, note }) {
+export function Catalog({ products, categories, firstName, local, cart, adjust, inventory, business, manage, merchant, ownerId, note, refreshing }) {
   const [query, setQuery] = useState('');
   const favoriteKey = 'cobo.pwa.quick.' + (merchant ? 'merchant.' + (ownerId || 'anon') : local ? 'demo' : 'shopify');
   const [favorites, setFavorites] = useState(() => {
@@ -317,7 +347,7 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
     ? variants.some(p => norm([p.name, p.size, p.color].filter(Boolean).join(' ')).includes(search))
     : filter === 'all' || (filter === 'quick' ? favorites.includes(group) : variants[0].categoryId === filter));
   return <div className="content catalog">
-    <h1>{inventory ? 'Productos' : 'Hola, ' + firstName}</h1>
+    <div className="catalog-title"><h1>{inventory ? 'Productos' : 'Hola, ' + firstName}</h1>{refreshing && <RefreshIndicator label="Actualizando catálogo"/>}</div>
     {inventory ? <p className="store-note">Elige los productos de acceso rápido para este dispositivo.</p>
       : local ? <p className="store-note">Demo · Pagos simulados</p>
       : merchant ? (note || business) && <p className="store-note">{note || business}</p>
@@ -352,7 +382,7 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
   </div>;
 }
 /** `merchant`: the merchant's own business and server-provided `maxCents` (the server stays the authority). */
-export function Keypad({ submit, disabled, local, merchant, business, maxCents }) {
+export function Keypad({ submit, disabled, local, merchant, business, maxCents, busy }) {
   const cap = merchant ? maxCents ?? Infinity : MAX_CENTS;
   const [entry, setEntry] = useState('');
   const [concept, setConcept] = useState('');
@@ -372,7 +402,7 @@ export function Keypad({ submit, disabled, local, merchant, business, maxCents }
     {local ? <input aria-label="Concepto (opcional)" className="concept" placeholder="Concepto (opcional)" maxLength={40} value={concept} onChange={e => setConcept(e.target.value)}/> : <div className="quick-destination"><span>{merchant ? business : 'Tienda de Erick'}</span>{Number.isFinite(cap) && <span className={cents > cap ? "limit" : ""}>Máximo {money(cap)} MXN</span>}</div>}
     <div className="keypad-group"><div className="entered"><output aria-label="Monto">{money(Number(whole || 0) * 100)}{fraction !== undefined ? '.' + fraction : ''}</output><small>MXN</small></div>
       <div className="keys">{['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(key => <button key={key} aria-label={key === '⌫' ? 'Borrar dígito' : key} onClick={() => press(key)}>{key}</button>)}</div>
-      <button className="primary" disabled={disabled || !cents || (!local && cents > cap)} onClick={() => submit({ kind: 'quick', amountCents: cents, ...(concept.trim() ? { concept: concept.trim() } : {}) }, cents)}>Crear código <Glyph name="qr" size={20}/></button>
+      <button className="primary" aria-busy={busy || undefined} aria-disabled={busy || undefined} disabled={!busy && (disabled || !cents || (!local && cents > cap))} onClick={() => { if (!busy) submit({ kind: 'quick', amountCents: cents, ...(concept.trim() ? { concept: concept.trim() } : {}) }, cents); }}><BusyLabel busy={busy} verb="Creando código…">Crear código <Glyph name="qr" size={20}/></BusyLabel></button>
     </div></div>;
 }
 function QR({ value }) {
@@ -385,7 +415,8 @@ function QR({ value }) {
   }, [value]);
   return <><div className="qr-panel" hidden={failed}><canvas ref={canvas} className="qr" role="img" aria-label="Código QR del cobro"/></div>{failed && <p role="alert">No se pudo dibujar el código QR.</p>}</>;
 }
-export function Charge({ sale, business, mode, local, canSimulate, now, simulate, receipt, finish, refresh, busy }) {
+/** `refreshing`: only the explicit "Consultar estado" request shows a busy button; the background poll stays quiet. */
+export function Charge({ sale, business, mode, local, canSimulate, now, simulate, receipt, finish, refresh, busy, refreshing }) {
   const paid = sale.status === 'paid';
   const expiry = Date.parse(sale.charge?.expiresAt);
   const remaining = Math.max(0, Math.ceil((expiry - now) / 1000));
@@ -401,7 +432,7 @@ export function Charge({ sale, business, mode, local, canSimulate, now, simulate
 
         {canSimulate && <button className="text-button demo-action" disabled={busy} onClick={simulate}>Simular pago (demo)</button>}
       </> : <div className="unavailable"><Glyph name="clock" size={44}/><h2>{sale.status === 'awaiting_payment' ? (remaining === 0 ? 'Código vencido' : 'Código no disponible') : saleStates[sale.status] || 'En revisión'}</h2>
-        <p>Consulta el estado de esta venta antes de volver a cobrar.</p>{!local && <button className="secondary" onClick={refresh} disabled={busy}>Consultar estado</button>}</div>}
+        <p>Consulta el estado de esta venta antes de volver a cobrar.</p>{!local && <button className="secondary" aria-busy={refreshing || undefined} aria-disabled={busy || refreshing || undefined} onClick={() => { if (!busy && !refreshing) refresh(); }}><BusyLabel busy={refreshing} verb="Consultando…">Consultar estado</BusyLabel></button>}</div>}
     <div className="charge-actions">{paid && <button className="text-button" onClick={receipt}>Ver comprobante</button>}
       <button className="primary" onClick={finish}>{paid ? 'Nuevo cobro' : payable ? 'Seguir cobrando' : 'Volver a Caja'}</button>
       {payable && <small>Queda guardado en Cobros pendientes.</small>}</div>
@@ -414,10 +445,11 @@ export function Receipt({ sale, business, mode }) {
       {sale.tipCents > 0 && <div><dt>Propina</dt><dd>{money(sale.tipCents)}</dd></div>}
       <div><dt>Total MXN</dt><dd><strong>{money(sale.totalCents)}</strong></dd></div><div><dt>Estado</dt><dd>{saleStates[sale.status] || 'En revisión'}</dd></div></dl></div>;
 }
-export function Sales({ report, period, setPeriod, open, local, merchant }) {
+/** First load (`report` null) shows LoadingState in place; `refreshing` keeps the previous report with a quiet indicator. */
+export function Sales({ report, period, setPeriod, open, local, merchant, refreshing }) {
   return <div className="content sales"><div className="segments">{[['day','Día'],['week','Semana']].map(([id, label]) => <button key={id} aria-pressed={period === id} onClick={() => setPeriod(id)}>{label}</button>)}</div>
-    <p className="muted">{period === 'day' ? 'Hoy' : 'Esta semana'} · {dateLabel(Date.now())}</p>
-    {!report ? <p role="status">Consultando ventas…</p> : <><span className="muted">Total cobrado</span><h1>{fullMoney(report.summary.paid.totalCents)}</h1>
+    <p className="muted">{period === 'day' ? 'Hoy' : 'Esta semana'} · {dateLabel(Date.now())}{report && refreshing && <RefreshIndicator label="Actualizando ventas"/>}</p>
+    {!report ? <LoadingState label="Consultando ventas…"/> : <><span className="muted">Total cobrado</span><h1>{fullMoney(report.summary.paid.totalCents)}</h1>
       <p className="pending-total">Pendiente {fullMoney(report.summary.pending.totalCents)}</p><h2>{local || merchant ? 'Historial de ventas' : 'Ventas de este navegador'}</h2>
       {!local && !merchant && <small>Hasta 50 cobros recientes de este dispositivo.</small>}
       {report.sales.length ? <ul className="sale-list">{report.sales.map(s => <li key={s.id}><button onClick={() => open(s)}><span><strong>{folio(s)}</strong><small>{timeLabel(s.createdAt)} · {s.concept || (s.kind === 'quick' ? 'Cobro rápido' : 'Venta con productos')}</small></span><span><strong>{money(s.totalCents)}</strong><small className={'status ' + s.status}>{saleStates[s.status] || 'En revisión'}</small></span></button></li>)}</ul>

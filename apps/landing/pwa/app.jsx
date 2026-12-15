@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  businessName, createConnected, createDemo, demoKey, demoMerchant, demoProducts, demoReport, demoSales,
-  getSale, liveReport, loadCatalog, MAX_CENTS, money, pendingFor, simulateDemo,
+  businessName, createConnected,
+  getSale, liveReport, loadCatalog, MAX_CENTS, money, pendingFor,
 } from './checkout.mjs';
-import { Catalog, Charge, Glyph, Header, Keypad, Nav, Receipt, Sales, Welcome } from './views.jsx';
+import { Catalog, Charge, Glyph, Header, Keypad, LoadingState, Nav, Receipt, Sales } from './views.jsx';
 import './styles.css';
 import { MerchantEntry } from './onboarding.jsx';
 
 const go = route => { location.hash = route; };
 const message = error => error instanceof TypeError || error.name === 'TimeoutError'
   ? 'No se pudo conectar. Revisa tu conexión e intenta de nuevo.' : error.message;
-const demoCategories = ['Ropa', 'Accesorios'].map(name => ({ id: name, name }));
 const titles = { caja: 'Caja', inventario: 'Inventario', rapido: 'Cobro rápido', venta: 'Cobro', recibo: 'Comprobante', ventas: 'Ventas', pendientes: 'Cobros pendientes', perfil: 'Mi cuenta' };
 
 function Confirm({ children, cancel, busy }) {
@@ -23,7 +22,7 @@ function Confirm({ children, cancel, busy }) {
   </dialog>;
 }
 function Workspace({ space, page, id }) {
-  const local = space === 'demo';
+  const local = false;
   const [model, setModel] = useState(null);
   const [catalogError, setCatalogError] = useState('');
   const [reload, setReload] = useState(0);
@@ -42,27 +41,22 @@ function Workspace({ space, page, id }) {
   const [pending, setPending] = useState(null);
   const main = useRef(null);
   const open = path => go(space + '/' + path);
-  const mode = local ? 'local' : 'production';
-  const business = local ? demoMerchant.merchant.businessName : businessName;
-  const firstName = local ? demoMerchant.merchant.fullName : 'Erick';
+  const mode = 'production';
+  const business = businessName;
+  const firstName = 'Erick';
   const receiptPage = page === 'recibo';
   const readingSale = receiptPage || page === 'venta';
   const canCharge = Boolean(model) && (local || online);
 
   useEffect(() => {
     const network = () => setOnline(navigator.onLine);
-    const storage = e => {
-      if (local && e.key === demoKey) { setReload(n => n + 1); setPaymentTick(n => n + 1); }
-    };
     window.addEventListener('online', network); window.addEventListener('offline', network);
-    window.addEventListener('storage', storage);
-    return () => { window.removeEventListener('online', network); window.removeEventListener('offline', network); window.removeEventListener('storage', storage); };
+    return () => { window.removeEventListener('online', network); window.removeEventListener('offline', network); };
   }, [local]);
   useEffect(() => {
     let current = true;
     setCatalogError('');
     (async () => {
-      if (local) return { me: demoMerchant, products: demoProducts(demoSales()), categories: demoCategories };
       setPending(pendingFor());
       return loadCatalog();
     })().then(next => { if (current && next) setModel(next); })
@@ -92,7 +86,7 @@ function Workspace({ space, page, id }) {
     let current = true;
     setReport(null);
     const scope = page === 'ventas' ? period : 'recent';
-    const promise = local ? Promise.resolve().then(() => demoReport(scope)) : liveReport(scope);
+    const promise = liveReport(scope);
     promise.then(result => {
       if (!current) return;
       const active = result.sales.filter(s => s.status === 'awaiting_payment' && Date.parse(s.charge?.expiresAt) > Date.now());
@@ -110,7 +104,7 @@ function Workspace({ space, page, id }) {
       if (!current || inFlight || document.hidden || finished) return;
       inFlight = true;
       try {
-        const next = local ? demoSales().find(s => s.id === id) : await getSale(id);
+        const next = await getSale(id);
         if (!next || next.id !== id || next.demo !== local) throw Error('No pudimos verificar esta venta.');
         if (current) {
           setSale(next); setError(''); setNow(Date.now());
@@ -156,7 +150,7 @@ function Workspace({ space, page, id }) {
     task(async () => {
       try {
         const request = retry ? null : { ...sheet.request, expectedTotalCents: sheet.amount, idempotencyKey: crypto.randomUUID() };
-        const next = local ? createDemo(request) : await createConnected(request, retry);
+        const next = await createConnected(request, retry);
         setCart({}); setSale(next); setNow(Date.now()); open('venta/' + next.id);
       } catch (e) {
         if (['PRICE_CHANGED', 'PRODUCT_UNAVAILABLE', 'SYNC_PENDING'].includes(e.code)) setReload(n => n + 1);
@@ -186,10 +180,10 @@ function Workspace({ space, page, id }) {
     </>}/>;
 
   return <>{merchantHeader}<main className="app-main" ref={main} tabIndex={-1}>
-    {!online && <p className="notice" role="status">{local ? 'Sin conexión · demo en este dispositivo' : 'Sin conexión. Vuelve a conectarte para consultar tus cobros.'}</p>}
+    {!online && <p className="notice" role="status">Sin conexión. Vuelve a conectarte para consultar tus cobros.</p>}
     {error && <div className="error" role="alert">{error}{(readingSale || page === 'ventas' || page === 'pendientes') && <button className="text-button" onClick={() => readingSale ? setPaymentTick(n => n + 1) : setReload(n => n + 1)}>Reintentar</button>}</div>}
     {catalogError ? <div className="content"><p role="alert">{catalogError}</p><button className="secondary" onClick={() => setReload(n => n + 1)}>Reintentar</button><button className="text-button" onClick={() => go('')}>Volver al inicio</button></div>
-    : !model ? <p className="empty" role="status">Abriendo tu caja…</p>
+    : !model ? <LoadingState label="Abriendo tu caja…"/>
     : catalogPage ? <>
       {pending && <div className="notice"><strong>Cobro pendiente de revisión</strong><p>Retoma la solicitud original para consultar su resultado.</p><button className="secondary" disabled={busy || !online} onClick={() => submit(true)}>Retomar cobro original</button></div>}
       {model.refreshing && <p className="notice" role="status">Actualizando Shopify… Puedes usar Cobro rápido mientras tanto.</p>}
@@ -197,23 +191,21 @@ function Workspace({ space, page, id }) {
       <Catalog key={page} manage={() => open('inventario')} products={model.products} categories={model.categories} cart={cart} adjust={adjust} firstName={firstName} local={local} business={business} inventory={page === 'inventario'}/>
     </> : page === 'rapido' ? <Keypad local={local} submit={review} disabled={busy || !canCharge || Boolean(pending)}/>
     : page === 'pendientes' ? <div className="content sales" aria-label="Cobros pendientes">
-      {!report ? <p className="empty">Consultando cobros…</p> : waiting.length === 0 ? <p className="empty">No tienes cobros pendientes.</p>
+      {!report ? <LoadingState label="Consultando cobros…"/> : waiting.length === 0 ? <p className="empty">No tienes cobros pendientes.</p>
       : <ul className="sale-list">{waiting.map(s => <li key={s.id}><button onClick={() => { setSale(null); open('venta/' + s.id); }}>
         <span>{s.items.length ? s.items.map(line => line.name).join(', ') : 'Cobro rápido'}<small>{new Date(s.createdAt).toLocaleTimeString('es-MX', {hour:'2-digit',minute:'2-digit'})}</small></span>
         <strong>{money(s.totalCents)} →</strong></button></li>)}</ul>}</div>
     : page === 'ventas' ? <Sales local={local} report={report} period={period} setPeriod={setPeriod} open={s => { setSale(s.status === 'paid' ? s : null); open((s.status === 'paid' ? 'recibo/' : 'venta/') + s.id); }}/>
-    : readingSale ? (!current ? <p className="empty" role="status">Consultando el cobro…</p>
+    : readingSale ? (!current ? <LoadingState label="Consultando el cobro…"/>
       : receiptPage ? <Receipt sale={current} business={business} mode={mode}/>
       : <Charge sale={current} mode={mode} business={business} now={now} local={local} busy={busy}
-        canSimulate={local}
+        canSimulate={false}
         receipt={() => open('recibo/' + id)} finish={leaveCharge} refresh={() => setPaymentTick(n => n + 1)}
-        simulate={() => task(async () => {
-          if (local) { setSale(simulateDemo(id)); setReload(n => n + 1); }
-        })}/>)
-    : <div className="content account"><div className="avatar">{firstName?.slice(0, 1) || 'C'}</div><h1>{business}</h1><p>{local ? 'Cuenta de demostración en este dispositivo.' : 'Shopify · Pagos reales con Pey y CoDi. Máximo $30 MXN por cobro.'}</p>
+/>)
+    : <div className="content account"><div className="avatar">{firstName?.slice(0, 1) || 'C'}</div><h1>{business}</h1><p>Shopify · Pagos reales con Pey y CoDi. Máximo $30 MXN por cobro.</p>
       <h2>Usar como app</h2><p>En Safari, abre Compartir y elige “Agregar a inicio”. En Android, busca “Instalar aplicación” en el menú del navegador.</p>
       <a className="text-button" href="https://www.cobo.run/privacy">Aviso de privacidad</a>
-      <button className="secondary" disabled={busy} onClick={() => go('')}>{local ? 'Salir de la demo' : 'Salir de la caja'}</button></div>}
+      <button className="secondary" disabled={busy} onClick={() => go('')}>Salir de la caja</button></div>}
   </main>
   {model && page === 'caja' && count > 0 ? <div className="cart-footer">
     {tooMuch && <p className="limit" role="alert">Máximo $30 MXN por cobro. Quita algún producto.</p>}
@@ -230,15 +222,20 @@ function Workspace({ space, page, id }) {
 function App() {
   const [route, setRoute] = useState(location.hash.slice(1));
   useEffect(() => {
-    const update = () => setRoute(location.hash.slice(1));
+    const update = () => {
+      const next = location.hash.slice(1);
+      if (next.split('/')[0] === 'demo') { history.replaceState(null, '', location.pathname + location.search); setRoute(''); }
+      else setRoute(next);
+    };
+    update();
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
   const [space, screen, id] = route.split('/');
   const page = Object.hasOwn(titles, screen) ? screen : 'caja';
-  return <div className="device">{space === 'demo' || space === 'tienda'
+  return <div className="device">{space === 'tienda'
     ? <Workspace key={space} space={space} page={page} id={id}/>
     : <MerchantEntry screen={space === 'merchant' ? screen : undefined} id={space === 'merchant' ? id : undefined}/>}</div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});

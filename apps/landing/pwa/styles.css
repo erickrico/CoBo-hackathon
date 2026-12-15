@@ -71,8 +71,7 @@ small, .muted { color: var(--muted); }
 .mode.production { color: var(--green); background: var(--green-bg); }
 .welcome { height: 100%; overflow-y: auto; padding: max(28px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; position: relative; isolation: isolate; }
-.welcome-art { position: absolute; inset: 0 0 auto; height: min(58%, 482px); z-index: -1; pointer-events: none;
-  background: url('../assets/website/hero-dots-mobile.svg') center / cover no-repeat; }
+.welcome-art { position: absolute; inset: 0 0 auto; height: min(58%, 482px); z-index: -1; pointer-events: none; }
 .welcome-art canvas { display: block; width: 100%; height: 100%; }
 .intro { margin-top: clamp(132px, 38dvh, 374px); }
 .wordmark { display: block; font: italic 2.125rem/1.2 Newsreader, Georgia, serif; letter-spacing: -.055em; }
@@ -103,6 +102,40 @@ small, .muted { color: var(--muted); }
 .spinner { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; display: inline-block;
   border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
 .loading-label { display: inline-flex; align-items: center; gap: 10px; }
+
+/* ── Loading states (native States.swift ControlPhase.loading, RingSpinner, LoadingLabel, StartupSplashView) ──
+   No skeletons, no fake progress. A busy control keeps its idle fill and width, shows spinner + verb, and
+   ignores taps; it never takes the grey disabled look. Use aria-busy (+ aria-disabled) while working. */
+:is(.primary, .secondary, .text-button, .strong-link)[aria-busy="true"] { cursor: progress; }
+.primary[aria-busy="true"], .primary[aria-busy="true"]:disabled { opacity: 1; background: var(--ink); color: var(--on-ink); }
+.secondary[aria-busy="true"], .secondary[aria-busy="true"]:disabled { opacity: 1; background: var(--surface); border-color: var(--secondary-border); color: var(--ink); }
+.secondary.google[aria-busy="true"] { background: var(--google-loading); color: #111; }
+:is(.text-button, .strong-link)[aria-busy="true"], :is(.text-button, .strong-link)[aria-busy="true"]:disabled { opacity: 1; color: var(--ink); }
+:is(.primary, .secondary, .text-button, .strong-link)[aria-busy="true"]:active { transform: none; filter: none; }
+/* Verb-only busy buttons get the ring from CSS; buttons that already render BusyLabel/LoadingLabel do not. */
+:is(.primary, .secondary, .text-button, .strong-link)[aria-busy="true"]:not(:has(.spinner))::before {
+  content: ''; flex-shrink: 0; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
+.strong-link[aria-busy="true"]:not(:has(.spinner)) { flex-direction: row; gap: 10px; }
+/* aria-disabled without busy reads as disabled (validation), matching :disabled. */
+.primary[aria-disabled="true"]:not([aria-busy="true"]) { background: var(--disabled-fill); color: var(--disabled-ink); cursor: default; }
+.secondary[aria-disabled="true"]:not([aria-busy="true"]) { background: var(--surface); color: var(--disabled-ink); cursor: default; }
+/* First load: centred ring + caption label, ≥ 44 px, never blocks the shell around it. */
+.loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 120px;
+  padding: 32px 20px; text-align: center; color: var(--muted); font-size: .8125rem; line-height: 1.1875rem; }
+.loading-state .spinner { color: var(--ink); }
+.loading-splash { flex: 1; min-height: 100%; position: relative; display: grid; place-items: center; padding: 0 20px; }
+.loading-splash .wordmark { font-size: 4.75rem; line-height: 1; letter-spacing: -.055em; }
+.loading-splash p { position: absolute; left: 20px; right: 20px; bottom: max(40px, env(safe-area-inset-bottom)); text-align: center; color: var(--muted); font-size: .75rem; line-height: 1rem; }
+/* Background refresh: a small accent ring next to content that stays put. */
+.refresh-indicator { display: inline-flex; align-items: center; vertical-align: middle; margin-left: 8px; color: var(--accent); }
+.refresh-indicator .spinner { width: 16px; height: 16px; }
+.catalog-title { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.catalog .catalog-title h1 { margin-bottom: 0; }
+.loading-row { display: grid; place-items: center; min-height: 44px; color: var(--ink); }
+/* Session recheck (rendered before the app header): sits in the header's empty trailing slot, takes no layout. */
+.device > .refresh-indicator { position: absolute; z-index: 2; margin: 0; pointer-events: none;
+  top: calc(env(safe-area-inset-top) + 32px); right: calc(env(safe-area-inset-right) + 28px); transform: translateY(-50%); }
 
 /* ── Merchant onboarding (native OnboardingFlow, Components.swift, ReviewAccountView, ShopifyViews) ── */
 .merchant-onboarding { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; isolation: isolate; overflow: hidden; }
@@ -258,14 +291,14 @@ a.primary, a.secondary { text-decoration: none; }
   .onboarding-actions { gap: 8px; padding-top: 4px; }
   .onboarding-actions .secure-line { min-height: 20px; }
 }
-.tabs { flex-shrink: 0; min-height: calc(60px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tab-hairline); background: var(--tabs);
-  display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 0 10px max(6px, env(safe-area-inset-bottom));
+.tabs { flex-shrink: 0; height: calc(56px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tab-hairline); background: var(--tabs);
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 0 10px env(safe-area-inset-bottom);
   box-shadow: 0 -7px 18px color-mix(in srgb, var(--bg) 83%, transparent); }
 .tabs button { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 5px;
   min-height: 48px; color: var(--muted); font-size: .75rem; }
 .tabs button[aria-current] { color: var(--accent); font-weight: 500; }
 .tabs .fast-tab { color: var(--ink); font-weight: 500; position: relative; height: 51px; }
-.fast-tab span { flex-shrink: 0; display: grid; place-items: center; width: 68px; height: 68px; background: var(--ink); color: var(--on-ink); border-radius: 50%; }
+.fast-tab .quick-circle { flex-shrink: 0; display: grid; place-items: center; width: 68px; height: 68px; background: var(--ink); color: var(--on-ink); border-radius: 50%; }
 .catalog { padding-top: 16px; padding-bottom: 48px; }
 .catalog h1 { margin-bottom: 6px; }
 .filters { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 0 14px; }
@@ -315,6 +348,10 @@ a.primary, a.secondary { text-decoration: none; }
 .cart-footer { flex-shrink: 0; padding: 7px 20px max(9px, env(safe-area-inset-bottom)); background: var(--bg); }
 .cart-button { justify-content: space-between; min-height: 50px; padding-inline: 20px; font-weight: 400; }
 .cart-footer .secondary { min-height: 48px; font-weight: 400; }
+.cart-footer > p { margin: 0; text-align: center; color: var(--muted); font-size: .8125rem; line-height: 1.1875rem; }
+/* Inline link inside the not-ready guidance: one sentence, ink + underline; hit area grows without moving the line. */
+.cart-footer > p .text-button { display: inline; width: auto; min-height: 0; padding: 12px 0; margin: -12px 0; border: 0; background: none;
+  font: inherit; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
 .quick-destination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
 .quick { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .concept { border-bottom: 1px solid var(--line); border-radius: 0; }
@@ -407,7 +444,8 @@ a.primary, a.secondary { text-decoration: none; }
   .cart-footer, dialog[open] { animation: slideUp .24s ease-out; }
   .primary, .secondary, .strong-link { transition: transform .12s ease-out, background-color .12s ease-out, border-color .12s ease-out; }
   .strong-link:active:enabled { transform: none; }
-  .spinner { animation: spin .9s linear infinite; }
+  .spinner, :is(.primary, .secondary, .text-button, .strong-link)[aria-busy="true"]:not(:has(.spinner))::before { animation: spin .9s linear infinite; }
+  .loading-splash p { animation: fade .3s ease-out; }
   .loading-label, .inline-note, .field-error { animation: fade .15s ease-out; }
   .merchant-welcome .welcome-actions .inline-note { animation-duration: .2s; }
   /* NavigationStack push/pop fallback (no View Transitions): the new screen slides in over 350 ms. */
@@ -440,10 +478,24 @@ a.primary, a.secondary { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   /* Reduce Motion: opacity only, like ControlMotion.swap; shaders draw a still frame (useDithering). */
   .onboarding-step, .route-fade, .loading-label, .inline-note { animation: fade .15s ease-out; }
-  .spinner { animation: spin 1.8s linear infinite; }
+  .spinner, :is(.primary, .secondary, .text-button, .strong-link)[aria-busy="true"]:not(:has(.spinner))::before { animation: spin 1.8s linear infinite; }
 }
 @keyframes fade { from { opacity: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes breathe { from { opacity: .35; } to { opacity: .8; } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @media (forced-colors: active) { .onboarding-segments span.done, .consent input:checked + .box { background: CanvasText; } .spinner { border-top-color: CanvasText; } }
+
+/* MainShell.TabBar: compact chrome never changes the accessible names or hit targets. */
+.tabs { transition: height 240ms ease-in-out; }
+.tabs .tab-label { height: 16px; line-height: 16px; transition: opacity 240ms ease-in-out; }
+.tabs .fast-tab { height: 54px; gap: 7px; padding-bottom: 2px; }
+.tabs .quick-circle { transition: width 240ms ease-in-out, height 240ms ease-in-out; }
+.tabs.compact { height: calc(44px + env(safe-area-inset-bottom)); }
+.tabs.compact button { height: 44px; min-height: 44px; justify-content: center; gap: 0; padding-bottom: 0; }
+.tabs.compact .tab-label { display: none; }
+.tabs.compact .quick-circle { width: 44px; height: 44px; }
+.tabs.compact .quick-circle .glyph { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .tabs, .tabs .tab-label, .tabs .quick-circle { transition: none; }
+}

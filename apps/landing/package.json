@@ -6,7 +6,7 @@
     "build": "node scripts/prepare.mjs && next build",
     "start": "next start -H 0.0.0.0",
     "dev": "node scripts/prepare.mjs && next dev",
-    "build:preview": "node scripts/prepare-demo.mjs && npm run build"
+    "build:preview": "npm run build"
   },
   "dependencies": {
     "esbuild": "0.28.2",

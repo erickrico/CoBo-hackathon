@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
-  amountCents, amountKey, createConnected, createDemo, demoProducts, demoReport, demoSales,
-  businessName, getSale, liveReport, loadCatalog, money, pendingFor, simulateDemo, visitor,
+  amountCents, amountKey, createConnected,
+  businessName, getSale, liveReport, loadCatalog, money, pendingFor, visitor,
 } from '../pwa/checkout.mjs';
 
 function storage(t) {
@@ -24,17 +24,6 @@ test('mobile keypad preserves cents and the native amount cap', () => {
   assert.equal(type('99999999.99'), '9999999.99');
   assert.equal(money(1550), '$15.50');
   assert.equal(money(1500), '$15');
-});
-test('demo QR stays nonpayable and only an explicit simulation moves a sale into paid totals', t => {
-  storage(t);
-  const sale = createDemo({ kind: 'itemized', idempotencyKey: 'demo-1', items: [{ productId: 'shirt', quantity: 2 }] });
-  assert.equal(sale.totalCents, 24000);
-  assert.match(sale.charge.qrString, /^DEMO-NOT-PAYABLE:/);
-  assert.equal(demoReport('day').summary.pending.totalCents, 24000);
-  simulateDemo(sale.id);
-  assert.equal(demoReport('day').summary.paid.totalCents, 24000);
-  assert.equal(demoProducts(demoSales())[0].stockQuantity, 10);
-  assert.throws(() => simulateDemo(sale.id));
 });
 test('checkout trusts only the configured MXN merchant and never sends login credentials', async t => {
   storage(t);

@@ -10,18 +10,18 @@
 - Build 0.1.0 (2026121210): archivo aceptado por Apple; revisión beta externa y acceso público aún pendientes.
 - Código público: [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon).
 - Aviso de privacidad: [www.cobo.run/privacy](https://www.cobo.run/privacy).
-- La tienda de Erick y la simulación no requieren invitación ni inicio de sesión. La web también incluye un flujo separado para tu propio comercio: Google/correo, perfil, activación Pey o posponer, llave propia en Ajustes y Shopify o catálogo vacío. La activación y los cobros dependen de permisos verificados por el servidor; no se garantiza habilitación inmediata. El inicio de sesión del piloto y las lecturas autenticadas se verificaron; el recorrido completo de Google y la configuración de banco/llave/tienda propios aún requieren aceptación en producción.
+- La tienda de Erick no requiere invitación ni inicio de sesión. La simulación web se retiró; sus enlaces anteriores regresan al inicio. La web también incluye un flujo separado para tu propio comercio: Google/correo, perfil, activación Pey o posponer, llave propia en Ajustes y Shopify o catálogo vacío. La activación y los cobros dependen de permisos verificados por el servidor; no se garantiza habilitación inmediata. El inicio de sesión del piloto y las lecturas autenticadas se verificaron; el regreso desde Google también se verificó en producción. La configuración completa de banco/llave/tienda de una cuenta nueva aún requiere aceptación.
 - Para la app nativa, puedes crear/iniciar sesión con tu propia cuenta. Las credenciales de una cuenta de revisión preparada se entregan por un canal privado, nunca en este repositorio.
 
 ## Primero: probar desde el navegador
 
 1. Abre la caja móvil en Safari o Chrome. En Safari puedes usar **Compartir → Agregar a inicio** para instalar el acceso PWA; la prueba en un iPhone físico aún debe confirmarse.
-2. Elige **Probar sin dinero real** para recorrer Caja, selección de productos, cobro rápido, QR de prueba, pago simulado y comprobante. Este modo funciona con datos locales y no genera cobros live.
-3. Vuelve al inicio y elige **Probar la tienda de Erick** para consultar su catálogo Shopify autorizado. Revisa fotos, precios y variantes; suma productos y comprueba el total. Puedes detenerte antes de generar el QR.
+2. Para tu propio negocio, elige **Continuar con Google** o **Continuar con correo** y completa el perfil. Configura Pey si tu cuenta tiene permiso o pospón ese paso; puedes agregar tu propia llave en Ajustes. Conecta Shopify o empieza con un catálogo vacío.
+3. Para probar la tienda de revisión, vuelve al inicio y elige **Probar la tienda de Erick** para consultar su catálogo Shopify autorizado. Revisa fotos, precios y variantes; suma productos y comprueba el total. Puedes detenerte antes de generar el QR.
 4. Solo si acuerdas un pago real, confirma primero el monto exacto. La caja acepta entre **$0.01 y $30 MXN por cobro**, con límite también en el servidor. El dinero se dirige a Tienda de Erick; verifica el destinatario en tu banco. No necesitas ni debes recibir la llave Pey del dueño.
 5. Tras un pago, consulta la confirmación y la venta. No vuelvas a cobrar ante un resultado incierto. Un pedido Shopify o actualización de inventario debe comprobarse por separado.
 
-El modo público no inicia sesión como el comerciante ni permite conectar otra tienda. El historial es propio de ese navegador y origen; cambiar entre el dominio principal y AWS, o borrar datos del navegador, no conserva las mismas referencias. Cerrar el QR no lo cancela en Pey.
+La opción Tienda de Erick no inicia sesión como el comerciante ni permite conectar otra tienda. El historial es propio de ese navegador y origen; cambiar entre el dominio principal y AWS, o borrar datos del navegador, no conserva las mismas referencias. Cerrar el QR no lo cancela en Pey.
 
 Los estilos y la animación se aproximan a la app nativa y respetan la preferencia de movimiento reducido. Safari no ofrece aquí los hápticos ni el movimiento por inclinación de la app nativa.
 
@@ -67,7 +67,7 @@ Salir del QR o cancelar una venta local no revoca el QR del proveedor. Ante una 
 
 ## Criterios de aceptación
 
-- Caja web y manifiesto públicos; navegación móvil y simulación local comprobadas sin cargo real.
+- Caja web y manifiesto públicos; navegación móvil, indicadores de carga y barra compacta comprobados sin crear cargos durante esas pruebas.
 - Catálogo de Tienda de Erick visible y límite de $30 MXN aplicado a la ruta real.
 - Enlace TestFlight externo accesible sin invitación individual y build instalable.
 - Inicio de sesión de una cuenta de revisión nueva.

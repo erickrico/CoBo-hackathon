@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 mkdirSync('public', { recursive: true });
+rmSync('public/demo', { recursive: true, force: true });
 // Remove retired app-simulation scripts from incremental local builds.
 for (const name of ['demo.js', 'native-demo.js', 'showcases.js', 'motion.js']) {
   rmSync(`public/assets/${name}`, { force: true });

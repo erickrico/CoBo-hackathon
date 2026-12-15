@@ -34,60 +34,6 @@ export function visitor() {
   return value;
 }
 
-const sampleProducts = [
-  ['shirt', 'Playera básica', 12000, 'Ropa', 12],
-  ['bag', 'Tote de lona', 6500, 'Accesorios', 8],
-  ['hat', 'Gorra negra', 9000, 'Accesorios', 4],
-  ['jacket', 'Chamarra denim', 25000, 'Ropa', 2],
-  ['mug', 'Taza de cerámica', 8500, 'Accesorios', 6],
-  ['sock', 'Calcetines', 4500, 'Ropa', 5],
-];
-export const demoMerchant = {
-  merchant: { fullName: 'Rico', businessName: 'Bazar Luna' },
-};
-export const demoKey = 'cobo.pwa.demo.v1';
-export function demoSales() {
-  const sales = JSON.parse(localStorage.getItem(demoKey) || '[]');
-  return sales.map(sale => sale.status === 'awaiting_payment' && Date.parse(sale.charge.expiresAt) <= Date.now()
-    ? { ...sale, status: 'expired' } : sale);
-}
-export function demoProducts(sales) {
-  return sampleProducts.map(([id, name, priceCents, categoryId, stock], index) => {
-    const sold = sales.filter(s => s.status === 'paid').flatMap(s => s.items)
-      .filter(item => item.productId === id).reduce((n, item) => n + item.quantity, 0);
-    return { id, name, priceCents, categoryId, icon: id, quickAccess: index < 4, trackStock: true, stockQuantity: Math.max(0, stock - sold) };
-  });
-}
-export function createDemo(request) {
-  const sales = demoSales();
-  const prior = sales.find(s => s.id === request.idempotencyKey);
-  if (prior) return prior;
-  const catalog = demoProducts(sales);
-  const items = (request.items || []).map(({ productId, quantity }) => {
-    const p = catalog.find(p => p.id === productId);
-    if (!p || quantity > p.stockQuantity) throw Error('Revisa las existencias del carrito.');
-    return { productId, name: p.name, quantity, unitPriceCents: p.priceCents, lineTotalCents: p.priceCents * quantity };
-  });
-  const sale = {
-    id: request.idempotencyKey, number: (sales[0]?.number ?? 0) + 1,
-    kind: request.kind, concept: request.concept, items, demo: true, createdAt: new Date().toISOString(),
-    totalCents: request.amountCents ?? items.reduce((sum, item) => sum + item.lineTotalCents, 0),
-    status: 'awaiting_payment',
-    charge: { qrString: 'DEMO-NOT-PAYABLE:' + request.idempotencyKey, expiresAt: new Date(Date.now() + 600000).toISOString() },
-  };
-  localStorage.setItem(demoKey, JSON.stringify([sale, ...sales]));
-  return sale;
-}
-export function simulateDemo(id) {
-  const sales = demoSales();
-  const sale = sales.find(s => s.id === id);
-  if (!sale || sale.status !== 'awaiting_payment') throw Error('Este cobro ya no está pendiente.');
-  sale.status = 'paid';
-  sale.paidAt = new Date().toISOString();
-  localStorage.setItem(demoKey, JSON.stringify(sales));
-  return sale;
-}
-
 // The AWS entry serves the same files and the same checkout at its own origin.
 const gateway = globalThis.location?.hostname === 'www.cobo.run' ? 'https://02a6bh02k7.execute-api.us-east-2.amazonaws.com' : '';
 async function api(action, fields = {}) {
@@ -114,7 +60,6 @@ export async function loadCatalog() {
 }
 export const getSale = async saleId => (await api('status', { saleId })).sale;
 export const liveReport = async kind => report(kind, (await api('history')).sales);
-export const demoReport = kind => report(kind, demoSales());
 function report(kind, entries) {
   const start = new Date();
   start.setHours(0, 0, 0, 0);
