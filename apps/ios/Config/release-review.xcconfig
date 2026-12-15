@@ -1,0 +1,6 @@
+// Separate judge-distribution experiment. Never replaces the original mx.cobo.app identity.
+// Uses the same live services, with each user signing into their own merchant account.
+#include "release-live-pilot.xcconfig"
+PRODUCT_BUNDLE_IDENTIFIER = mx.cobo.review
+COBO_APP_ID = 8V8Z9ZQ725.mx.cobo.review
+// Supply CURRENT_PROJECT_VERSION explicitly for this separate App Store Connect record.

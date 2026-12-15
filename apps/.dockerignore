@@ -16,6 +16,9 @@ landing/*
 !landing/scripts/
 landing/scripts/*
 !landing/scripts/prepare.mjs
+!landing/scripts/prepare-pwa.mjs
+!landing/pwa/
+!landing/pwa/**
 !web/
 web/*
 !web/*.js
