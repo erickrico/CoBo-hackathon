@@ -500,7 +500,7 @@ export function initWebsite(root) {
  * Copyright 2026 Paper. Apache-2.0; assets/licenses/PaperShaders-*.
  * Two simplex octaves, Bayer 4×4, 2 CSS px cells, .38 scale, .95 speed.
  */
-function createShaderRenderer(canvas, win) {
+export function createShaderRenderer(canvas, win) {
   let gl;
   try { gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); } catch {}
   if (!gl) return null;
@@ -582,7 +582,7 @@ function createShaderRenderer(canvas, win) {
   let destroyed = false;
   return {
     /** Draws one frame; false when the canvas has no box (e.g. display:none). */
-    draw({ seconds = 0, pointer = { x: -1000, y: -1000 }, influence = 0, edgeFade = 1 } = {}) {
+    draw({ seconds = 0, pointer = { x: -1000, y: -1000 }, influence = 0, edgeFade = 1, dark = true } = {}) {
       if (destroyed || gl.isContextLost()) return false;
       const { width, height } = canvas.getBoundingClientRect();
       if (!width || !height) return false;
@@ -590,7 +590,7 @@ function createShaderRenderer(canvas, win) {
       const w = Math.round(width*dpr), h = Math.round(height*dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width=w; canvas.height=h; gl.viewport(0,0,w,h); }
       gl.uniform2f(uniforms.size,width,height); gl.uniform1f(uniforms.dpr,dpr);
-      gl.uniform1f(uniforms.seconds,seconds); gl.uniform1f(uniforms.dark,1);
+      gl.uniform1f(uniforms.seconds,seconds); gl.uniform1f(uniforms.dark,dark ? 1 : 0);
       gl.uniform2f(uniforms.pointer,pointer.x,pointer.y); gl.uniform1f(uniforms.influence,influence);
       gl.uniform1f(uniforms.edgeFade,edgeFade);
       gl.drawArrays(gl.TRIANGLES,0,6);

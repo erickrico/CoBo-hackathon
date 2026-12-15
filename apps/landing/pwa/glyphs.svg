@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Glyphs from CoBo iOS Assets.xcassets. Native template tint maps to currentColor. -->
+  <symbol id="caja" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h8M8 12h2m3 0h3M8 16h2m3 0h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ventas" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v10M7 5l9 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM20 14v4h-3v3M20 21h1M12 3v3M3 12h3M12 10v3h3M10 18h2v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 5l9 8 9-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="shirt" viewBox="0 0 48 48"><path d="m16 8 8 4 8-4 10 6-5 9-5-3v24H16V20l-5 3-5-9 10-6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 9c0 8 12 8 12 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="bag" viewBox="0 0 48 48"><path d="M11 16h26l3 28H8l3-28Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 18v-6a7 7 0 0 1 14 0v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="hat" viewBox="0 0 48 48"><path d="M8 28v-5a16 16 0 0 1 32 0v5H8Zm0 0-4 7c12 6 28 6 40 0l-4-7M24 7v21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="jacket" viewBox="0 0 48 48"><path d="m17 7 7 5 7-5 9 7 4 24-9 2-3-14v19H16V26l-3 14-9-2 4-24 9-7ZM24 12v33M17 7l-1 12 8-7 8 7-1-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="mug" viewBox="0 0 24 24"><path d="M4 5h12v11a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 7h3a3 3 0 0 1 0 6h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M14 9a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM13 13l8 8M16 16l3-3M19 19l3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pants" viewBox="0 0 24 24"><path d="M7 3h10l2 18h-6l-1-11-1 11H5zM7 7h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sock" viewBox="0 0 24 24"><path d="M10 3h8v11l-7 7c-3 3-8-1-5-4l4-4zM10 7h8M8 15l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="taco" viewBox="0 0 24 24"><path d="M3 18a9 9 0 0 1 18 0zM7 14l1-2M11 11l2 1M16 14l1 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="drink" viewBox="0 0 24 24"><path d="M5 7h14l-2 14H7zM13 7l2-5h4M6 11h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bread" viewBox="0 0 24 24"><path d="M5 11c-5-2-2-9 3-7 2-3 6-3 8 0 5-2 8 5 3 7v10H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cutlery" viewBox="0 0 24 24"><path d="M6 3v7M3 3v5a3 3 0 0 0 6 0V3M6 11v10M18 3v18M18 3c-5 3-5 9 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>

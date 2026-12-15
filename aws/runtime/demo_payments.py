@@ -195,7 +195,7 @@ def sold_lines(catalog, items):
     return result
 
 
-def create(account, data):
+def create(account, data, *, checkout=None):
     from live_payments import claim_slot, current_bank, require_mode as require_live, submit_qr
     from pey_webhook import secret
     import merchant_pey
@@ -217,7 +217,10 @@ def create(account, data):
         if prior:
             if prior["digest"] != fingerprint:
                 raise conflict()
-            return {"sale": sale_view(sale(user, prior["saleId"], ledger_mode()))}
+            original = sale(user, prior["saleId"], ledger_mode())
+            if checkout:
+                checkout.authorize(original)
+            return {"sale": sale_view(original)}
         profile = read(user, "PROFILE")
         bank = read(user, "BANK#demo") if demo else current_bank(user)
         if not profile or not profile.get("email"):
@@ -234,6 +237,10 @@ def create(account, data):
         connection_check = commerce_sales.validate(user, lines, catalog, tip["mode"])
         subtotal = request["amountCents"] or sum(line["lineTotalCents"] for line in lines)
         tip_cents = tip.get("amountCents", (subtotal * tip.get("basisPoints", 0) + 5000) // 10000)
+        # Only the dedicated public handler can pass this server-side policy.
+        # Apply it to the exact catalog snapshot used by each transaction attempt.
+        if checkout:
+            checkout.validate(connection, profile, request, catalog, subtotal + tip_cents)
         if subtotal + tip_cents > 9999999:
             raise invalid("tip" if tip_cents else "items", "total exceeds 9999999 cents")
         ident, timestamp = uid(), now()
@@ -249,6 +256,7 @@ def create(account, data):
         row = {**key(user, target), "sale": obj, "qr": qr, "bankId": (connection or bank)["id"], "version": uid(),
                "dueGroup": ledger_mode(), "dueAt": future(60 if demo else 120), "watchUntil": future(87000)}
         live_checks = []
+        checkout_checks = checkout.reserve(row) if checkout else []
         if connection:
             ident_key = connection["id"]
             api_key = merchant_pey.credential(user, ident_key)
@@ -271,7 +279,7 @@ def create(account, data):
                       put_new({**key(user, "SALE_REQUEST#" + idem), "digest": fingerprint, "saleId": ident}),
                       {"Update": {"TableName": table().name, "Key": av(key(user, "PROFILE")), "ConditionExpression": profile_condition,
                                   "UpdateExpression": "SET saleSeq=:next", "ExpressionAttributeValues": av(values)}},
-                      *live_checks]
+                      *live_checks, *checkout_checks]
         if demo:
             operations.append({"ConditionCheck": {"TableName": table().name, "Key": av(key(user, "BANK#demo")),
                 "ConditionExpression": "id=:bank AND #s=:active", "ExpressionAttributeNames": {"#s": "status"},

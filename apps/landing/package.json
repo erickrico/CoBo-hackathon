@@ -9,6 +9,7 @@
     "build:preview": "node scripts/prepare-demo.mjs && npm run build"
   },
   "dependencies": {
+    "esbuild": "0.28.2",
     "next": "16.4.6",
     "qrcode": "1.5.4",
     "react": "19.3.1",

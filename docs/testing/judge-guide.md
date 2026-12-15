@@ -1,18 +1,31 @@
 # Probar CoBo — guía para el jurado
 
-Última actualización: 14 de diciembre de 2026. Contacto: hey@erickri.co.
+Última actualización: 15 de diciembre de 2026. Contacto: hey@erickri.co.
 
 ## Acceso
 
-- Sitio público y demostración: [www.cobo.run](https://www.cobo.run/).
+- Caja móvil para el jurado: **[www.cobo.run/app](https://www.cobo.run/app)**. Publicación en curso; usa el **[acceso de respaldo en AWS](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** mientras se confirma ese dominio.
+- Sitio y video de demostración: [www.cobo.run](https://www.cobo.run/).
 - Aplicación: iPhone/iPad mediante TestFlight. **El enlace público externo está pendiente de confirmación.** La revisión de Apple y la disponibilidad para testers externos son pasos distintos de subir el archivo.
 - Build 0.1.0 (2026121210): archivo aceptado por Apple; revisión beta externa y acceso público aún pendientes.
 - Código público: [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon).
 - Aviso de privacidad: [www.cobo.run/privacy](https://www.cobo.run/privacy).
-- El sitio muestra el producto y su demostración; no sustituye la instalación de la app.
-- Puedes crear/iniciar sesión con tu propia cuenta. Si se necesita una cuenta de revisión preparada, sus credenciales deben entregarse por un canal privado, nunca en este repositorio.
+- La caja web no requiere invitación ni inicio de sesión. La configuración de una cuenta propia, llave Pey y tienda Shopify sigue siendo un flujo separado de la app nativa.
+- Para la app nativa, puedes crear/iniciar sesión con tu propia cuenta. Las credenciales de una cuenta de revisión preparada se entregan por un canal privado, nunca en este repositorio.
 
-## Qué necesitas
+## Primero: probar desde el navegador
+
+1. Abre la caja móvil en Safari o Chrome. En Safari puedes usar **Compartir → Agregar a inicio** para instalar el acceso PWA; la prueba en un iPhone físico aún debe confirmarse.
+2. Elige **Probar sin dinero real** para recorrer Caja, selección de productos, cobro rápido, QR de prueba, pago simulado y comprobante. Este modo funciona con datos locales y no genera cobros live.
+3. Vuelve al inicio y elige **Abrir Tienda de Erick** para consultar su catálogo Shopify autorizado. Revisa fotos, precios y variantes; suma productos y comprueba el total. Puedes detenerte antes de generar el QR.
+4. Solo si acuerdas un pago real, confirma primero el monto exacto. La caja acepta entre **$0.01 y $30 MXN por cobro**, con límite también en el servidor. El dinero se dirige a Tienda de Erick; verifica el destinatario en tu banco. No necesitas ni debes recibir la llave Pey del dueño.
+5. Tras un pago, consulta la confirmación y la venta. No vuelvas a cobrar ante un resultado incierto. Un pedido Shopify o actualización de inventario debe comprobarse por separado.
+
+El modo público no inicia sesión como el comerciante ni permite conectar otra tienda. El historial es propio de ese navegador y origen; cambiar entre el dominio principal y AWS, o borrar datos del navegador, no conserva las mismas referencias. Cerrar el QR no lo cancela en Pey.
+
+Los estilos y la animación se aproximan a la app nativa y respetan la preferencia de movimiento reducido. Safari no ofrece aquí los hápticos ni el movimiento por inclinación de la app nativa.
+
+## App nativa: qué necesitas
 
 Un dispositivo compatible con el build de TestFlight y conexión a internet. Para probar la integración completa: una cuenta de Pey con una llave live y una cuenta CoDi receptora propias, acceso autorizado a una tienda Shopify y, para pagar, una app bancaria compatible con CoDi. Sin esos recursos puedes revisar los flujos disponibles, pero no completar un pago real ni autorizar una tienda ajena.
 
@@ -54,6 +67,8 @@ Salir del QR o cancelar una venta local no revoca el QR del proveedor. Ante una 
 
 ## Criterios de aceptación
 
+- Caja web y manifiesto públicos; navegación móvil y simulación local comprobadas sin cargo real.
+- Catálogo de Tienda de Erick visible y límite de $30 MXN aplicado a la ruta real.
 - Enlace TestFlight externo accesible sin invitación individual y build instalable.
 - Inicio de sesión de una cuenta de revisión nueva.
 - Conexión de su propia llave Pey y habilitación de cobros verificada.

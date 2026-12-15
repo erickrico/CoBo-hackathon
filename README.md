@@ -1,8 +1,17 @@
 # CoBo — Cobro Bonito
 
-CoBo is a native iPhone and iPad point of sale for small businesses in Mexico. Import a Shopify catalog, sell from Caja or enter a quick amount, generate a CoDi QR through Pey, and track the payment result and sale.
+CoBo is a point of sale for small businesses in Mexico, with a native iPhone/iPad app and a mobile web checkout for hackathon review. Sell from a Shopify catalog or enter a quick amount, generate a CoDi QR through Pey, and track the payment result and sale.
 
 **Public source:** [CoBo-hackathon](https://github.com/erickrico/CoBo-hackathon) · **Website and demo:** [www.cobo.run](https://www.cobo.run/) · **Judge instructions:** [Testing CoBo](docs/testing/judge-guide.md) · **Contact:** hey@erickri.co
+
+## Open the judge checkout
+
+Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. Publication at this domain is in progress; the existing **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** is the backup entry point. No TestFlight invitation or merchant login is needed for this web experience.
+
+- **Abrir Tienda de Erick:** browse the authorized Shopify catalog and create real CoDi charges to that store, capped at **$30 MXN per charge** on the server. Agree the exact test amount before generating a QR. This is a real store checkout, not a free simulation.
+- **Probar sin dinero real:** a separate local demo with non-payable QR codes and simulated confirmation. It does not call the live charge-creation API.
+
+The public checkout is intentionally a single-store experience. It does not provide merchant login, accept a judge's Pey key, or connect an arbitrary Shopify store; those remain native app flows. Each browser/origin has separate visitor history. The web visuals approximate the native app and respect reduced motion; Safari haptics and device-tilt effects are not provided.
 
 ## Current state
 
@@ -17,16 +26,16 @@ A working live flow depends on the deployed backend enabling payments and commer
 
 ## Try CoBo
 
-Follow the [Spanish judge walkthrough](docs/testing/judge-guide.md) for installation, sign-in, Pey setup, Shopify import, quick charges, and expected results. Use your own account and store or separately supplied reviewer access. Never use the developer's personal login, Pey key, or bank account.
+Start with the [Spanish judge walkthrough](docs/testing/judge-guide.md) for the public checkout and local simulation. The guide also documents native installation, sign-in, Pey setup, Shopify import, and expected results. Native merchant setup uses your own account and store or separately supplied reviewer access; do not share the developer's login or Pey key.
 
-The app's existing account, payment, and store flows are the review experience. The website is a public product/demo page, not a browser replacement for installing the iOS app.
+The web checkout provides a review path without installing iOS. It is not a replacement for the native merchant account and integration setup.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | `apps/ios/` | Native SwiftUI app, Xcode project, assets, tests and release tooling |
-| `apps/landing/` | Public website and authentication/Shopify return pages |
+| `apps/landing/` | Public website, mobile checkout PWA, and authentication/Shopify return pages |
 | `aws/` | Current application API, payment reconciliation, infrastructure and tests |
 | `integrations/shopify/` | Shopify OAuth, catalog, orders and inventory connector |
 | `integrations/woocommerce/` | WooCommerce connector and reproducible local test store |

@@ -6,3 +6,4 @@ for (const name of ['demo.js', 'native-demo.js', 'showcases.js', 'motion.js']) {
 }
 cpSync('assets', 'public/assets', { recursive: true });
 cpSync('styles.css', 'public/styles.css');
+await import('./prepare-pwa.mjs');
