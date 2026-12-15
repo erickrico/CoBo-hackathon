@@ -6,7 +6,7 @@ CoBo is a point of sale for small businesses in Mexico, with a native iPhone/iPa
 
 ## Open the judge checkout
 
-Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. Publication at this domain is in progress; the existing **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** is the backup entry point. No TestFlight invitation or merchant login is needed for this web experience.
+Open **[www.cobo.run/app](https://www.cobo.run/app)** on a phone. The page and PWA manifest are publicly accessible, verified December 15, 2026; the **[AWS fallback](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** remains a backup entry point. No TestFlight invitation or merchant login is needed for this web experience. Installation in Safari on a physical iPhone still needs confirmation.
 
 - **Abrir Tienda de Erick:** browse the authorized Shopify catalog and create real CoDi charges to that store, capped at **$30 MXN per charge** on the server. Agree the exact test amount before generating a QR. This is a real store checkout, not a free simulation.
 - **Probar sin dinero real:** a separate local demo with non-payable QR codes and simulated confirmation. It does not call the live charge-creation API.

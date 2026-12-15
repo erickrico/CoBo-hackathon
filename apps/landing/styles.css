@@ -25,7 +25,7 @@ body[data-cobo-website]{--canvas:#080808;--body:#c4c4cc;--caption:#b3b3ba;--acce
 [data-cobo-website] .wordmark{font:italic 400 36px/44px Newsreader,Georgia,serif}
 [data-cobo-website] nav{display:flex;align-items:center;gap:32px;font-size:15px;line-height:18px}
 [data-cobo-website] .explore{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #fff;border-radius:28px;padding:12px 20px;background:#fff;color:#080808;font-weight:600}
-[data-cobo-website] .explore:hover{background:var(--accent);border-color:var(--accent)}
+[data-cobo-website] .explore:hover{background:var(--accent);border-color:var(--accent);color:#080808}
 [data-cobo-website] .hero{font-family:InterPaper,Inter,sans-serif;padding-block:64px 40px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
 [data-cobo-website] h1{font-size:clamp(80px,10vw,144px);font-weight:600;line-height:calc(136 / 144);letter-spacing:-.07em}
 [data-cobo-website] h1 em{font-family:NewsreaderPaper,Newsreader,Georgia,serif;font-weight:400;color:var(--accent)}

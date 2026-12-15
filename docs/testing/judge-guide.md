@@ -4,7 +4,7 @@
 
 ## Acceso
 
-- Caja móvil para el jurado: **[www.cobo.run/app](https://www.cobo.run/app)**. Publicación en curso; usa el **[acceso de respaldo en AWS](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)** mientras se confirma ese dominio.
+- Caja móvil para el jurado: **[www.cobo.run/app](https://www.cobo.run/app)**. Página y manifiesto PWA accesibles públicamente, verificados el 15 de diciembre de 2026. También está el **[acceso de respaldo en AWS](https://02a6bh02k7.execute-api.us-east-2.amazonaws.com/app)**.
 - Sitio y video de demostración: [www.cobo.run](https://www.cobo.run/).
 - Aplicación: iPhone/iPad mediante TestFlight. **El enlace público externo está pendiente de confirmación.** La revisión de Apple y la disponibilidad para testers externos son pasos distintos de subir el archivo.
 - Build 0.1.0 (2026121210): archivo aceptado por Apple; revisión beta externa y acceso público aún pendientes.
