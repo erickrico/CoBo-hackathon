@@ -413,3 +413,8 @@ body[data-cobo-website]{--canvas:#080808;--body:#c4c4cc;--caption:#b3b3ba;--acce
 [data-cobo-website] .fee-row:not(.fee-row-codi) span{font-size:12px;color:#999ba6}
 [data-cobo-website] .fee-comparison .fee-footnote{font-size:11px;line-height:1.6;color:#999ba6;margin:10px 0 0}
 @media(max-width:420px){[data-cobo-website] .fee-row{gap:10px}[data-cobo-website] .fee-row-codi{padding:18px 14px}[data-cobo-website] .fee-row-codi .fee-amount{font-size:74px}[data-cobo-website] .fee-row:not(.fee-row-codi) .fee-amount{font-size:23px}[data-cobo-website] .fee-row:not(.fee-row-codi) strong{font-size:13px}}
+
+/* Keep both header actions visible on narrow phones. */
+[data-cobo-website] .watch-demo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border:1px solid #666;border-radius:28px;white-space:nowrap;color:#fff}
+[data-cobo-website] .watch-demo:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:600px){[data-cobo-website] .nav-inner{gap:12px}[data-cobo-website] nav{gap:8px;font-size:12px}[data-cobo-website] .watch-demo,[data-cobo-website] .explore{padding:10px 12px}[data-cobo-website] .site-header .wordmark{font-size:30px}}
