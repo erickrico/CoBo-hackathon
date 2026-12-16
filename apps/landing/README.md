@@ -12,9 +12,11 @@ npm start
 
 ## Mobile checkout
 
-The production build also bundles `pwa/` into `public/app/`. The entry point is `/app`. The service worker caches only the public files named by the build, never the catalog, a receipt, or a payment QR. The secondary practice flow is local and produces explicitly nonpayable codes.
+The production build also bundles `pwa/` into `public/app/`. The entry point is `/app`. The service worker caches only the public files named by the build, never the catalog, a receipt, or a payment QR. In the signed-in merchant area, open **Mi cuenta → Tienda en línea**. A merchant can connect multiple Shopify and WooCommerce stores, including several installations of the same provider. Use the public HTTPS address with the WordPress installation subdirectory if applicable. The provider handles authorization. The browser checks the verified binding and the completed catalog sync before displaying success.
 
-The public checkout for Tienda de Erick uses a separate, fixed AWS gateway. Its API validates Shopify and Pey on the server and caps each real charge at 3,000 centavos. The web app never authenticates as the merchant. Only the current browser's visitor key can retrieve its sales. Clearing browser data loses those references. See [deployment notes](../../aws/MOBILE-CHECKOUT.md).
+A mixed basket shows one subtotal per store and one total in MXN. CoBo issues one QR to the merchant's configured payment account and submits independent orders after a verified payment. The receipt tracks each store's progress. There is no split payout. Mixed-store carts accept up to 50 product lines, with no tips or manual lines. If prices or inventory change, refresh the corresponding store and review the basket again.
+
+The public checkout for Tienda de Erick uses a separate, fixed AWS gateway. Its API validates the approved Shopify and WooCommerce stores and the merchant’s Pey connection on the server and caps each real charge at 3,000 centavos. The web app never authenticates as the merchant. Only the current browser's visitor key can retrieve its sales. Clearing browser data loses those references. See [deployment notes](../../aws/MOBILE-CHECKOUT.md).
 
 From the repo root, run `sh scripts/publicar-caja.sh --check` to build a clean export of the checked-out commit. To publish that commit from a Volcano session with access to CoBo-App, run `sh scripts/publicar-caja.sh`. This updates only the existing frontend and preserves the frontend's selected variables. Do not use an older ZIP after pulling.
 

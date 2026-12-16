@@ -119,7 +119,7 @@ struct ShopifyConnectionView: View {
                 .textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                 .padding(16).background(CB.fieldFill, in: RoundedRectangle(cornerRadius: 16))
                 .accessibilityLabel("Dirección de tu tienda Shopify")
-            Text(app.interactiveCommerceDemo ? "Conexión simulada: usaremos productos de ejemplo, sin acceder a una tienda real." : "Autoriza la conexión en la página segura de Shopify.").type(.fine, CB.textSecondary)
+            Text(app.interactiveCommerceDemo ? "Conexión simulada con productos de ejemplo." : "Pega el enlace completo o escribe el dominio. Shopify te pedirá autorización.").type(.fine, CB.textSecondary)
         }
     }
 
@@ -199,6 +199,7 @@ struct ShopifyConnectionView: View {
     }
 
     private func connect() {
+        if let normalized = ShopifyDomain.normalize(domain) { domain = normalized }
         Task {
             await app.connectShopify(domain: domain)
             if app.interactiveCommerceDemo { importing = false; return }

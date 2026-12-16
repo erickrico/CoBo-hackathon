@@ -23,10 +23,7 @@ extension AppModel {
             woocommerce = WooCommerceState(configured: true, state: "connecting", storeUrl: target, storeName: "ChimChim · DEMO", currency: "MXN", importedCount: 0)
             shopify = ShopifyState()
         } else {
-            target = address.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            guard target.hasSuffix(".myshopify.com"), !target.contains("/"), !target.contains(" ") else {
-                shopifyError = "Escribe una dirección como tienda.myshopify.com."; return
-            }
+            target = address // Already normalized by connectShopify.
             shopifyError = nil; shopifyBusy = true; shopifyImporting = true
             shopify = ShopifyState(configured: true, state: "connecting", shopDomain: target, shopName: "ChimChim · DEMO", location: .init(id: "demo-location", name: "Ubicación de ejemplo"), currency: "MXN")
             woocommerce = WooCommerceState()

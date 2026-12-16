@@ -22,6 +22,9 @@ if [ "$mode" = '--check' ]; then
     env -u VOLCANO_GITHUB_RELEASES_URL -u VOLCANO_CLI_RELEASES_URL npm run build
     test -f public/app/index.html
     test -f public/app/sw.js
+    test -f .next/server/app/woocommerce/callback/route.js
+    grep -q 'woocommerce-connect' public/app/app-*.js
+    grep -q 'multiStore' public/app/app-*.js
     echo 'Compilación verificada. No se hizo ninguna publicación.'
     exit 0
 fi
@@ -43,7 +46,14 @@ while [ "$attempts" -lt 36 ]; do
     if curl -fsSL --max-time 10 https://www.cobo.run/app -o "$tmp/app.html" &&
        grep -q 'CoBo · Caja móvil' "$tmp/app.html" &&
        curl -fsSL --max-time 10 https://www.cobo.run/app/manifest.webmanifest -o "$tmp/manifest" &&
-       grep -q 'standalone' "$tmp/manifest"; then
+       grep -q 'standalone' "$tmp/manifest" &&
+       curl -fsSL --max-time 10 https://www.cobo.run/woocommerce/callback -o "$tmp/callback" &&
+       grep -q 'WooCommerce' "$tmp/callback" &&
+       bundle=$(grep -Eo 'app-[A-Za-z0-9_-]+\.js' "$tmp/app.html" | head -1) &&
+       test -n "$bundle" &&
+       curl -fsSL --max-time 10 "https://www.cobo.run/app/$bundle" -o "$tmp/app.js" &&
+       grep -q 'woocommerce-connect' "$tmp/app.js" &&
+       grep -q 'multiStore' "$tmp/app.js"; then
         echo 'Caja publicada en https://www.cobo.run/app'
         exit 0
     fi

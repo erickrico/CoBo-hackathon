@@ -11,14 +11,15 @@ from urllib.parse import urlsplit
 import auth
 import catalog_store
 import commerce_catalog
+import commerce_stores as stores
 import store_connector as connector
 from api import response
 from common import ApiError, invalid, now, uid, uuid_value
 from demo_payments import busy, future
 from store import av, check, key, put_new, read, rows, table, transact
 
-RECORD = "COMMERCE"
-FIELDS = {"shopify": "shopDomain", "woocommerce": "storeUrl"}
+RECORD = stores.PRIMARY
+FIELDS = stores.FIELDS
 MAX_REVISION = 2**53 - 1
 
 
@@ -54,43 +55,99 @@ def changed(row, previous):
 
 
 def disconnect_blocker(user):
-    if any(order.get("state") != "synced" for order in rows(user, "STORE_SALE#")):
-        return "pending_sales_sync"
+    for order in rows(user, "STORE_SALE#"):
+        if order.get("state") != "synced":
+            ident = order["sk"].rsplit("#", 1)[-1]
+            ref = read(user, "SALE_ID#" + ident)
+            sale = (read(user, ref["target"]) or {}).get("sale", {}) if ref else {}
+            return blocker_details("pending_sales_sync", sale, ident, order.get("state"), "review_store_sync",
+                                   "Revisa la sincronización de esta venta en su detalle antes de desconectar.")
     stamp = now()
     for record in rows(user, "SALE#"):
         sale = record["sale"]
-        if sale["status"] in ("creating", "creation_unknown", "awaiting_payment", "cancelling"):
-            return "pending_checkout"
-        # Expired/cancelled provider QRs may still settle during their reconciliation window.
+        state = sale["status"]
+        ident = record["sk"].rsplit("#", 1)[-1]
+        if state in ("creating", "creation_unknown", "awaiting_payment", "cancelling"):
+            return blocker_details("pending_checkout", sale, ident, state, "review_payment",
+                                   "Abre el cobro en el historial y revisa su estado antes de desconectar.")
+        charge = sale.get("charge") or {}
         imported = any(line.get("external") for line in sale.get("items", []))
-        if imported and sale["status"] != "paid" and record.get("watchUntil", "") > stamp:
-            return "pending_checkout"
+        if imported and state != "paid" and record.get("watchUntil", "") > stamp:
+            checked = record.get("unpaidCheckedAt", "")
+            expiry = charge.get("expiresAt")
+            if (state in ("expired", "cancelled") and qr_verified_unpaid(charge, expiry, checked, stamp)
+                    and not sale.get("paymentIssues") and not record.get("recipientDisputed")):
+                continue
+            return blocker_details("pending_checkout", sale, ident, state, "wait_for_reconciliation",
+                                   "Espera la verificación de Pey y vuelve a revisar el estado.",
+                                   expiresAt=expiry, watchUntil=record["watchUntil"])
     return None
+
+
+def qr_verified_unpaid(charge, expiry, checked, stamp):
+    return (charge.get("status") == "expired" and expiry and expiry <= checked <= stamp
+            and checked >= future(-300))
+
+
+def blocker_details(reason, sale, ident, state, action, instruction, **extra):
+    number = sale.get("number")
+    label = "Cobro #" + str(number) if number is not None else "Cobro " + ident
+    return {"reason": reason, "saleId": sale.get("id") or ident, "saleNumber": number,
+            "state": state, "amountCents": sale.get("totalCents"), "action": action,
+            "message": label + ". " + instruction, **extra}
+
+
+def require_clear_checkout(user):
+    blocker = disconnect_blocker(user)
+    if blocker:
+        raise ApiError(409, "COMMERCE_DISCONNECT_BLOCKED", blocker["message"], details=blocker)
 
 
 def authority(user, row):
     active = row.get("provider") if row and not row.get("released") and (
         row.get("verified") or row.get("disconnecting") or row.get("expiresAt", "") > now()) else None
-    reason = disconnect_blocker(user) if active else None
-    return {"activeProvider": active, "canSwitchProvider": active is None,
-            "disconnectBlockedReason": reason}
+    blocker = disconnect_blocker(user) if active else None
+    view = {"activeProvider": active, "canSwitchProvider": active is None,
+            "disconnectBlockedReason": blocker["reason"] if blocker else None}
+    if blocker:
+        view["disconnectBlocker"] = blocker
+    return view
 
 
-def status(user, provider):
-    row = read(user, RECORD) or {}
-    commerce = authority(user, row)
+def status(user, provider, multi=False, scope=None):
+    primary = read(user, RECORD) or {}
+    current = stores.selected(user, provider, scope) if scope is not None else primary
+    commerce = authority(user, primary)
+    _, catalog = catalog_store.load(user)
+    orders = list(rows(user, "STORE_SALE#" + provider + "#"))
+    view = store_view(provider, current, commerce, catalog, orders)
+    if multi:
+        # Keep the legacy top-level projection for old clients. The web picker enumerates all bindings.
+        view["stores"] = []
+        view["multiStore"] = True
+        for row in [primary, *rows(user, stores.PREFIX)]:
+            if row.get("provider") != provider or row.get("released"):
+                continue
+            if not row.get("verified") and row.get("expiresAt", "") <= now():
+                continue
+            local = {**commerce, "activeProvider": provider, "canSwitchProvider": False}
+            view["stores"].append(store_view(provider, row, local, catalog, orders))
+    return {provider: view, "commerce": commerce}
+
+
+def store_view(provider, row, commerce, catalog, orders):
     if row.get("provider") != provider:
         row = {}
     binding = row.get("store") if row.get("verified") else None
     pending = row.get("store") if not binding and not row.get("disconnected") and row.get("expiresAt", "") > now() else None
     data = row.get("connection") or {}
-    _, catalog = catalog_store.load(user)
-    products = [p for p in catalog["products"].values() if not p["archived"] and (p.get("external") or {}).get("source") == provider]
+    products = [p for p in catalog["products"].values() if not p["archived"] and (p.get("external") or {}).get("source") == provider
+                and p["external"].get(FIELDS[provider]) == binding]
     configured = connector.active()
     view = {"configured": configured, "verifiedBinding": bool(binding), "state": "unconfigured" if not configured else
             row.get("state", "disconnected") if binding or pending else "disconnected", "currency": "MXN" if data.get("currency") == "MXN" else None,
             "lastSyncedAt": row.get("lastSyncedAt"), "errorCode": data.get("errorCode"), "productCount": len(products),
-            "pendingSalesCount": sum(item["state"] != "synced" for item in rows(user, "STORE_SALE#" + provider + "#"))}
+            "pendingSalesCount": sum(item["state"] != "synced" for item in orders if item.get("payload", {}).get(FIELDS[provider]) == binding)}
     if provider == "shopify":
         location = data.get("defaultLocation") or {}
         view.update(shopDomain=binding, pendingShopDomain=pending, shopName=data.get("shopName"),
@@ -100,7 +157,8 @@ def status(user, provider):
         view.update(storeUrl=binding, pendingStoreUrl=pending, storeName=data.get("storeName"), importedCount=data.get("importedCount"),
                     productCount=sum(bool(p["external"].get("eligible")) for p in products), readyCount=ready, unavailableCount=len(products)-ready)
     view["commerce"] = commerce
-    return {provider: view}
+    view["storeId"] = row.get("storeId")
+    return view
 
 
 def start(user, provider, data):
@@ -110,7 +168,15 @@ def start(user, provider, data):
         raise ApiError(409, "PROFILE_REQUIRED", "Completa tu perfil.")
     store = canonical(provider, data.get(FIELDS[provider]))
     for _ in range(4):
-        row = read(user, RECORD) or {}
+        primary = read(user, RECORD)
+        scope = stores.store_id(user, provider, store)
+        extra = read(user, stores.record_key(scope))
+        same = primary and primary.get("provider") == provider and primary.get("store") == store
+        # A legacy client must never replace a binding created through the multi-store API.
+        if extra and data.get("multiStore") is not True:
+            raise connector.unavailable("COMMERCE_PROVIDER_ALREADY_BOUND")
+        scoped = bool(extra or (data.get("multiStore") is True and primary and not same))
+        row = (extra if scoped else primary) or {}
         if row.get("disconnecting"):
             raise busy()
         if row.get("verified") and row["provider"] != provider:
@@ -120,15 +186,24 @@ def start(user, provider, data):
             raise connector.unavailable("SHOPIFY_SHOP_ALREADY_BOUND" if provider == "shopify" else "WOOCOMMERCE_STORE_ALREADY_BOUND")
         revision = row.get("revision")
         if not row.get("verified"):
-            row = {**key(user, RECORD), "connectionVersion": 0, "connectionRevision": 0, "catalogRevision": 0}
+            row = {**key(user, stores.record_key(scope) if scoped else RECORD),
+                   "connectionVersion": 0, "connectionRevision": 0, "catalogRevision": 0}
+        if data.get("multiStore") is True:
+            row["multiStore"] = True
+        if scoped:
+            row["storeId"] = scope
         row.update(provider=provider, store=store, state="connecting", disconnected=False, attempt=uid(),
                    expiresAt=future(600), accepted=False, released=False)
-        if transact([changed(row, revision)]):
+        writes = [changed(row, revision)]
+        if scoped and not extra:
+            writes.append(put_new({**stores.alias_key(scope), "owner": user}))
+            writes.append(check(user, RECORD, "revision=:r", {":r": primary["revision"]}))
+        if transact(writes):
             break
     else:
         raise busy()
     result = connector.request("/v1/oauth/start" if provider == "shopify" else "/v1/auth/start",
-                               {"merchantId": user, FIELDS[provider]: store, "attemptId": row["attempt"], "attemptExpiresAt": row["expiresAt"]})
+                               {"merchantId": row.get("storeId", user), FIELDS[provider]: store, "attemptId": row["attempt"], "attemptExpiresAt": row["expiresAt"]})
     for field in ("authorizeUrl", "callbackUrl"):
         connector.https_url(result.get(field))
     return {k: result[k] for k in ("authorizeUrl", "callbackUrl")}
@@ -136,8 +211,9 @@ def start(user, provider, data):
 
 def apply_event(provider, event, digest):
     field = FIELDS[provider]
-    user, ident = uuid_value(event.get("merchantId"), "merchantId"), uuid_value(event.get("eventId"), "eventId")
+    merchant, ident = uuid_value(event.get("merchantId"), "merchantId"), uuid_value(event.get("eventId"), "eventId")
     store = canonical(provider, event.get(field))
+    user, record = stores.resolve_event(merchant, provider, store)
     ver = event.get("connectionVersion")
     if store != event[field] or not commerce_catalog.is_int(ver, 1, MAX_REVISION):
         raise invalid("connection", "invalid provider binding")
@@ -148,16 +224,16 @@ def apply_event(provider, event, digest):
             if digest != receipt["digest"] or user != receipt["user"]:
                 raise connector.unavailable(provider.upper() + "_REPLAY_MISMATCH")
             if (event.get("connection") or {}).get("pendingFinalization"):
-                current = read(user, RECORD) or {}
+                current = read(user, record) or {}
                 return bool(receipt["accepted"] and current.get("verified") and not current.get("disconnected") and not current.get("disconnecting")
                             and current.get("provider") == provider and current.get("store") == store
                             and current.get("attempt") == (event.get("attemptId") or event["connection"].get("attemptId")))
             return receipt["accepted"]
-        row = read(user, RECORD)
-        if not row or row["provider"] != provider or row["store"] != store:
+        row = read(user, record)
+        if not row or row.get("storeId", user) != merchant or row["provider"] != provider or row["store"] != store:
             return False
         if event.get("type") == "sale_result":
-            return update_sale_result(provider, event, row, put_new({**receipt_key, "digest": digest, "user": user, "accepted": True}))
+            return update_sale_result(user, provider, event, row, put_new({**receipt_key, "digest": digest, "user": user, "accepted": True}))
         conn = event.get("connection")
         if (event.get("type") not in ("catalog", "connection") or not isinstance(conn, dict) or conn.get(field) != store
                 or conn.get("connectionVersion") != ver or conn.get("state") not in ("connecting", "connected", "disconnected", "needs_attention")
@@ -202,7 +278,7 @@ def apply_event(provider, event, digest):
         row.update(connection=conn, state=conn["state"], connectionVersion=ver, connectionRevision=event["connection"]["connectionRevision"])
         if complete and row.get("verified") and row["state"] == "connected":
             head, catalog = catalog_store.load(user)
-            count = commerce_catalog.apply(catalog, user, provider, event, conn)
+            count = commerce_catalog.apply(catalog, user, provider, event, conn, row.get("storeId"))
             row.update(lastSyncedAt=conn.get("lastSyncedAt") or now(), catalogRevision=event["catalogRevision"])
             if provider == "woocommerce":
                 row["connection"]["importedCount"] = count
@@ -214,7 +290,7 @@ def apply_event(provider, event, digest):
     raise busy()
 
 
-def update_sale_result(provider, event, connection, receipt):
+def update_sale_result(user, provider, event, connection, receipt):
     states = {"queued", "submitting", "unknown", "order_recorded", "synced", "needs_attention"}
     if provider == "shopify":
         states.add("inventory_applied")
@@ -224,7 +300,7 @@ def update_sale_result(provider, event, connection, receipt):
     if (event.get("state") not in states or not commerce_catalog.is_int(event.get("saleRevision"), 1, MAX_REVISION)
             or not commerce_catalog.is_int(event.get("catalogRevision"), 0, MAX_REVISION) or event["state"] == "synced" and not event.get("orderId")):
         raise invalid("result", "invalid sale result")
-    row = read(event["merchantId"], "STORE_SALE#" + provider + "#" + ident)
+    row = read(user, stores.order_key(provider, ident, connection.get("storeId")))
     if not row or row["payload"][FIELDS[provider]] != event[FIELDS[provider]] or row["payload"]["connectionVersion"] != event["connectionVersion"]:
         return False
     ops = [receipt]
@@ -248,19 +324,18 @@ def checkout_sequence_check(user, profile):
                  {":seq": sequence} if sequence is not None else {})
 
 
-def stop(user, provider):
+def stop(user, provider, scope=None):
+    record = stores.record_key(scope)
+    stores.selected(user, provider, scope)
     lease = uid()
     # Fence checkout and callbacks before the remote call. A failed remote disconnect leaves
     # the binding/catalog intact and retryable; it must never report a successful release.
     for _ in range(4):
-        row = read(user, RECORD)
+        row = read(user, record)
         if not row or row["provider"] != provider or row.get("released"):
             return status(user, provider)
         profile = read(user, "PROFILE") or {}
-        reason = disconnect_blocker(user)
-        if reason:
-            raise ApiError(409, "COMMERCE_DISCONNECT_BLOCKED", "Resuelve los cobros y ventas pendientes antes de desconectar.",
-                           details={"reason": reason})
+        require_clear_checkout(user)
         if not connector.active():
             raise connector.unavailable(provider.upper() + "_UNCONFIGURED")
         if row.get("disconnectLeaseUntil", "") > now():
@@ -272,16 +347,16 @@ def stop(user, provider):
     else:
         raise busy()
     try:
-        connector.request("/v1/disconnect", {"merchantId": user})
+        connector.request("/v1/disconnect", {"merchantId": scope or user})
     except Exception:
-        current = read(user, RECORD)
+        current = read(user, record)
         if current and current.get("disconnectLease") == lease:
             old = current["revision"]
             current["disconnectLeaseUntil"] = now()
             transact([changed(current, old)])
         raise
     for _ in range(4):
-        row = read(user, RECORD)
+        row = read(user, record)
         if row.get("released"):
             return status(user, provider)
         if row.get("provider") != provider or row.get("disconnectLease") != lease or not row.get("disconnecting"):
@@ -289,15 +364,18 @@ def stop(user, provider):
         # Read the sequence BEFORE scanning sales; the transaction rejects a checkout
         # created between this scan and catalog publication, including local products.
         profile = read(user, "PROFILE") or {}
-        reason = disconnect_blocker(user)
-        if reason:
-            raise ApiError(409, "COMMERCE_DISCONNECT_BLOCKED", "Resuelve los cobros y ventas pendientes antes de desconectar.",
-                           details={"reason": reason})
+        require_clear_checkout(user)
         head, catalog = catalog_store.load(user)
         stamp, revision = now(), row["revision"]
-        for domain in catalog.values():
-            for item in domain.values():
-                item.update(archived=True, updatedAt=stamp)
+        if scope or row.get("multiStore") or any(rows(user, stores.PREFIX)):
+            for item in catalog["products"].values():
+                ext = item.get("external") or {}
+                if ext.get("source") == provider and ext.get(FIELDS[provider]) == row["store"]:
+                    item.update(archived=True, updatedAt=stamp)
+        else:
+            for domain in catalog.values():
+                for item in domain.values():
+                    item.update(archived=True, updatedAt=stamp)
         # Keep a tombstone to reject in-flight callbacks, but release merchant selection.
         row.update(state="disconnected", disconnected=True, disconnecting=False, verified=False,
                    released=True, accepted=False, attempt=uid(), expiresAt=stamp, connection={}, lastSyncedAt=None,
@@ -322,23 +400,25 @@ def merchant(event, context):
         data = json.loads(body)["payload"]
         if not isinstance(data, dict):
             raise invalid("payload", "invalid payload")
+        multi = data.get("multiStore") is True
+        scope = uuid_value(data["storeId"], "storeId") if "storeId" in data else None
         if operation == "connect":
             result = start(user, provider, data)
         elif operation == "disconnect":
-            result = stop(user, provider)
+            result = stop(user, provider, scope)
         elif operation == "refresh":
-            row = read(user, RECORD)
+            row = stores.selected(user, provider, scope)
             if not connector.active():
                 raise connector.unavailable(provider.upper() + "_UNCONFIGURED")
             if row and row["provider"] == provider and row.get("verified") and not row["disconnected"]:
-                remote = connector.request("/v1/import", {"merchantId": user})
+                remote = connector.request("/v1/import", {"merchantId": scope or user})
                 connection = remote["connection"]
-                observed = {**remote, "type": "catalog", "eventId": uid(), "merchantId": user,
+                observed = {**remote, "type": "catalog", "eventId": uid(), "merchantId": scope or user,
                             FIELDS[provider]: connection[FIELDS[provider]], "connectionVersion": connection["connectionVersion"]}
                 apply_event(provider, observed, hashlib.sha256(json.dumps(observed, sort_keys=True).encode()).hexdigest())
-            result = status(user, provider)
+            result = status(user, provider, multi, scope)
         elif operation == "status":
-            result = status(user, provider)
+            result = status(user, provider, multi, scope)
         else:
             raise invalid("function", "unknown operation")
         return response(200, result)

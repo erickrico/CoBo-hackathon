@@ -163,3 +163,104 @@ def test_stale_shop_requests_one_import_and_blocks_cart(shop, monkeypatch):
 def test_static_serving_cannot_read_runtime():
     for path in ("/app/../public_checkout.py", "/app/%2e%2e/index.html", "/app/assets/test.py", "/app//index.html"):
         assert checkout.handler({"requestContext": {"http": {"method": "GET"}}, "rawPath": path}, None)["statusCode"] == 404
+
+
+@pytest.fixture
+def two_stores(shop, monkeypatch):
+    import io
+    import store_connector
+    url = "https://store.example.test"
+    monkeypatch.setenv("CHECKOUT_WOO_SITE", url)
+    monkeypatch.setenv("CHECKOUT_WOO_VERSION", "1")
+    monkeypatch.setenv("WOOCOMMERCE_ENABLED", "true")
+    monkeypatch.setenv("REFRESH_FUNCTION", "privateRefresh")
+    scope = checkout.woo_scope()
+    stamp = now()
+    connection = {"currency": "MXN", "lastSyncedAt": stamp}
+    row = {**store.key(USER, "COMMERCE#" + scope), "provider": "woocommerce", "storeId": scope,
+           "state": "connected", "revision": uid(), "store": url, "connectionVersion": 1, "verified": True,
+           "lastSyncedAt": stamp, "connection": connection}
+    store.table().put_item(Item=row)
+    head, snapshot = catalog_store.load(USER)
+    variant = {"productId": "10", "productTitle": "Gorra Sol", "options": [], "type": "simple",
+               "published": True, "tracked": True, "taxable": False, "stockOwnership": "self",
+               "backorders": False, "available": True, "priceCents": 40, "stockQuantity": 35,
+               "photoUrl": url + "/wp-content/uploads/sol.jpg"}
+    commerce_catalog.apply(snapshot, USER, "woocommerce", {"variants": [variant], "storeUrl": url,
+        "connectionVersion": 1, "catalogRevision": 1}, connection, scope)
+    ident = next(k for k, p in snapshot["products"].items() if (p.get("external") or {}).get("storeId") == scope)
+    private_id = uid()
+    snapshot["products"][private_id] = {**snapshot["products"][ident], "id": private_id, "name": "Otra tienda",
+        "external": {**snapshot["products"][ident]["external"], "storeId": OTHER}}
+    assert catalog_store.publish(USER, head, snapshot)
+    requests = []
+
+    def bridge(path, body, target=None):
+        assert target == "woocommerce" and body["merchantId"] == scope
+        requests.append((path, body))
+        return {"valid": True, "checkedAt": now()}
+
+    class Refresh:
+        def invoke(self, **kw):
+            assert kw["FunctionName"] == "privateRefresh"
+            result = checkout.refresh_handler(json.loads(kw["Payload"]), None)
+            return {"Payload": io.BytesIO(json.dumps(result).encode())}
+
+    original = boto3.client
+    monkeypatch.setattr(store_connector, "request", bridge)
+    monkeypatch.setattr(boto3, "client", lambda service, **kw: Refresh() if service == "lambda" else original(service, **kw))
+    return ident, row, requests, private_id
+
+
+def test_public_mixed_cart_one_charge_and_two_orders(shop, two_stores, monkeypatch):
+    shopify, visitor, issued = shop
+    woo, row, checks, _ = two_stores
+    listing = call({"action": "catalog"})[1]["products"]
+    assert {p["id"] for p in listing} == {woo, shopify}
+    assert len({p["group"] for p in listing}) == 2
+    assert listing[0]["photoUrl"].endswith("/sol.jpg")
+    body = basket(visitor, shopify, 1)
+    body["request"]["items"].append({"productId": woo, "quantity": 1})
+    body["request"]["expectedTotalCents"] = 1040
+    code, reply = call(body)
+    assert code == 200, reply
+    assert checks == [("/v1/validate", {"merchantId": row["storeId"], "storeUrl": row["store"],
+        "connectionVersion": 1, "lines": [{"productId": "10", "variationId": None, "quantity": 1, "unitPriceMinor": 40}]})]
+    assert call(body) == (code, reply) and len(issued) == 1 and len(checks) == 1
+    sale = reply["sale"]
+    def paid(path, credential):
+        tx = {"id": "Tx2", "status": "PAID", "paymentMethod": "CODI", "amount": Decimal("10.40"),
+              "currency": "MXN", "amountBreakdown": {"base": Decimal("10.40")}, "datePaid": 1800000000}
+        if path == "/transaction/codi/qr/QR1":
+            return {"items": [tx]}
+        assert path == "/transaction/Tx2"
+        return {**tx, "payableId": "QR1", "payableType": "API_CODI_QR"}
+    monkeypatch.setattr(pey, "read_json", paid)
+    assert call({"action": "status", "visitor": visitor, "saleId": sale["id"]})[1]["sale"]["status"] == "paid"
+    orders = list(store.rows(USER, "STORE_SALE#"))
+    assert len(orders) == 2
+    assert {r["payload"]["merchantId"]: r["payload"]["paidTotalMinor"] for r in orders} == {USER: 1000, row["storeId"]: 40}
+
+
+def test_public_rejects_foreign_changed_stale_and_unverified_woo(shop, two_stores, monkeypatch):
+    import store_connector
+    shopify, visitor, issued = shop
+    woo, row, requests, other = two_stores
+    body = basket(visitor, woo, 1)
+    body["request"]["expectedTotalCents"] = 40
+    foreign = basket(visitor, other, 1)
+    foreign["request"]["expectedTotalCents"] = 40
+    assert call(foreign)[0] == 409 and not requests
+    assert checkout.refresh_handler({"operation": "refresh-woo", "merchantId": OTHER}, None) is False
+    for change in ({"verified": False}, {"connectionVersion": 2}, {"released": True}, {"disconnected": True}):
+        store.table().put_item(Item={**row, **change})
+        assert [p["id"] for p in call({"action": "catalog"})[1]["products"]] == [shopify]
+        assert call(body)[0] == 409 and not requests
+    store.table().put_item(Item={**row, "lastSyncedAt": demo_payments.future(-600)})
+    assert call(body)[1]["error"]["code"] == "SYNC_PENDING"
+    call({"action": "catalog"})
+    assert requests == [("/v1/import", {"merchantId": row["storeId"]})]
+    store.table().put_item(Item=row)
+    monkeypatch.setattr(store_connector, "request", lambda *a, **kw: {"valid": False})
+    assert call(body)[0] == 409
+    assert not issued and not list(store.rows(USER, "SALE#live#"))

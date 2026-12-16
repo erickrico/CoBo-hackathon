@@ -1,6 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activationCopy, allPages, canCharge, catalogProducts, checkedCharge, importState, initialStep, merchantErrorText, readOwned, submitOwnedCharge, writeOwned } from '../pwa/merchant-state.mjs';
+import { activationCopy, allPages, canCharge, catalogProducts, checkedCharge, importState, initialStep, merchantErrorText, normalizeShopifyDomain, readOwned, submitOwnedCharge, writeOwned } from '../pwa/merchant-state.mjs';
+
+test('pasted Shopify addresses keep only the canonical store domain for OAuth', () => {
+  const domain = '9bdmvx-0p.myshopify.com';
+  for (const input of [domain, domain + '/', 'https://' + domain + '/', ' \nHTTPS://9BDMVX-0P.MYSHOPIFY.COM/\u00a0',
+    'http://' + domain, 'https://' + domain + '/products/taza?ref=mobile#color', domain + '?ref=mobile']) {
+    assert.equal(normalizeShopifyDomain(input), domain, input);
+  }
+});
+
+test('Shopify addresses reject lookalikes, credentials, invalid labels and non-web schemes', () => {
+  for (const input of ['', '  ', 'myshopify.com', 'https://example.com/shop.myshopify.com', 'shop.myshopify.com.evil.test',
+    'https://shop.myshopify.com@evil.test', 'https://user@shop.myshopify.com', 'a.b.myshopify.com',
+    'https://shop.myshopify.com:8080', 'ftp://shop.myshopify.com', 'shop-.myshopify.com', '-shop.myshopify.com',
+    'a'.repeat(64) + '.myshopify.com', 'a b.myshopify.com', 'shop.myshopify.com\\@example.com']) {
+    assert.equal(normalizeShopifyDomain(input), null, input);
+  }
+});
 
 test('merchant errors use Spanish safe copy and retain only bounded diagnostic codes', () => {
   const rejected = merchantErrorText({ code: 'PROVIDER_REJECTED', message: 'Fixture rejection with private data' });

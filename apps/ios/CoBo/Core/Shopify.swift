@@ -1,5 +1,15 @@
 import Foundation
 
+enum ShopifyDomain {
+    /// Only the store hostname belongs in the connection request, never a pasted path or query.
+    static func normalize(_ input: String) -> String? {
+        let value = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let store = #/(?:https?://)?([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com)(?:[/?#][^\s\\]*)?/#.ignoresCase()
+        guard let match = value.wholeMatch(of: store), match.1.utf8.allSatisfy({ $0 < 128 }) else { return nil }
+        return match.1.lowercased()
+    }
+}
+
 /// Additive wire contract: docs/contracts/shopify-connected-pos.md. Unknown states fail closed.
 struct ShopifyState: Codable, Equatable {
     struct Location: Codable, Equatable { var id: String; var name: String }

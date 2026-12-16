@@ -108,3 +108,17 @@ def test_unknown_post_never_reissued_or_matched_by_amount(pilot, monkeypatch):
     assert store.read(USER, sk)["sale"]["status"] == "creation_unknown"
     assert len(list(store.rows(USER, "OUTBOX#payment_needs_review#"))) == 1
     assert calls == ["/bank-account", "/codi/qr"]
+
+
+def test_reconcile_records_complete_post_expiry_provider_check_only(pilot, monkeypatch):
+    from demo_payments import future
+    row = {**store.key(USER, "SALE#live#9"), "version": "old", "qr": "qr", "dueGroup": "live",
+           "watchUntil": future(86400), "sale": {"status": "cancelled",
+           "charge": {"status": "active", "expiresAt": future(-120)}}}
+    store.table().put_item(Item=row)
+    for empty in (False, True, False):
+        monkeypatch.setattr(poll, "reconcile_qr", lambda *args: (empty, False))
+        assert poll.refresh_sale(USER, row, "fixture")
+        row = store.read(USER, row["sk"])
+        assert bool(row.get("unpaidCheckedAt")) == empty
+        assert row["dueGroup"] == "live" and row.get("dueAt") and row["sale"]["status"] == "cancelled"

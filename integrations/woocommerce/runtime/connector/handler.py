@@ -127,7 +127,8 @@ def from_environment():
     def enqueue(key):
         sqs.send_message(QueueUrl=os.environ['QUEUE_URL'], MessageBody=encoded({'key': key}).decode())
 
-    policy = DestinationPolicy([s.strip() for s in os.getenv('ALLOWED_STORE_URLS', '').split(',') if s.strip()])
+    policy = DestinationPolicy([s.strip() for s in os.getenv('ALLOWED_STORE_URLS', '').split(',') if s.strip()],
+                               allow_public_stores=os.getenv('ALLOW_PUBLIC_STORES') == 'true')
     provider = WooCommerce(HttpTransport(policy), policy)
     cipher = KmsCipher(boto3.client('kms'), os.environ['TOKEN_KEY_ID'])
     return Application(Service(store, provider, cipher, config, enqueue))

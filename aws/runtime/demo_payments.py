@@ -167,9 +167,17 @@ def sale_view(row, include_store_sync=False):
     if result["charge"] and result["status"] not in ("awaiting_payment", "expired"):
         result["charge"] = {**result["charge"], "qrString": None}
     if include_store_sync:
-        for provider in ("shopify", "woocommerce"):
-            order = read(row["pk"].removeprefix("USER#"), "STORE_SALE#" + provider + "#" + result["id"])
-            result[provider + "Sync"] = {k: order.get(k) for k in ("state", "orderId", "errorCode", "updatedAt")} if order else None
+        from commerce_stores import order_key
+        result.update(shopifySync=None, woocommerceSync=None, storeOrders=[])
+        user = row["pk"].removeprefix("USER#")
+        for provider, address, scope in commerce_sales.groups(result["items"]):
+            order = read(user, order_key(provider, result["id"], scope))
+            if order:
+                progress = {k: order.get(k) for k in ("state", "orderId", "errorCode", "updatedAt")}
+                result["storeOrders"].append({**progress, "provider": provider, "address": address,
+                                              "totalCents": order["payload"]["paidTotalMinor"]})
+                if not scope:
+                    result[provider + "Sync"] = progress
     return result
 
 
@@ -210,6 +218,8 @@ def create(account, data, *, checkout=None):
     else:
         require_mode(data)
     request = create_input(data)
+    if not checkout and "expectedTotalCents" in data:
+        request["expectedTotalCents"] = integer(data, "expectedTotalCents", 1, 9999999)
     fingerprint = digest(request)
     idem = uuid_value(data.get("idempotencyKey"), "idempotencyKey")
     for _ in range(4):
@@ -234,13 +244,16 @@ def create(account, data, *, checkout=None):
             raise ApiError(409, "TIPS_DISABLED", "Activa las propinas en Ajustes.")
         catalog_head, catalog = catalog_store.load(user) if request["items"] else ({}, {})
         lines = sold_lines(catalog, request["items"])
-        connection_check = commerce_sales.validate(user, lines, catalog, tip["mode"])
         subtotal = request["amountCents"] or sum(line["lineTotalCents"] for line in lines)
         tip_cents = tip.get("amountCents", (subtotal * tip.get("basisPoints", 0) + 5000) // 10000)
+        if "expectedTotalCents" in request and request["expectedTotalCents"] != subtotal + tip_cents:
+            raise ApiError(409, "PRICE_CHANGED", "El total cambió. Revisa tu carrito antes de cobrar.")
         # Only the dedicated public handler can pass this server-side policy.
         # Apply it to the exact catalog snapshot used by each transaction attempt.
         if checkout:
             checkout.validate(connection, profile, request, catalog, subtotal + tip_cents)
+        connection_checks = commerce_sales.checkout_checks(
+            user, lines, catalog, tip["mode"], woo_validator=checkout.validate_woo if checkout else None)
         if subtotal + tip_cents > 9999999:
             raise invalid("tip" if tip_cents else "items", "total exceeds 9999999 cents")
         ident, timestamp = uid(), now()
@@ -284,8 +297,7 @@ def create(account, data, *, checkout=None):
             operations.append({"ConditionCheck": {"TableName": table().name, "Key": av(key(user, "BANK#demo")),
                 "ConditionExpression": "id=:bank AND #s=:active", "ExpressionAttributeNames": {"#s": "status"},
                 "ExpressionAttributeValues": av({":bank": bank["id"], ":active": "ACTIVE"})}})
-        if connection_check:
-            operations.append(connection_check)
+        operations.extend(connection_checks)
         if lines:
             operations.append(check(user, "CATALOG", "version=:v", {":v": catalog_head["version"]}))
         if transact(operations):

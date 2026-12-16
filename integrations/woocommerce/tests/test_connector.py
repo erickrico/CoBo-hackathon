@@ -168,6 +168,35 @@ def test_url_rejects_ambiguous_destinations(url):
         canonical_store(url)
 
 
+def test_public_store_mode_authorizes_each_merchants_exact_installation(service):
+    provider = service.provider
+    public_dns = provider.policy.resolver
+    provider.policy = DestinationPolicy([], resolver=public_dns)
+    assert not service.configured()
+    provider.policy = DestinationPolicy([], resolver=public_dns, allow_public_stores=True)
+    assert service.configured()
+    for merchant, url in [('uno', 'https://primera.example'), ('dos', 'https://segunda.example/tienda')]:
+        auth = service.connect(dict(merchantId=merchant, storeUrl=url, attemptId='attempt-' + merchant,
+                                    attemptExpiresAt=iso(service.now() + 600)))
+        assert auth['authorizeUrl'].split('?')[0] == url + '/wc-auth/v1/authorize'
+        assert parse_qs(urlsplit(auth['authorizeUrl']).query)['callback_url'] == [service.config['public_url'] + '/auth/keys']
+        assert service.connection(merchant)['storeUrl'] == url
+        assert not service.connection(merchant)['verifiedBinding']
+
+
+def test_dynamic_store_revalidates_all_dns_answers_before_use():
+    answers = ['8.8.8.8']
+    policy = DestinationPolicy([], resolver=lambda *a, **kw: [(2, 1, 6, '', (ip, 443)) for ip in answers],
+                               allow_public_stores=True)
+    base = policy.store('https://shop.example/catalog/')
+    assert base == 'https://shop.example/catalog' and policy.address(base) == '8.8.8.8'
+    answers.append('127.0.0.1')
+    with pytest.raises(Fault, match='unsafe_destination'):
+        policy.address(base)
+    with pytest.raises(Fault, match='invalid_store_url'):
+        policy.store('https://127.0.0.1')
+
+
 def test_destination_policy_subpaths_public_ip_and_allowlist():
     assert canonical_store('STORE.example/wordpress/') == STORE
     p = DestinationPolicy([STORE], resolver=lambda *a, **k: [(2, 1, 6, '', ('127.0.0.1', 443))])

@@ -125,8 +125,16 @@ const hash = (value) => `'sha256-${createHash('sha256').update(value).digest('ba
 // iOS catches this HTTPS callback inside its active ASWebAuthenticationSession.
 // Direct browser visits are an inert fallback, never evidence of a connected shop.
 export function shopifyCallbackPage() {
-  const script = "history.replaceState(null, '', '/shopify/callback');";
-  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Vuelve a CoBo</title><script>${script}</script><style>${css}</style></head><body><header><span class="brand">CoBo</span></header><main><small>Conexión con Shopify</small><h1>Vuelve a CoBo</h1><p>Cierra esta ventana y vuelve a la app para revisar el estado de tu tienda.</p><p class="note">Si no iniciaste la conexión desde CoBo, abre Ajustes → Tienda en línea → Shopify. Esta página no confirma que la tienda esté conectada.</p></main></body></html>`, {
+  return storeCallbackPage('Shopify', '/shopify/callback');
+}
+
+export function woocommerceCallbackPage() {
+  return storeCallbackPage('WooCommerce', '/woocommerce/callback', '<p><a href="/app/index.html#merchant/store" rel="noreferrer">Revisar mi tienda en CoBo</a></p>');
+}
+
+function storeCallbackPage(provider, path, webLink = '') {
+  const script = `history.replaceState(null, '', '${path}');`;
+  return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Vuelve a CoBo</title><script>${script}</script><style>${css}</style></head><body><header><span class="brand">CoBo</span></header><main><small>Conexión con ${provider}</small><h1>Vuelve a CoBo</h1><p>Cierra esta ventana y vuelve a la app para revisar el estado de tu tienda.</p>${webLink}<p class="note">Si no iniciaste la conexión desde CoBo, abre Ajustes → Tienda en línea → ${provider}. Esta página no confirma que la tienda esté conectada.</p></main></body></html>`, {
     headers: {
       ...privateHeaders,
       'Content-Type': 'text/html; charset=utf-8',

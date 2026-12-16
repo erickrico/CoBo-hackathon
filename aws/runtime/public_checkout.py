@@ -1,4 +1,4 @@
-"""Public, single-shop CoDi checkout. No merchant session or arbitrary RPC dispatch."""
+"""Public CoDi checkout pinned to one merchant and explicitly approved stores."""
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -15,6 +15,7 @@ import boto3
 from boto3.dynamodb.conditions import Key
 
 import catalog_store
+import commerce_stores
 import demo_payments
 import live_reconcile
 import merchant_pey
@@ -57,52 +58,100 @@ def age(commerce):
     return seconds if seconds >= 0 else float("inf")
 
 
+def woo_scope():
+    return commerce_stores.store_id(os.environ["CHECKOUT_OWNER"], "woocommerce", os.environ["CHECKOUT_WOO_SITE"])
+
+
+def woo_binding(user):
+    if os.getenv("WOOCOMMERCE_ENABLED") != "true" or not os.getenv("CHECKOUT_WOO_SITE"):
+        return None
+    scope = woo_scope()
+    row = read(user, commerce_stores.record_key(scope)) or {}
+    if (row.get("storeId") == scope and row.get("provider") == "woocommerce"
+            and row.get("store") == os.environ["CHECKOUT_WOO_SITE"] and row.get("state") == "connected"
+            and row.get("verified") is True and not any(row.get(k) for k in ("released", "disconnected", "disconnecting"))
+            and str(row.get("connectionVersion")) == os.environ.get("CHECKOUT_WOO_VERSION")
+            and (row.get("connection") or {}).get("currency") == "MXN"):
+        return row
+    return None
+
+
 def refresh_if_needed(user, commerce):
     # The normal Shopify sweep runs every 15 minutes, but checkout requires a
     # snapshot under five minutes old. Coalesce import requests across browsers.
     if age(commerce) < 210:
         return
     stamp = int(time.time())
-    lease = {"Update": {"TableName": table().name, "Key": av(key(user, "CHECKOUT_REFRESH")),
+    woo = commerce.get("provider") == "woocommerce"
+    lease = {"Update": {"TableName": table().name, "Key": av(key(user, "CHECKOUT_REFRESH#WOO" if woo else "CHECKOUT_REFRESH")),
                         "ConditionExpression": "attribute_not_exists(nextAt) OR nextAt<=:now",
                         "UpdateExpression": "SET nextAt=:next",
                         "ExpressionAttributeValues": av({":now": stamp, ":next": stamp + 30})}}
     if transact([lease]):
         boto3.client("lambda").invoke(FunctionName=os.environ["REFRESH_FUNCTION"],
-                                      InvocationType="Event", Payload=b"{}")
+                                      InvocationType="Event", Payload=b'{"operation":"refresh-woo"}' if woo else b"{}")
 
 
 def refresh_handler(event, context):
-    # Private function. Its role has the Shopify bridge permission, never Pey.
+    # Only this private function can sign connector requests. It has no Pey access.
     import store_connector
     try:
+        if event == {"operation": "refresh-woo"}:
+            store_connector.request("/v1/import", {"merchantId": woo_scope()}, target="woocommerce")
+            return True
+        if isinstance(event, dict) and set(event) == {"validateLines"}:
+            body = {"merchantId": woo_scope(), "storeUrl": os.environ["CHECKOUT_WOO_SITE"],
+                    "connectionVersion": int(os.environ["CHECKOUT_WOO_VERSION"]), "lines": event["validateLines"]}
+            answer = store_connector.request("/v1/validate", body, target="woocommerce")
+            return {"valid": answer.get("valid") is True, "checkedAt": answer.get("checkedAt")}
+        if event != {}:
+            return False
         store_connector.request("/v1/import", {"merchantId": os.environ["CHECKOUT_OWNER"]})
     except Exception as error:
-        LOG.warning("Shopify import deferred (%s)", type(error).__name__)
+        LOG.warning("Store request deferred (%s)", type(error).__name__)
         return False
     return True
 
 
-def available(p):
+def validate_woo(body):
+    if (body["storeUrl"] != os.getenv("CHECKOUT_WOO_SITE") or body["merchantId"] != woo_scope()
+            or str(body["connectionVersion"]) != os.getenv("CHECKOUT_WOO_VERSION")):
+        raise unavailable()
+    result = boto3.client("lambda").invoke(FunctionName=os.environ["REFRESH_FUNCTION"],
+        InvocationType="RequestResponse", Payload=json.dumps({"validateLines": body["lines"]}).encode())
+    answer = json.loads(result["Payload"].read())
+    if result.get("FunctionError") or not isinstance(answer, dict):
+        raise ApiError(409, "PRODUCT_UNAVAILABLE", "Revisa el precio y la existencia en WooCommerce.")
+    return answer
+
+
+def available(p, woo=None):
     external = p.get("external") or {}
-    return (not p.get("hidden") and not p.get("archived") and external.get("source") == "shopify"
-            and external.get("shopDomain") == SHOP and external.get("available") is True
-            and str(external.get("connectionVersion")) == os.environ["CHECKOUT_SHOP_VERSION"]
-            and 0 < p["priceCents"] <= MAX_CENTS and (p.get("stockQuantity") or 0) > 0)
+    if (p.get("hidden") or p.get("archived") or external.get("available") is not True
+            or not 0 < p["priceCents"] <= MAX_CENTS or (p.get("stockQuantity") or 0) <= 0):
+        return False
+    if external.get("source") == "woocommerce":
+        return bool(woo and external.get("storeUrl") == woo["store"] and external.get("storeId") == woo["storeId"]
+                    and external.get("connectionVersion") == woo["connectionVersion"] and external.get("eligible") is True)
+    return (external.get("source") == "shopify" and external.get("shopDomain") == SHOP
+            and not external.get("storeId") and str(external.get("connectionVersion")) == os.environ["CHECKOUT_SHOP_VERSION"])
 
 
-def catalog(user, commerce):
+def catalog(user, commerce, woo=None):
     _, snapshot = catalog_store.load(user)
     products = []
     for p in snapshot["products"].values():
-        if not available(p):
+        if not available(p, woo):
             continue
         ext = p["external"]
         photo = ext.get("photoUrl") or ""
+        from_woo = ext["source"] == "woocommerce"
+        photo_prefix = woo["store"] + "/wp-content/uploads/" if from_woo else "https://cdn.shopify.com/"
+        group = ("woo/" if from_woo else "") + ext["productId"]
         products.append({"id": p["id"], "name": p["name"], "priceCents": p["priceCents"],
-                         "group": digest(ext["productId"])[:16], "title": ext["productTitle"],
+                         "group": digest(group)[:16], "title": ext["productTitle"],
                          "variant": ext.get("variantTitle") if ext.get("variantTitle") != "Default Title" else None,
-                         "photoUrl": photo if photo.startswith("https://cdn.shopify.com/") else None,
+                         "photoUrl": photo if photo.startswith(photo_prefix) else None,
                          "stockQuantity": min(p["stockQuantity"], 999, MAX_CENTS // p["priceCents"])})
     return {"businessName": BUSINESS, "currency": "MXN", "maxCents": MAX_CENTS, "mode": "production",
             "refreshing": age(commerce) >= 270, "syncedAt": commerce.get("lastSyncedAt"),
@@ -127,6 +176,8 @@ def check_total(cents):
 
 
 class Checkout:
+    validate_woo = staticmethod(validate_woo)
+
     def __init__(self, user, visitor, ip):
         if not isinstance(visitor, str) or not re.fullmatch("[0-9a-f]{64}", visitor):
             raise invalid("visitor", "invalid session")
@@ -147,8 +198,14 @@ class Checkout:
         check_total(total)
         if total != self.expected or request.get("tip") or request.get("concept"):
             raise ApiError(409, "PRICE_CHANGED", "El precio cambió. Revisa el carrito actualizado.")
-        for item in request["items"] or []:
-            if not available(snapshot["products"][item["productId"]]):
+        products = [snapshot["products"][item["productId"]] for item in request["items"] or []]
+        needs_woo = any((p.get("external") or {}).get("source") == "woocommerce" for p in products)
+        woo = woo_binding(self.user) if needs_woo else None
+        if woo and age(woo) >= 270:
+            refresh_if_needed(self.user, woo)
+            raise ApiError(409, "SYNC_PENDING", "Actualizando existencias de WooCommerce. Reintenta en unos segundos.")
+        for product in products:
+            if not available(product, woo):
                 raise ApiError(409, "PRODUCT_UNAVAILABLE", "Este producto ya no está disponible.")
 
     def reserve(self, row):
@@ -226,7 +283,10 @@ def dispatch(body, ip):
     check_binding(read(user, "PROFILE"), read(user, merchant_pey.CONNECTION), commerce)
     if body == {"action": "catalog"}:
         refresh_if_needed(user, commerce)
-        return catalog(user, commerce)
+        woo = woo_binding(user)
+        if woo:
+            refresh_if_needed(user, woo)
+        return catalog(user, commerce, woo)
     checkout = Checkout(user, body.get("visitor"), ip)
     if body.get("action") == "create" and set(body) == {"action", "visitor", "request"} and isinstance(body["request"], dict):
         return checkout.create(body["request"], commerce)

@@ -18,6 +18,8 @@ class WooCommerceConnectorStack(Stack):
                                    description='Fixed HTTPS Volcano woocommerce-bridge endpoint')
         allow_demo = CfnParameter(self, 'AllowDemoSales', type='String', default='false', allowed_values=['true', 'false'])
         allowed_stores = CfnParameter(self, "AllowedStoreUrls", type="String", default="", description="Comma-separated exact controlled HTTPS store bases, preserving installation subpaths")
+        public_stores = CfnParameter(self, "AllowPublicStores", type="String", default="false", allowed_values=["true", "false"],
+                                     description="Accept merchant-supplied public HTTPS WooCommerce store URLs")
         variations = CfnParameter(self, "AllowOwnStockVariations", type="String", default="false", allowed_values=["true", "false"])
         config_secret = secretsmanager.Secret(self, 'Configuration',
             description='Populate JSON requestSecret, callbackSecret before use',
@@ -45,6 +47,7 @@ class WooCommerceConnectorStack(Stack):
         api = apigw.HttpApi(self, 'Api', api_name='cobo-woocommerce-connector')
         environment = {'TABLE_NAME': table.table_name, 'TOKEN_KEY_ID': key.key_id,
             'CONFIG_SECRET_ARN': config_secret.secret_arn, 'QUEUE_URL': queue.queue_url,
+            'ALLOW_PUBLIC_STORES': public_stores.value_as_string,
             'ALLOWED_STORE_URLS': allowed_stores.value_as_string, 'ALLOW_OWN_STOCK_VARIATIONS': variations.value_as_string, 'PUBLIC_URL': api.api_endpoint,
             'RETURN_URL': return_url.value_as_string, 'COBO_WOOCOMMERCE_CALLBACK_URL': callback_url.value_as_string,
             'ALLOW_DEMO_SALES': allow_demo.value_as_string}

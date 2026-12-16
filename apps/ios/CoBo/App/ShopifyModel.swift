@@ -64,8 +64,12 @@ extension AppModel {
     }
 
     func connectShopify(domain: String, presenter: (any WebAuthPresenting)? = nil) async {
+        guard let shopDomain = ShopifyDomain.normalize(domain) else {
+            shopifyError = "Usa el enlace de tu tienda o un dominio como tu-tienda.myshopify.com."
+            return
+        }
         #if DEBUG
-        if interactiveCommerceDemo { await previewCommerceConnection(provider: "shopify", address: domain); return }
+        if interactiveCommerceDemo { await previewCommerceConnection(provider: "shopify", address: shopDomain); return }
         #endif
         guard !shopifyBusy, let service = shopifyService else {
             shopifyError = "Shopify no está disponible en esta versión. Puedes seguir sin conectar tu tienda."
@@ -78,7 +82,7 @@ extension AppModel {
         defer { if generation == sessionGeneration && commerceEpoch == commerceGeneration { shopifyBusy = false; shopifyImporting = false } }
         do {
             guard !hasWooCommerceBinding else { throw ServiceError.validation("Este negocio ya está vinculado a WooCommerce. Solo puedes reconectar esa tienda.") }
-            let auth = try await service.shopifyConnect(shopDomain: domain.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+            let auth = try await service.shopifyConnect(shopDomain: shopDomain)
             guard generation == sessionGeneration && commerceEpoch == commerceGeneration else { return }
             // Only the existing associated-domain hosts, with a separate Shopify path, may capture the session.
             let hosts = ["ea027c46-9cfb-43c4-9ee2-aaf76eede6b1.frontends.volcano.run",

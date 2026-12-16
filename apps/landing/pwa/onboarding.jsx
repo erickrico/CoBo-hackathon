@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { normalizeWooStore } from '../lib/woo-store.mjs';
 import { merchantApi } from './merchant-api.mjs';
-import { ActivationBanner, Catalog, Charge, Checkbox, Field, Header, Keypad, LoadingState, Nav, OnboardingNav, OnboardingStep, Receipt, RefreshIndicator, Sales, SecureLine, Welcome, hashStep, stepTransition } from './views.jsx';
+import { ActivationBanner, Catalog, Charge, Checkbox, Field, Header, Keypad, LoadingState, Nav, OnboardingNav, OnboardingStep, Receipt, RefreshIndicator, Sales, SecureLine, StoreCard, Welcome, hashStep, stepTransition } from './views.jsx';
 import { amountCents, money } from './checkout.mjs';
-import { activationCopy, allPages, canCharge, catalogProducts, checkedCharge, importState, initialStep, merchantErrorText as errorText, readOwned, submitOwnedCharge, writeOwned } from './merchant-state.mjs';
+import { activationCopy, allPages, canCharge, catalogProducts, checkedCharge, importState, initialStep, merchantErrorText as errorText, normalizeShopifyDomain, readOwned, storeBreakdown, submitOwnedCharge, writeOwned } from './merchant-state.mjs';
 import { bankAttemptResolved, bankOutcome, bankRegistrationAllowed, bankRequest, validClabe } from './bank-state.mjs';
 
 const go = (path, direction = 'forward') => hashStep(path, direction);
@@ -107,7 +108,7 @@ function MerchantAccount({ api, user, screen, id, signedOut }) {
   if (!snapshot) return op.error ? <Frame title="No pudimos abrir tu cuenta" error={op.error} actions={<><button className="secondary" onClick={() => { op.setError(''); setRevision(n => n + 1); }}>Reintentar</button><BusyButton className="text-button" busy={op.busy} verb="Cerrando sesión…" onClick={logout}>Cambiar cuenta</BusyButton></>}/> : <LoadingState label="Preparando tu cuenta…"/>;
   if (step === 'profile') return <Profile key={user.id} api={api} user={user} saved={next => { setSnapshot(next); saveStep('pey'); }} logout={logout}/>;
   if (step === 'pey' || screen === 'activacion') return <BankActivation api={api} user={user} snapshot={snapshot} update={setSnapshot} done={() => { if (step === 'pey') saveStep('store'); else go('merchant/caja'); }} settings={() => { saveStep('caja'); go('merchant/perfil'); }}/>;
-  if (['store', 'import'].includes(step) || screen === 'store') return <Store api={api} importing={step === 'import'} setImport={() => saveStep('import')} back={() => { saveStep('caja'); go('merchant/caja', 'back'); }} done={() => { saveStep('caja'); go('merchant/caja'); }} />;
+  if (['store', 'import'].includes(step) || screen === 'store') return <Store api={api} owner={user.id} importing={step === 'import'} setImport={() => saveStep('import')} back={() => { saveStep('caja'); go('merchant/caja', 'back'); }} done={() => { saveStep('caja'); go('merchant/caja'); }} />;
   return <MerchantWorkspace key={user.id} api={api} user={user} snapshot={snapshot} update={setSnapshot} page={screen} id={id} logout={logout} logoutError={op.error} logoutBusy={op.busy}/>;
 }
 
@@ -209,22 +210,201 @@ function BankActivation({ api, user, snapshot, update, done, settings }) {
   </Frame>;
 }
 
-function Store({ api, importing, setImport, back, done }) {
-  const [shop, setShop] = useState(''); const [status, setStatus] = useState(null); const [authorize, setAuthorize] = useState(null);
+const storeNames = { shopify: 'Shopify', woocommerce: 'WooCommerce' };
+const providers = Object.keys(storeNames);
+const storeAddress = info => info?.storeUrl || info?.shopDomain || info?.pendingStoreUrl || info?.pendingShopDomain;
+const storeList = stores => providers.flatMap(provider => (stores?.[provider]?.stores || [])
+  .map(info => ({ provider, info, address: storeAddress(info) })).filter(entry => entry.address));
+
+function Store({ api, owner, importing, setImport, back, done }) {
+  const [choice, setChoice] = useState(null);
+  const [stores, setStores] = useState(null);
+  const [drafts, setDrafts] = useState({});
+  const [fieldError, setFieldError] = useState('');
+  const [authorization, setAuthorization] = useState(null);
+  const [attempt, setAttempt] = useState(() => importing ? readOwned(owner, 'import') : null);
   const op = useOperation();
-  const refresh = () => op.run(async (signal, current) => { const result = await api.getShopifyStatus({ signal }); if (current()) setStatus(result); }, 'status');
-  useEffect(() => { refresh(); const focus = () => refresh(); window.addEventListener('focus', focus); return () => window.removeEventListener('focus', focus); }, [api]);
-  const state = importState(status);
-  return <Frame art="store" step={3} title={importing ? 'Trayendo tu catálogo' : '¿Ya vendes en Shopify?'} subtitle={importing ? 'Mostramos únicamente el estado confirmado por Shopify.' : 'Trae tus productos, precios, fotos y existencias. Cobra en persona con CoBo.'} back={() => { op.cancel(); back(); }} error={op.error} busy={op.busy} actions={<><button className="text-button" onClick={() => { op.cancel(); done(); }}>{importing ? 'Ir a Caja mientras se importa' : 'Empezar sin tienda'}</button><small>Puedes conectar tu tienda después en Ajustes.</small></>}>
-    {!status && op.action === 'status' && <LoadingState label={importing ? 'Consultando la importación…' : 'Consultando Shopify…'}/>}
-    {importing ? <div className="import-status" aria-busy={op.busy || undefined}>{status?.shopify?.productCount != null && <><strong>{status.shopify.productCount}</strong><p>Productos confirmados en tu cuenta</p></>}{op.action === 'import' && <LoadingState label="Consultando la importación…"/>}<p>{state === 'ready' ? 'Tu catálogo está disponible.' : state === 'error' ? 'La conexión necesita atención. Revisa Shopify e intenta de nuevo.' : 'Aún no confirmamos que la importación haya terminado.'}</p>{state === 'ready' && <button className="primary" onClick={done}>Ir a mi Caja</button>}<p>Salir de esta pantalla no cancela la importación. Puedes revisar su estado en Ajustes.</p></div> : <form className="store-options" onSubmit={e => { e.preventDefault(); op.run(async (signal, current) => { const result = await api.connectShopify({ shopDomain: shop.trim().toLowerCase() }, { signal }); if (current()) { const url = new URL(result.authorizeUrl); if (url.protocol !== 'https:') throw Error('No pudimos verificar el enlace de Shopify.'); setAuthorize(url.href); } }, 'connect'); }}>
-      <Field label="Tu tienda Shopify" required placeholder="tu-tienda.myshopify.com" pattern={'[a-zA-Z0-9][a-zA-Z0-9\\-]*\\.myshopify\\.com'} value={shop} onChange={e => setShop(e.target.value)}/><BusyButton className="primary" busy={op.action === 'connect'} verb="Conectando…" disabled={op.busy || !status || status.shopify?.configured === false}>Conectar Shopify</BusyButton>
-      {status?.shopify?.configured === false && <p>Shopify no está disponible en este momento.</p>}
+  const [selected, setSelected] = useState(() => attempt?.address ?? null);
+  // Keep the old single-store experience until the merchant API advertises scoped connections.
+  const multi = providers.some(key => stores?.[key]?.multiStore === true);
+  const entries = multi ? storeList(stores) : [];
+  const bound = !multi && providers.find(key => stores?.[key]?.verifiedBinding);
+  const pending = !multi && providers.find(key => stores?.[key]?.pendingStoreUrl || stores?.[key]?.pendingShopDomain);
+  const active = providers.map(key => stores?.[key]?.commerce?.activeProvider).find(key => providers.includes(key));
+  const missingActive = !multi && active && !stores[active];
+  const provider = bound || (missingActive ? active : choice ?? (importing ? attempt?.provider : null) ?? pending);
+  const currentStore = entries.find(entry => entry.provider === provider && entry.address === selected);
+  const info = multi ? currentStore?.info ?? (stores?.[provider] && { configured: stores[provider].configured }) : stores?.[provider];
+  const woo = provider === 'woocommerce';
+  const name = storeNames[provider];
+  const address = info?.storeUrl || info?.shopDomain;
+  const draft = info?.verifiedBinding ? address || '' : drafts[provider] ?? selected ?? storeAddress(info) ?? '';
+  const link = authorization && authorization.provider === provider && info?.state !== 'connected' && info?.state !== 'needs_attention' ? authorization.url : null;
+  const previousSync = attempt && attempt.provider === provider && attempt.address === address ? attempt.previousSync : null;
+  const state = importState({ [provider]: info }, provider, previousSync);
+  const verified = Boolean(address && info?.verifiedBinding);
+  const connected = verified && info.state === 'connected';
+  const canImport = connected && info.configured && (!woo || info.currency === 'MXN');
+  // A successful Woo grant starts the first import server-side. Never enqueue a second one on return.
+  const syncing = importing || (woo && connected);
+  const ready = syncing && verified && state === 'ready';
+  const count = woo && !ready ? info?.importedCount : info?.productCount;
+
+  async function confirmOwner(signal) {
+    const session = await api.getSession({ signal });
+    if (!session?.authenticated || session.user?.id !== owner) throw Object.assign(Error(), { code: 'UNAUTHENTICATED' });
+  }
+  function refresh() {
+    op.run(async (signal, current) => {
+      const results = await Promise.allSettled([api.getShopifyStatus({ signal }), api.getWooCommerceStatus({ signal })]);
+      if (!current()) return;
+      const next = Object.fromEntries(providers.map((key, i) => [key, results[i].value?.[key] ?? null]));
+      if (!next.shopify && !next.woocommerce) throw results[0].reason || Error();
+      setStores(next);
+      setAuthorization(prev => {
+        if (!prev) return null;
+        const result = next[prev.provider];
+        const entry = result?.multiStore ? result.stores?.find(item => storeAddress(item) === prev.target) : result;
+        return entry?.verifiedBinding && entry.state === 'connected' ? null : prev;
+      });
+    }, 'status');
+  }
+  useEffect(() => {
+    refresh();
+    const resume = () => { if (!document.hidden) refresh(); };
+    window.addEventListener('focus', resume);
+    document.addEventListener('visibilitychange', resume);
+    return () => {
+      window.removeEventListener('focus', resume);
+      document.removeEventListener('visibilitychange', resume);
+    };
+  }, [api]);
+  const waiting = (syncing && state === 'waiting' && verified) || (!verified && state !== 'error' && Boolean(link || pending || currentStore?.info.state === 'connecting'));
+  useEffect(() => {
+    if (!waiting) return;
+    let rounds = 0;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      refresh();
+      if (++rounds === 20) clearInterval(timer);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [waiting, provider, link]);
+  function choose(next, address = null) {
+    setChoice(next); setSelected(address); setDrafts({}); setFieldError(''); setAuthorization(null); op.setError('');
+    setAttempt(null); writeOwned(owner, 'import', null);
+  }
+  function leave(action) {
+    op.cancel(); writeOwned(owner, 'import', null); action();
+  }
+  function editShop(event) {
+    const value = event.target.value;
+    const pasted = event.nativeEvent.inputType === 'insertFromPaste';
+    setDrafts({ ...drafts, [provider]: pasted ? normalize(value) ?? value : value });
+    setFieldError(''); setSelected(null); setAuthorization(null); op.setError('');
+  }
+  const normalize = woo ? normalizeWooStore : normalizeShopifyDomain;
+  function connect(event) {
+    event.preventDefault();
+    if (op.busy || !info?.configured || connected) return;
+    const target = normalize(draft);
+    setAuthorization(null);
+    if (!target) {
+      setFieldError(woo ? 'Usa la dirección HTTPS de tu tienda, sin parámetros ni datos de acceso.' :
+        'Usa el enlace de tu tienda o un dominio como tu-tienda.myshopify.com.');
+      return;
+    }
+    setDrafts({ ...drafts, [provider]: target });
+    op.run(async (signal, current) => {
+      await confirmOwner(signal);
+      if (!current()) return;
+      const result = woo ? await api.connectWooCommerce({ storeUrl: target }, { signal })
+        : await api.connectShopify({ shopDomain: target }, { signal });
+      if (!current()) return;
+      const url = new URL(result.authorizeUrl);
+      if (url.protocol !== 'https:' || url.username || url.password ||
+          (woo && !url.href.startsWith(target + '/wc-auth/v1/authorize?'))) throw Error();
+      setStores(previous => ({ ...previous, [provider]: { ...previous[provider], state: 'connecting', errorCode: null } }));
+      setSelected(target);
+      setAuthorization({ provider, target, url: url.href });
+    }, 'connect');
+  }
+  function importCatalog() {
+    if (!canImport || op.busy) return;
+    op.run(async (signal, current) => {
+      await confirmOwner(signal);
+      if (!current()) return;
+      const marker = { provider, address, previousSync: info.lastSyncedAt ?? null };
+      setAttempt(marker); writeOwned(owner, 'import', marker); setImport();
+      const options = { signal, storeId: info.storeId };
+      const result = woo ? await api.importWooCommerce(options) : await api.importShopify(options);
+      if (!current()) return;
+      if (!result?.[provider]) throw Error();
+      setStores(previous => ({ ...previous, [provider]: result[provider] }));
+    }, 'import');
+  }
+  const canChoose = !bound && !importing && !missingActive;
+  const directory = !provider && entries.length > 0;
+  const caption = directory ? 'Tus tiendas' : ready && importing ? 'Catálogo actualizado' : syncing && verified && state === 'waiting' ? 'Trayendo tu catálogo' :
+    verified ? 'Tu tienda en ' + name : name ? '¿Ya vendes en ' + name + '?' : '¿Ya vendes en línea?';
+  const subtitle = directory ? 'Elige una tienda para actualizar sus productos o conecta otra a la misma Caja.' : !name ? 'Trae tus productos, fotos, precios y existencias a Caja. Elige la plataforma de tu tienda.' :
+    verified ? undefined : woo ? 'Autoriza a CoBo desde tu tienda de WordPress. Usa una tienda pública en pesos mexicanos.' :
+      'Trae tus productos, precios, fotos y existencias. Cobra en persona con CoBo.';
+  return <Frame art="store" step={3} title={caption} subtitle={subtitle}
+    back={() => provider && canChoose ? (op.cancel(), choose('')) : leave(back)} error={op.error} busy={op.busy}
+    actions={<>{!ready && <button className="text-button" onClick={() => leave(done)}>{verified || importing || entries.length ? 'Ir a Caja' : 'Empezar sin tienda'}</button>}
+      {!verified && !entries.length && <small>Puedes conectar tu tienda después en Ajustes.</small>}</>}>
+    {!stores && op.action === 'status' && <LoadingState label="Consultando tus tiendas…"/>}
+    {stores && !provider && <div className="store-options">
+      {entries.map(entry => <button key={entry.provider + entry.address} className="store-row" disabled={op.busy}
+        onClick={() => choose(entry.provider, entry.address)}>
+        <span><strong>{entry.address.replace(/^https:\/\//, '')}</strong>
+          <small>{storeNames[entry.provider]} · {entry.info.state === 'connected' && entry.info.verifiedBinding
+            ? (entry.info.productCount ?? 0) + ' productos' : entry.info.state === 'needs_attention' ? 'Revisar conexión' : 'Autorización pendiente'}</small></span>
+        <span aria-hidden="true">›</span></button>)}
+      {directory && <h2>Conectar otra tienda</h2>}
+      {providers.map(key => <div key={key}>
+        <StoreCard provider={key} label={storeNames[key]} disabled={!stores[key]?.configured || op.busy} onClick={() => choose(key)}/>
+        {!stores[key]?.configured && <small>{storeNames[key]} no está disponible en este momento.</small>}
+      </div>)}
+      <p className="body">{multi ? 'Cobra productos de distintas tiendas con un solo QR.' : 'Puedes conectar una tienda a la vez.'}</p>
+    </div>}
+    {missingActive && <p role="alert">No pudimos consultar tu tienda en {name}. Vuelve a revisar el estado.</p>}
+    {state === 'error' && <p className="error" role="alert">{info?.errorCode ? errorText({ code: info.errorCode }) : 'Revisa la conexión, la moneda y los permisos de tu tienda antes de volver a intentar.'}</p>}
+    {info && verified && <div className="store-details">
+      <strong>{info.storeName || info.shopName || name}</strong><small>{address}</small>
+      <small>{connected ? 'Conectada' : info.state === 'connecting' ? 'Conectando…' : 'Revisa la conexión'}</small>
+    </div>}
+    {info && !connected && !importing && <form className="store-options" noValidate onSubmit={connect}>
+      <Field label={woo ? 'Dirección de tu tienda WooCommerce' : 'Tu tienda Shopify'} required
+        placeholder={woo ? 'https://tutienda.com' : 'tu-tienda.myshopify.com'}
+        hint={woo ? 'Incluye la carpeta si instalaste WordPress en una, por ejemplo tutienda.com/tienda.' : 'Pega el enlace completo o escribe el dominio de tu tienda.'}
+        error={fieldError} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+        readOnly={op.action === 'connect' || verified} value={draft} onChange={editShop}
+        onBlur={() => setDrafts({ ...drafts, [provider]: normalize(draft) ?? draft })}/>
+      {!link && <BusyButton className="primary" busy={op.action === 'connect'} verb="Conectando…" disabled={op.busy || !info.configured}>
+        {verified ? 'Volver a autorizar ' : 'Conectar '}{name}</BusyButton>}
+      {!info.configured && <p>{name} no está disponible en este momento.</p>}
     </form>}
-    {authorize && <><a className="primary" href={authorize} target="_blank" rel="noopener noreferrer">Continuar en Shopify ↗</a><p>Al terminar, vuelve a esta pestaña y consulta el estado.</p></>}
-    {status?.shopify?.shopDomain && <p>{status.shopify.shopDomain} · {{ connected: 'Conectada', connecting: 'Conectando', disconnected: 'Desconectada', needs_attention: 'Necesita atención', unconfigured: 'No disponible' }[status.shopify.state] || 'Estado por confirmar'}</p>}
-    {(authorize || importing || status?.shopify?.shopDomain || status?.shopify?.pendingShopDomain || op.error) && <BusyButton className="secondary" busy={op.action === 'status'} verb="Consultando…" disabled={op.busy} onClick={refresh}>Revisar estado</BusyButton>}
-    {status?.shopify?.verifiedBinding && <BusyButton className="primary" busy={op.action === 'import'} verb="Importando…" disabled={op.busy} onClick={() => { setImport(); op.run(async (signal, current) => { const result = await api.importShopify({ signal }); if (current()) setStatus(result); }, 'import'); }}>Importar mi catálogo</BusyButton>}
+    {link && <>
+      <a className="primary" href={link} target="_blank" rel="noopener noreferrer">Continuar en {name} ↗</a>
+      <p>Autoriza el acceso en tu tienda y vuelve a esta pestaña para revisar la conexión.</p>
+      <button className="text-button" onClick={() => setAuthorization(null)}>Solicitar otro enlace</button>
+    </>}
+    {verified && <div className="import-status" aria-live="polite">
+      {op.action === 'import' ? <LoadingState label="Iniciando la importación…"/> :
+        syncing && state === 'waiting' && <p>Esperando la confirmación de {name}. Puedes ir a Caja y volver a consultar el estado.</p>}
+      {state === 'error' && <p role="alert">Revisa la conexión, la moneda y los permisos de tu tienda antes de volver a intentar.</p>}
+      {Number.isInteger(count) && <p className="import-count"><output>{count}</output><small>{count === 1 ? 'producto' : 'productos'}{woo && !ready ? ' importados' : ''}</small></p>}
+      {woo && state === 'ready' && Number.isInteger(info.readyCount) && <p>{info.readyCount} disponibles para cobrar · {info.unavailableCount || 0} sin disponibilidad</p>}
+      {woo && <p>Se importan productos simples publicados, con inventario propio, sin impuestos y sin venta cuando se agotan.</p>}
+      {ready && <button className="primary" onClick={() => leave(done)}>Ir a mi Caja</button>}
+    </div>}
+    {canImport && (!syncing || state !== 'waiting' || op.error) && <BusyButton className={ready ? 'secondary' : 'primary'} busy={op.action === 'import'} verb="Importando…" disabled={op.busy} onClick={importCatalog}>
+      {ready ? 'Actualizar catálogo' : 'Importar mi catálogo'}</BusyButton>}
+    {(link || pending || importing || verified || op.error || (stores && providers.some(key => !stores[key]))) &&
+      <BusyButton className="secondary" busy={op.action === 'status'} verb="Consultando…" disabled={op.busy} onClick={refresh}>Revisar estado</BusyButton>}
+    {canChoose && provider && <button className="text-button" disabled={op.busy} onClick={() => choose('')}>{multi && entries.length ? 'Ver mis tiendas' : 'Cambiar tienda'}</button>}
   </Frame>;
 }
 
@@ -239,7 +419,7 @@ function Settings({ api, snapshot, update, logout, logoutBusy }) {
     </form><SecureLine/>{snapshot.capabilities?.merchantPeyAvailable !== true && <p>La conexión de cuentas Pey todavía no está disponible para esta cuenta.</p>}
     {snapshot.capabilities?.merchantPeyConnected && <p role="status">Tu cuenta Pey está conectada.</p>}
     <button className="secondary" disabled={op.busy} onClick={() => go('merchant/activacion')}>Activación bancaria y estado</button>
-    <button className="secondary" onClick={() => go('merchant/store')}>Conectar o revisar Shopify</button><BusyButton className="secondary" busy={logoutBusy} verb="Cerrando sesión…" disabled={op.busy} onClick={logout}>Cerrar sesión</BusyButton>
+    <button className="secondary" onClick={() => go('merchant/store')}>Tienda en línea · Shopify o WooCommerce</button><BusyButton className="secondary" busy={logoutBusy} verb="Cerrando sesión…" disabled={op.busy} onClick={logout}>Cerrar sesión</BusyButton>
   </div>;
 }
 
@@ -287,21 +467,27 @@ function MerchantWorkspace({ api, user, snapshot, update, page = 'caja', id, log
   useEffect(() => {
     setReadBusy(true); op.setError('');
     const controller = new AbortController(); let timer;
+    let waitingOrders = page === 'recibo' && Boolean(id);
     const read = async () => {
-      if (document.hidden) { if (page === 'venta') timer = setTimeout(read, 4000); return; }
+      if (document.hidden) { if (page === 'venta' || waitingOrders) timer = setTimeout(read, 4000); return; }
       try {
-        if (['venta', 'recibo'].includes(page) && id) { const result = await api.getSale({ saleId: id }, { signal: controller.signal }); if (!controller.signal.aborted) { setSale(result.sale); setNow(Date.now()); } }
+        if (['venta', 'recibo'].includes(page) && id) { const result = await api.getSale({ saleId: id }, { signal: controller.signal }); if (!controller.signal.aborted) {
+          waitingOrders = page === 'recibo' && result.sale.storeOrders?.some(order => !['synced', 'needs_attention'].includes(order.state));
+          setSale(result.sale); setNow(Date.now());
+        } }
         else if (page === 'ventas') { const date = new Date(); const localDate = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-'); const result = await api.salesReport({ period: { kind: period, date: localDate, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }, includeSummary: true }, { signal: controller.signal }); if (!controller.signal.aborted) { setReport(result); setReportPeriod(period); } }
       } catch (e) { if (!controller.signal.aborted) op.setError(errorText(e)); }
       if (!controller.signal.aborted) setReadBusy(false);
-      if (!controller.signal.aborted && page === 'venta') timer = setTimeout(read, 4000);
+      if (!controller.signal.aborted && (page === 'venta' || waitingOrders)) timer = setTimeout(read, waitingOrders ? 8000 : 4000);
     };
     read(); const clock = setInterval(() => setNow(Date.now()), 1000);
     return () => { controller.abort(); clearTimeout(timer); clearInterval(clock); };
   }, [page, id, period, readRevision]);
   const items = (products || []).filter(p => cart[p.id] > 0); const total = items.reduce((sum, p) => sum + p.priceCents * cart[p.id], 0);
+  const breakdown = storeBreakdown(items, cart);
+  const mixedManual = items.some(p => !p.external) && (breakdown.length > 1 || items.some(p => p.external?.source === 'woocommerce'));
   const stale = items.some(p => p.trackStock && cart[p.id] > (p.stockQuantity ?? 0));
-  function prepare(request, amount) { if (!enabled || pending) return; try { setReview({ request: checkedCharge(request, amount), amount }); } catch (e) { op.setError(errorText(e)); } }
+  function prepare(request, amount) { if (!enabled || pending) return; try { setReview({ request: checkedCharge(request, amount), amount, breakdown: request.kind === 'itemized' ? breakdown : [] }); } catch (e) { op.setError(errorText(e)); } }
   function submit(retry = false) {
     op.run(async (signal, current) => {
       const request = retry ? pending : review?.request;
@@ -321,13 +507,13 @@ function MerchantWorkspace({ api, user, snapshot, update, page = 'caja', id, log
       {page === 'perfil' ? <Settings api={api} snapshot={snapshot} update={update} logout={logout} logoutBusy={logoutBusy}/> : catalogPage ? <>
         {pending && <div className="notice"><p>Hay una solicitud pendiente de revisión. Retoma el mismo cobro antes de crear otro.</p><BusyButton className="secondary" busy={op.busy} verb="Consultando cobro…" disabled={!online} onClick={() => submit(true)}>Retomar cobro original</BusyButton></div>}
         {!products ? catalogBusy && <LoadingState label="Consultando tus productos…"/> : products.length > 0 && <Catalog refreshing={catalogBusy} merchant ownerId={user.id} products={products} categories={categories} cart={cart} adjust={(productId, change, max) => setCart(old => ({ ...old, [productId]: Math.max(0, Math.min(max, (old[productId] || 0) + change)) }))} firstName={snapshot.merchant.fullName?.split(' ')[0]} business={business} local={false} inventory={page === 'inventario'} manage={() => open('inventario')}/>}
-        {products?.length === 0 && <div className="content"><p>Tu caja está en blanco. Aquí solo aparecerán los productos de tu cuenta.</p><button className="secondary" onClick={() => open('store')}>Traer productos de Shopify</button><button className="text-button" onClick={() => open('rapido')}>Cobro rápido</button></div>}
+        {products?.length === 0 && <div className="content"><p>Tu caja está en blanco. Aquí solo aparecerán los productos de tu cuenta.</p><button className="secondary" onClick={() => open('store')}>Traer productos de Shopify o WooCommerce</button><button className="text-button" onClick={() => open('rapido')}>Cobro rápido</button></div>}
         {products && <div className="content"><button className="text-button" onClick={() => open('producto')}>Agregar producto</button></div>}
       </> : page === 'rapido' ? <><Keypad busy={op.busy} merchant business={business} maxCents={9999999} local={false} disabled={!enabled || op.busy || Boolean(pending)} submit={prepare}/>{!enabled && <p className="notice">Los cobros todavía no están disponibles. <button className="text-button" onClick={() => open('perfil')}>Revisar activación en Ajustes</button></p>}</>
       : page === 'ventas' ? (report || readBusy) && <Sales refreshing={readBusy} merchant local={false} report={report} period={report ? reportPeriod : period} setPeriod={setPeriod} open={s => open((s.status === 'paid' ? 'recibo/' : 'venta/') + s.id)}/>
       : ['venta', 'recibo'].includes(page) ? (!sale || sale.id !== id) ? readBusy && <LoadingState label="Consultando tu cobro…"/> : page === 'recibo' ? <Receipt sale={sale} business={business} mode={mode}/> : <Charge refreshing={readBusy} sale={sale} business={business} mode={mode} local={false} canSimulate={false} now={now} busy={op.busy} receipt={() => open('recibo/' + id)} finish={() => { setRevision(n => n + 1); open('caja'); }} refresh={() => setReadRevision(n => n + 1)}/> : <button className="primary" onClick={() => open('caja')}>Volver a Caja</button>}
     </main>
-    {catalogPage && items.length > 0 && <div className="cart-footer">{!enabled && <p>Para cobrar, <button className="text-button" onClick={() => open('perfil')}>revisa la activación en Ajustes</button>.</p>}<button className="primary" disabled={!enabled || stale || op.busy || Boolean(pending)} onClick={() => prepare({ kind: 'itemized', items: items.map(p => ({ productId: p.id, quantity: cart[p.id] })) }, total)}>Cobrar · {money(total)}</button><button className="secondary" onClick={() => setCart({})}>Cancelar compra</button></div>}
+    {catalogPage && items.length > 0 && <div className="cart-footer">{mixedManual ? <p role="alert">Cobra los artículos manuales por separado.</p> : breakdown.length > 1 && <p>{breakdown.length} tiendas · Un solo QR</p>}{!enabled && <p>Para cobrar, <button className="text-button" onClick={() => open('perfil')}>revisa la activación en Ajustes</button>.</p>}<button className="primary" disabled={!enabled || stale || mixedManual || op.busy || Boolean(pending)} onClick={() => prepare({ kind: 'itemized', items: items.map(p => ({ productId: p.id, quantity: cart[p.id] })) }, total)}>Cobrar · {money(total)}</button><button className="secondary" onClick={() => setCart({})}>Cancelar compra</button></div>}
     {!['venta', 'recibo', 'perfil'].includes(page) && !(catalogPage && items.length > 0) && <Nav page={page || 'caja'} open={open}/>}
     {review && <Review review={review} business={business} mode={mode} busy={op.busy} cancel={() => setReview(null)} submit={() => submit(false)}/>}
   </>;
@@ -335,5 +521,10 @@ function MerchantWorkspace({ api, user, snapshot, update, page = 'caja', id, log
 
 function Review({ review, business, mode, busy, cancel, submit }) {
   const dialog = useRef(null); useEffect(() => { const node = dialog.current; node.showModal(); return () => node.close(); }, []);
-  return <dialog className="sheet" ref={dialog} aria-labelledby="merchant-review" onCancel={e => { e.preventDefault(); if (!busy) cancel(); }}><h2 id="merchant-review">Revisar cobro</h2><strong className="review-total">{money(review.amount)} MXN</strong><p>{mode === 'production' ? 'Cobro real a ' : 'Cobro de prueba a '}{business}.</p><BusyButton className="primary" busy={busy} verb="Creando código…" onClick={submit}>Generar QR</BusyButton><button className="secondary" disabled={busy} onClick={cancel}>Volver</button></dialog>;
+  return <dialog className="sheet" ref={dialog} aria-labelledby="merchant-review" onCancel={e => { e.preventDefault(); if (!busy) cancel(); }}><h2 id="merchant-review">Revisar cobro</h2><strong className="review-total">{money(review.amount)} MXN</strong><p>{mode === 'production' ? 'Cobro real a ' : 'Cobro de prueba a '}{business}.</p>
+    {review.breakdown.length > 1 && <div className="order-breakdown"><h3>Un solo QR para {review.breakdown.length} tiendas</h3>
+      {review.breakdown.map(entry => <div key={entry.key}><span>{entry.address}</span><strong>{money(entry.totalCents)}</strong></div>)}
+      <p>Cada tienda recibirá su pedido cuando se confirme el pago.</p>
+    </div>}
+    <BusyButton className="primary" busy={busy} verb="Creando código…" onClick={submit}>Generar QR</BusyButton><button className="secondary" disabled={busy} onClick={cancel}>Volver</button></dialog>;
 }

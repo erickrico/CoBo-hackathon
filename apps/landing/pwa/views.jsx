@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import { observeNavigationScroll } from './navigation-scroll.mjs';
 import glyphs from './glyphs.svg';
 import shopifyWordmark from '../assets/website/shopify.svg';
+import wooWordmark from '../assets/website/woo.svg';
 import { createShaderRenderer } from '../assets/website-motion.js';
 import { amountCents, amountKey, dateLabel, folio, fullMoney, MAX_CENTS, money, saleStates, timeLabel } from './checkout.mjs';
 
@@ -163,7 +164,7 @@ export function Welcome({ account, google, email, store, googleState = 'idle', e
       </div>}
     </div>
     : <div className="welcome-actions"><button className="primary" onClick={account}><Glyph name="caja" size={21}/>Abrir Tienda de Erick</button>
-      <small>Shopify · Cobros reales con Pey de hasta $30 MXN.</small>
+      <small>Shopify y WooCommerce · Cobros reales con Pey de hasta $30 MXN.</small>
       </div>}
   </main>;
 }
@@ -261,10 +262,10 @@ export function ActivationBanner({ title = 'Puede tardar hasta 5 días hábiles.
 export function SecureLine() {
   return <p className="secure-line"><LockGlyph/><span>Integración segura con</span><PeyMark width={44}/></p>;
 }
-/** Native providerCard: dark r24 card, wordmark, tinted 32 px arrow disc. Shopify only on the web. */
-export function StoreCard({ onClick, disabled, label = 'Conectar Shopify' }) {
-  return <button className="store-card shopify" aria-label={label} disabled={disabled} onClick={onClick}>
-    <img src={shopifyWordmark} alt="" width="132" height="38"/><span className="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>;
+/** Same provider cards as the iOS online-store chooser. */
+export function StoreCard({ provider, onClick, disabled, label }) {
+  return <button type="button" className={'store-card ' + provider} aria-label={label} disabled={disabled} onClick={onClick}>
+    <img src={provider === 'woocommerce' ? wooWordmark : shopifyWordmark} alt="" width="132" height="38"/><span className="store-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>;
 }
 /** Native HeroSquare (circle): 76 px surface disc with a 34 px glyph. */
 export function HeroGlyph({ name = 'clock' }) { return <span className="hero-glyph" aria-hidden="true"><Glyph name={name} size={34}/></span>; }
@@ -282,6 +283,10 @@ export function ImportStatus({ title = 'Trayendo tu catálogo', count = null, lo
 function ProductArt({ product, local }) {
   const [failed, setFailed] = useState(false);
   const name = aliases[product.icon] || product.icon;
+  const publicWooPhoto = !product.external && /^https:\/\/[a-z0-9]+\.execute-api\.us-east-2\.amazonaws\.com\/wp-content\/uploads\//.test(product.photoUrl || '');
+  if (!local && !failed && (product.external?.source === 'woocommerce' || publicWooPhoto) && product.photoUrl) {
+    return <img alt="" src={product.photoUrl} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)}/>;
+  }
   if (!local && !failed && product.photoUrl?.startsWith('https://cdn.shopify.com/')) {
     const photo = new URL(product.photoUrl);
     photo.searchParams.set('width', '420');
@@ -347,11 +352,11 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
     ? variants.some(p => norm([p.name, p.size, p.color].filter(Boolean).join(' ')).includes(search))
     : filter === 'all' || (filter === 'quick' ? favorites.includes(group) : variants[0].categoryId === filter));
   return <div className="content catalog">
-    <div className="catalog-title"><h1>{inventory ? 'Productos' : 'Hola, ' + firstName}</h1>{refreshing && <RefreshIndicator label="Actualizando catálogo"/>}</div>
+    <div className="catalog-title"><h1>{inventory ? 'Productos' : firstName ? 'Hola, ' + firstName : 'Hola'}</h1>{refreshing && <RefreshIndicator label="Actualizando catálogo"/>}</div>
     {inventory ? <p className="store-note">Elige los productos de acceso rápido para este dispositivo.</p>
       : local ? <p className="store-note">Demo · Pagos simulados</p>
       : merchant ? (note || business) && <p className="store-note">{note || business}</p>
-      : <p className="store-note">{business} · Shopify · Máximo $30 MXN</p>}
+      : <p className="store-note">{business} · Máximo $30 MXN</p>}
     <div className="filters"><label className="search"><Glyph name="search" size={19}/><input aria-label="Buscar productos" type="search" placeholder="Buscar productos" value={query} onChange={e => setQuery(e.target.value)}/></label>
       {search ? <small className="search-note">Resultados en todas las categorías</small> : !inventory && <div className="chips" aria-label="Categorías">{options.map(([id, label]) => <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}><Glyph name={id === 'quick' ? 'bolt' : 'box'} size={18}/>{label}</button>)}</div>}
     </div>
@@ -373,6 +378,8 @@ export function Catalog({ products, categories, firstName, local, cart, adjust, 
         </div>
         <div className="product-meta"><span>{name}</span><span>{money(p.priceCents)}</span></div>
         {multiple && <small>{variants.length} variantes</small>}
+        {merchant && p.storeLabel && <small className="store-origin">{p.storeLabel}</small>}
+        {p.external?.source === 'woocommerce' && variants.every(v => !(v.stockQuantity > 0)) && <small>Sin existencias</small>}
       </article>;
     })}</div>
     {!visible.length && (search ? <p className="empty">Sin resultados para esta búsqueda.</p>
@@ -443,7 +450,13 @@ export function Receipt({ sale, business, mode }) {
     <dl>{sale.items?.length ? sale.items.map(item => <div key={item.productId}><dt>{item.quantity} × {item.name}</dt><dd>{money(item.lineTotalCents ?? item.quantity * item.unitPriceCents)}</dd></div>)
       : <div><dt>{sale.concept || 'Cobro rápido'}</dt><dd>{money(sale.subtotalCents ?? sale.totalCents)}</dd></div>}
       {sale.tipCents > 0 && <div><dt>Propina</dt><dd>{money(sale.tipCents)}</dd></div>}
-      <div><dt>Total MXN</dt><dd><strong>{money(sale.totalCents)}</strong></dd></div><div><dt>Estado</dt><dd>{saleStates[sale.status] || 'En revisión'}</dd></div></dl></div>;
+      <div><dt>Total MXN</dt><dd><strong>{money(sale.totalCents)}</strong></dd></div><div><dt>Estado</dt><dd>{saleStates[sale.status] || 'En revisión'}</dd></div></dl>
+    {sale.storeOrders?.length > 1 && <div className="order-breakdown"><h3>Pedidos por tienda</h3>
+      {sale.storeOrders.map(order => <div key={order.provider + order.address}><span>{order.address.replace(/^https:\/\//, '')}
+        <small>{order.state === 'synced' ? 'Pedido confirmado' : order.state === 'needs_attention' ? 'Revisar pedido' : 'Sincronizando pedido'}</small></span>
+        <strong>{money(order.totalCents)}</strong></div>)}
+    </div>}
+  </div>;
 }
 /** First load (`report` null) shows LoadingState in place; `refreshing` keeps the previous report with a quiet indicator. */
 export function Sales({ report, period, setPeriod, open, local, merchant, refreshing }) {

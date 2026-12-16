@@ -32,6 +32,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class LocalPolicy:
+    allow_public_stores = False
     allowed = {LOCAL_URL}
 
     def store(self, value):

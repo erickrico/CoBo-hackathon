@@ -33,6 +33,8 @@ export function createMerchantApi({ fetcher = (...args) => fetch(...args) } = {}
     return data;
   }
   const rpc = (name, payload = {}, options, mutation = false) => request(`/api/merchant/rpc/${name}`, { payload }, options, mutation);
+  const storeRead = (name, { storeId, ...options } = {}) => rpc(name,
+    { multiStore: true, ...(storeId ? { storeId } : {}) }, options, name.endsWith('-refresh'));
   const api = {
     googleSignInUrl: () => '/api/merchant/auth/oauth/google?returnTo=merchant',
     getSession: options => request('/api/merchant/auth/session', undefined, options),
@@ -42,10 +44,13 @@ export function createMerchantApi({ fetcher = (...args) => fetch(...args) } = {}
     getMerchant: options => rpc('merchant-me', {}, options),
     saveProfile: (profile, options) => rpc('merchant-profile-upsert', profile, options),
     updateSettings: (settings, options) => rpc('merchant-settings-update', settings, options),
-    getShopifyStatus: options => rpc('shopify-status', {}, options),
-    connectShopify: (shop, options) => rpc('shopify-connect', shop, options),
-    importShopify: options => rpc('shopify-refresh', {}, options, true),
+    getShopifyStatus: options => storeRead('shopify-status', options),
+    connectShopify: (shop, options) => rpc('shopify-connect', { shopDomain: shop.shopDomain, multiStore: true }, options, true),
+    importShopify: options => storeRead('shopify-refresh', options),
     disconnectShopify: options => rpc('shopify-disconnect', {}, options, true),
+    getWooCommerceStatus: options => storeRead('woocommerce-status', options),
+    connectWooCommerce: ({ storeUrl }, options) => rpc('woocommerce-connect', { storeUrl, multiStore: true }, options, true),
+    importWooCommerce: options => storeRead('woocommerce-refresh', options),
     listProducts: (query = {}, options) => rpc('products-list', query, options),
     saveProduct: (product, options) => rpc('products-upsert', product, options),
     archiveProduct: (product, options) => rpc('products-archive', product, options),

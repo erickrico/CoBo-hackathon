@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  businessName, createConnected,
+  businessName, checkoutOnly, createConnected,
   getSale, liveReport, loadCatalog, MAX_CENTS, money, pendingFor,
 } from './checkout.mjs';
-import { Catalog, Charge, Glyph, Header, Keypad, LoadingState, Nav, Receipt, Sales } from './views.jsx';
+import { Catalog, Charge, Glyph, Header, Keypad, LoadingState, Nav, Receipt, Sales, Welcome } from './views.jsx';
 import './styles.css';
 import { MerchantEntry } from './onboarding.jsx';
 
@@ -186,7 +186,7 @@ function Workspace({ space, page, id }) {
     : !model ? <LoadingState label="Abriendo tu caja…"/>
     : catalogPage ? <>
       {pending && <div className="notice"><strong>Cobro pendiente de revisión</strong><p>Retoma la solicitud original para consultar su resultado.</p><button className="secondary" disabled={busy || !online} onClick={() => submit(true)}>Retomar cobro original</button></div>}
-      {model.refreshing && <p className="notice" role="status">Actualizando Shopify… Puedes usar Cobro rápido mientras tanto.</p>}
+      {model.refreshing && <p className="notice" role="status">Actualizando catálogo… Puedes usar Cobro rápido mientras tanto.</p>}
       {changed && <div className="notice" role="alert">Cambió la disponibilidad del carrito.<button className="text-button" onClick={() => setCart({})}>Vaciar carrito</button></div>}
       <Catalog key={page} manage={() => open('inventario')} products={model.products} categories={model.categories} cart={cart} adjust={adjust} firstName={firstName} local={local} business={business} inventory={page === 'inventario'}/>
     </> : page === 'rapido' ? <Keypad local={local} submit={review} disabled={busy || !canCharge || Boolean(pending)}/>
@@ -202,7 +202,7 @@ function Workspace({ space, page, id }) {
         canSimulate={false}
         receipt={() => open('recibo/' + id)} finish={leaveCharge} refresh={() => setPaymentTick(n => n + 1)}
 />)
-    : <div className="content account"><div className="avatar">{firstName?.slice(0, 1) || 'C'}</div><h1>{business}</h1><p>Shopify · Pagos reales con Pey y CoDi. Máximo $30 MXN por cobro.</p>
+    : <div className="content account"><div className="avatar">{firstName?.slice(0, 1) || 'C'}</div><h1>{business}</h1><p>Shopify y WooCommerce · Pagos reales con Pey y CoDi. Máximo $30 MXN por cobro.</p>
       <h2>Usar como app</h2><p>En Safari, abre Compartir y elige “Agregar a inicio”. En Android, busca “Instalar aplicación” en el menú del navegador.</p>
       <a className="text-button" href="https://www.cobo.run/privacy">Aviso de privacidad</a>
       <button className="secondary" disabled={busy} onClick={() => go('')}>Salir de la caja</button></div>}
@@ -235,6 +235,7 @@ function App() {
   const page = Object.hasOwn(titles, screen) ? screen : 'caja';
   return <div className="device">{space === 'tienda'
     ? <Workspace key={space} space={space} page={page} id={id}/>
+    : checkoutOnly ? <Welcome account={() => go('tienda/caja')}/>
     : <MerchantEntry screen={space === 'merchant' ? screen : undefined} id={space === 'merchant' ? id : undefined}/>}</div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

@@ -418,3 +418,12 @@ body[data-cobo-website]{--canvas:#080808;--body:#c4c4cc;--caption:#b3b3ba;--acce
 [data-cobo-website] .watch-demo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border:1px solid #666;border-radius:28px;white-space:nowrap;color:#fff}
 [data-cobo-website] .watch-demo:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:600px){[data-cobo-website] .nav-inner{gap:12px}[data-cobo-website] nav{gap:8px;font-size:12px}[data-cobo-website] .watch-demo,[data-cobo-website] .explore{padding:10px 12px}[data-cobo-website] .site-header .wordmark{font-size:30px}}
+
+[data-cobo-website] .fee-partnership{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+[data-cobo-website] .fee-partnership img{display:block;width:64px;height:64px;object-fit:contain;border-radius:15px}
+[data-cobo-website] .fee-partnership span{font-size:32px;line-height:1;margin:0}
+@media(max-width:420px){[data-cobo-website] .fee-partnership{gap:9px}[data-cobo-website] .fee-partnership img{width:44px;height:44px;border-radius:10px}[data-cobo-website] .fee-partnership span{font-size:24px}}
+
+[data-cobo-website] .fee-number .fee-digit{transition:text-shadow 180ms ease}
+[data-cobo-website] .fee-counting .fee-number .fee-digit{text-shadow:0 0 14px #8ea4ff38}
+@media(prefers-reduced-motion:reduce){[data-cobo-website] .fee-number .fee-digit{transition:none}}

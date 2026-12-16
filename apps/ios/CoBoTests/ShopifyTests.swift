@@ -418,6 +418,26 @@ private final class ShopifyBrowser: WebAuthPresenting, @unchecked Sendable {
         XCTAssertEqual(lines.first?.external?.locationId, "l1")
     }
 
+    func testShopifyStoreLinksNormalizeToTheSameDomain() {
+        let domain = "9bdmvx-0p.myshopify.com"
+        for input in [domain, domain + "/", "https://\(domain)/", " \nHTTPS://9BDMVX-0P.MYSHOPIFY.COM/\u{00A0}",
+                      "https://\(domain)/products/taza?ref=mobile#color", "http://\(domain)"] {
+            XCTAssertEqual(ShopifyDomain.normalize(input), domain, input)
+        }
+    }
+
+    func testInvalidShopifyLinksNeverStartAuthorization() async {
+        StubURLProtocol.handle { _ in .http(500, "{}") }
+        let app = AppModel(setup: .live(shopifyLive()))
+        for input in ["", "myshopify.com", "https://example.com/shop.myshopify.com", "shop.myshopify.com.evil.test",
+                      "https://shop.myshopify.com@evil.test", "https://user@shop.myshopify.com", "a.b.myshopify.com",
+                      "https://shop.myshopify.com:8080", "ftp://shop.myshopify.com", "shop-.myshopify.com"] {
+            await app.connectShopify(domain: input, presenter: ShopifyBrowser())
+            XCTAssertNotNil(app.shopifyError, input)
+        }
+        XCTAssertTrue(StubURLProtocol.calls(to: "/shopify-connect/invoke").isEmpty)
+    }
+
     func testCallbackCannotMarkDisconnectedStoreConnected() async {
         StubURLProtocol.handle { call in
             switch call.path {
@@ -431,7 +451,7 @@ private final class ShopifyBrowser: WebAuthPresenting, @unchecked Sendable {
             }
         }
         let app = AppModel(setup: .live(shopifyLive()))
-        await app.connectShopify(domain: "bazar.myshopify.com", presenter: ShopifyBrowser())
+        await app.connectShopify(domain: " https://Bazar.myshopify.com/ ", presenter: ShopifyBrowser())
         XCTAssertEqual(app.shopify.state, "disconnected")
         XCTAssertFalse(app.shopify.canSell)
         XCTAssertEqual(StubURLProtocol.calls(to: "/shopify-refresh/invoke").count, 1)

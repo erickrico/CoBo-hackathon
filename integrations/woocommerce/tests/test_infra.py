@@ -16,6 +16,7 @@ def test_infrastructure_keeps_auth_boundaries_and_durable_ledgers():
     assert not any('webhook' in r or 'shopify' in r for r in routes)
     for resource in template.find_resources('AWS::Lambda::Function').values():
         env = resource['Properties']['Environment']['Variables']
+        assert env['ALLOW_PUBLIC_STORES'] == {'Ref': 'AllowPublicStores'}
         assert 'ALLOWED_STORE_URLS' in env and 'CONFIG_SECRET_ARN' in env
         assert 'consumer_secret' not in str(env)
     ledger = next(iter(template.find_resources('AWS::DynamoDB::Table').values()))

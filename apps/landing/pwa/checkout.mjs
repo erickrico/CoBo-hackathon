@@ -35,7 +35,9 @@ export function visitor() {
 }
 
 // The AWS entry serves the same files and the same checkout at its own origin.
-const gateway = globalThis.location?.hostname === 'www.cobo.run' ? 'https://02a6bh02k7.execute-api.us-east-2.amazonaws.com' : '';
+const checkoutOrigin = 'https://02a6bh02k7.execute-api.us-east-2.amazonaws.com';
+export const checkoutOnly = globalThis.location?.origin === checkoutOrigin;
+const gateway = globalThis.location?.hostname === 'www.cobo.run' ? checkoutOrigin : '';
 async function api(action, fields = {}) {
   const body = action === 'catalog' ? { action } : { action, visitor: visitor(), ...fields };
   const response = await fetch(gateway + '/api/checkout', {

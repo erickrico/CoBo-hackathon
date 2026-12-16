@@ -26,6 +26,11 @@ class CheckoutStack(Stack):
         kms = parameter("MerchantKeyArn")
         origin = parameter("ShopifyOrigin", pattern=r"https://[a-z0-9]+\.execute-api\.[\w-]+\.amazonaws\.com")
         bridge_key = parameter("BridgeKeyArn", True)
+        woo_origin = parameter("WooOrigin", pattern=r"https://[a-z0-9]+\.execute-api\.[\w-]+\.amazonaws\.com")
+        woo_key = parameter("WooBridgeKeyArn", True)
+        woo = {"WOOCOMMERCE_ENABLED": "true",
+               "CHECKOUT_WOO_SITE": parameter("WooStore", pattern=r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+"),
+               "CHECKOUT_WOO_VERSION": parameter("WooVersion", pattern=r"[1-9][0-9]*")}
         code = functions.CfnFunction.CodeProperty(s3_bucket=parameter("AssetBucket"), s3_key=parameter("AssetKey"))
         group = logs.LogGroup(self, "Logs", retention=logs.RetentionDays.ONE_WEEK)
 
@@ -41,14 +46,15 @@ class CheckoutStack(Stack):
 
         refresh = handler("Refresh", "refresh_handler",
             {"CONNECTOR_ENABLED": "true", "STORE_PROVIDER": "shopify", "CONNECTOR_ORIGIN": origin,
-             "REQUEST_KEY_ARN": bridge_key},
-            [iam.PolicyStatement(actions=["secretsmanager:GetSecretValue"], resources=[bridge_key])])
+             "REQUEST_KEY_ARN": bridge_key, **woo, "WOOCOMMERCE_ORIGIN": woo_origin,
+             "WOOCOMMERCE_REQUEST_KEY_ARN": woo_key},
+            [iam.PolicyStatement(actions=["secretsmanager:GetSecretValue"], resources=[bridge_key, woo_key])])
         ledger = self.format_arn(service="dynamodb", resource="table", resource_name=table)
         fn = handler("Checkout", "handler",
             {"CHECKOUT_CONNECTION": connection, "CHECKOUT_SHOP_VERSION": shop_version, "TABLE_NAME": table,
              "PAYMENT_MODE": "unconfigured", "LEDGER_MODE": "live", "MERCHANT_PEY_MODE": "charge",
              "PEY_ENVIRONMENT": "production", "MERCHANT_PEY_KMS_KEY": kms, "SHOPIFY_ENABLED": "true",
-             "REFRESH_FUNCTION": refresh.ref}, [
+             "REFRESH_FUNCTION": refresh.ref, **woo}, [
             iam.PolicyStatement(actions=["lambda:InvokeFunction"], resources=[refresh.attr_arn]),
             iam.PolicyStatement(actions=["kms:Decrypt"], resources=[kms], conditions={"StringEquals": {
                 "kms:EncryptionContext:owner": account_id, "kms:EncryptionContext:connection": connection,
@@ -63,8 +69,8 @@ class CheckoutStack(Stack):
                         ["PEY#production#" + kind + "#*" for kind in ("QR", "POLL", "TRANSACTION")]},
                     "Null": {"dynamodb:LeadingKeys": "false"}})])
         fn.cfn_options.metadata = {"com.aws.cloudformation.Context": {
-            "why": "Ship a single-store mobile checkout independently of the authenticated merchant API.",
-            "must": ["Bind Shopify and Pey server-side", "Never accept a destination or exceed 3000 MXN centavos",
+            "why": "Ship a merchant-pinned mobile checkout independently of the authenticated merchant API.",
+            "must": ["Bind Shopify, WooCommerce and Pey server-side", "Never accept a destination or exceed 3000 MXN centavos",
                      "Do not log request bodies, buyer QR codes or credentials"]}}
         api = http.CfnApi(self, "Gateway", name=self.stack_name, protocol_type="HTTP",
             cors_configuration=http.CfnApi.CorsProperty(allow_methods=["POST"], allow_headers=["content-type"],

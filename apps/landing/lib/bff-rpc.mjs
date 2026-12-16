@@ -10,6 +10,9 @@ import {
   applicationApiUrl,
 } from './bff-http.mjs';
 import { withSessionRefresh } from './session.mjs';
+import { normalizeWooStore, wooWebAuthorization } from './woo-store.mjs';
+
+const wooFunctions = new Set(['woocommerce-status', 'woocommerce-connect', 'woocommerce-refresh']);
 
 export const RPC_ALLOWLIST = new Set([
   'merchant-me',
@@ -57,11 +60,12 @@ function sanitizePayload(rawPayload) {
   return clean;
 }
 
-export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher = fetch, nowMs, cookieNames, applicationBaseUrl = process.env.COBO_APPLICATION_BASE_URL } = {}) {
+export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher = fetch, nowMs, cookieNames, merchantWeb = false, applicationBaseUrl = process.env.COBO_APPLICATION_BASE_URL } = {}) {
   if (!checkSameOriginPost(request)) {
     return coboError(403, 'FORBIDDEN', 'Cross-origin request rejected');
   }
-  if (typeof functionName !== 'string' || !RPC_ALLOWLIST.has(functionName)) {
+  const woo = merchantWeb && wooFunctions.has(functionName);
+  if (typeof functionName !== 'string' || (!RPC_ALLOWLIST.has(functionName) && !woo)) {
     return coboError(404, 'NOT_FOUND', 'Unknown RPC function');
   }
   const key = getAnonKey(anonKey);
@@ -91,6 +95,32 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
   }
 
   const cleanPayload = sanitizePayload(rawPayload);
+  if (merchantWeb && (woo || /^shopify-(connect|refresh|status)$/.test(functionName))) {
+    const connect = functionName.endsWith('-connect');
+    const addressField = woo ? 'storeUrl' : 'shopDomain';
+    const allowed = new Set(['multiStore', ...(connect ? [addressField] : ['storeId'])]);
+    if (Object.keys(cleanPayload).some(key => !allowed.has(key)) ||
+        (Object.hasOwn(cleanPayload, 'multiStore') && cleanPayload.multiStore !== true) ||
+        (Object.hasOwn(cleanPayload, 'storeId') && (typeof cleanPayload.storeId !== 'string' ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(cleanPayload.storeId)))) {
+      return coboError(400, 'INVALID_REQUEST', 'Invalid store selection');
+    }
+    if (connect && !woo && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com$/.test(cleanPayload.shopDomain)) {
+      return coboError(400, 'INVALID_REQUEST', 'Invalid Shopify store');
+    }
+  }
+  if (woo) {
+    if (!applicationBaseUrl || new URL(applicationUrl).host === new URL(resolvedApiUrl).host) {
+      return coboError(503, 'WOOCOMMERCE_UNCONFIGURED', 'WooCommerce is unavailable');
+    }
+    if (functionName === 'woocommerce-connect') {
+      const storeUrl = normalizeWooStore(cleanPayload.storeUrl);
+      if (!storeUrl) {
+        return coboError(400, 'WOOCOMMERCE_INVALID_URL', 'Expected a public HTTPS store');
+      }
+      cleanPayload.storeUrl = storeUrl;
+    }
+  }
   if (['userId', 'user_id', 'merchantId', 'merchant_id', 'tenantId'].some(k => Object.hasOwn(cleanPayload, k))) {
     return coboError(400, 'INVALID_REQUEST', 'Merchant identity is determined by the session');
   }
@@ -133,6 +163,10 @@ export async function proxyRpc(request, { functionName, anonKey, apiUrl, fetcher
         if (response.status === 200) {
           if (data === null) {
             return coboError(502, 'TRANSPORT_ERROR', 'Invalid upstream response', { retryable: true });
+          }
+          if (functionName === 'woocommerce-connect') {
+            const auth = wooWebAuthorization(data, cleanPayload.storeUrl);
+            return auth ? jsonResponse(auth, 200) : coboError(502, 'WOOCOMMERCE_INVALID_AUTH', 'Invalid authorization link');
           }
           return jsonResponse(data, 200);
         }

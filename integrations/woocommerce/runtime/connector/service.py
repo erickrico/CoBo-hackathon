@@ -22,7 +22,7 @@ class Service:
         self.enqueue, self.now = enqueue, now
 
     def configured(self):
-        return all(self.config.get(k) for k in ('bridge_secret', 'callback_secret', 'public_url', 'return_url', 'callback_url')) and bool(self.provider.policy.allowed)
+        return all(self.config.get(k) for k in ('bridge_secret', 'callback_secret', 'public_url', 'return_url', 'callback_url')) and (self.provider.policy.allow_public_stores or bool(self.provider.policy.allowed))
 
     def connection(self, merchant):
         return self.store.get('connection#' + identifier(merchant))

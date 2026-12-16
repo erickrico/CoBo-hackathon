@@ -121,6 +121,7 @@ def refresh_sale(user, row, api_key):
     ident = row["sk"]
     cursor = None
     stamp = now()
+    checked_version = row["version"]
     empty_complete = False
     final_check = row.get("qr") and sale["status"] == "awaiting_payment"
     if final_check or row.get("watchUntil", "") > stamp and (row.get("qr") or sale["status"] == "creation_unknown"):
@@ -139,6 +140,11 @@ def refresh_sale(user, row, api_key):
         if sale["status"] == "awaiting_payment":
             sale.update(status="expired", updatedAt=stamp)
         sale["charge"]["status"] = "expired"
+    if sale["status"] in ("expired", "cancelled") and row.get("qr") and previous == checked_version:
+        if empty_complete and sale["charge"].get("status") == "expired":
+            row["unpaidCheckedAt"] = stamp
+        else:
+            row.pop("unpaidCheckedAt", None)
     if cursor:
         row["pollCursor"] = cursor
     else:

@@ -29,5 +29,5 @@ export function merchantRpc(request, functionName) {
   const deps = merchantDependencies(request);
   // Auth cannot substitute for an unconfigured application API.
   if (!deps.applicationBaseUrl) return coboError(503, 'UNAVAILABLE', 'Merchant application is not configured');
-  return proxyRpc(request, { ...deps, functionName });
+  return proxyRpc(request, { ...deps, functionName, merchantWeb: true });
 }

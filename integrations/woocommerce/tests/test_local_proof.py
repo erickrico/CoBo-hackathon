@@ -1,6 +1,18 @@
 import pytest
 
-from local_proof import LOCAL_URL, LocalTransport, check_stock
+from connector.service import Service
+from connector.store import MemoryStore
+from connector.woocommerce import WooCommerce
+from local_proof import LOCAL_URL, LocalPolicy, LocalTransport, check_stock
+
+
+def test_local_store_is_configured_for_its_single_fixture():
+    policy = LocalPolicy()
+    config = dict(bridge_secret="local", callback_secret="local", public_url=LOCAL_URL,
+                  return_url=LOCAL_URL, callback_url=LOCAL_URL)
+    service = Service(MemoryStore(), WooCommerce(LocalTransport({}), policy), None, config)
+    assert service.public_connection("local-proof")["configured"] is True
+    assert not policy.allow_public_stores and policy.allowed == {LOCAL_URL}
 
 
 def test_preflight_transport_cannot_create_orders():

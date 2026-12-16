@@ -158,6 +158,7 @@ def settle(record, binding, verdict, proof):
                 return transact([binding_check, finish(record, "processed")])
             if previous["disposition"] != "pending":
                 return False
+    late = sale["status"] in ("expired", "cancelled")
     old_version = row["version"]
     timestamp = now()
     paid = False
@@ -183,18 +184,19 @@ def settle(record, binding, verdict, proof):
         row["stockAppliedAt"] = timestamp
     row["version"] = uid()
     sale["updatedAt"] = timestamp
-    operations = [binding_check, finish(record, "processed"), {"Put": {"TableName": table().name, "Item": av(row),
-                  "ConditionExpression": "version=:v", "ExpressionAttributeValues": av({":v": old_version})}}]
+    operations = [binding_check, finish(record, "processed")]
     if proof:
         payment_record = {**(previous or {}), **tx_key, **proof, "saleId": sale["id"], "user": user, "qr": row["qr"],
                           "disposition": "applied" if paid else issue}
         payment_record.setdefault("sourceId", str(uuid5(NAMESPACE_URL, tx_key["pk"])))
         if paid:
-            operations.extend(commerce_sales.intent(user, sale, payment_record["sourceId"]))
+            operations.extend(commerce_sales.settlement_intent(user, sale, payment_record["sourceId"], late))
         write = put_new(payment_record)
         if previous:
             write["Put"].update(ConditionExpression="disposition=:pending", ExpressionAttributeValues=av({":pending": "pending"}))
         operations.append(write)
+    operations.append({"Put": {"TableName": table().name, "Item": av(row),
+                               "ConditionExpression": "version=:v", "ExpressionAttributeValues": av({":v": old_version})}})
     kind = "payment_received" if paid else "duplicate_payment" if issue == "duplicate_payment" else "payment_needs_review"
     outbox = key(user, "OUTBOX#" + kind + "#" + (sale["id"] if issue == "recipient_mismatch" else event["transactionId"]))
     if issue != "recipient_mismatch" or not get_record(outbox):

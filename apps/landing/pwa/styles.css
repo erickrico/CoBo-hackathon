@@ -211,6 +211,11 @@ small, .muted { color: var(--muted); }
   border-radius: 24px; color: #fff; border: 1px solid rgb(var(--tint) / .35);
   background: linear-gradient(135deg, rgb(var(--tint) / .16), #141414) #141414; }
 .store-card img { width: 132px; height: 38px; object-fit: contain; object-position: left; }
+.store-card.woocommerce { --tint: 135 62 255; }
+.store-card.woocommerce img { width: 108px; }
+.store-details { overflow-wrap: anywhere; display: grid; gap: 6px; padding: 16px; border-radius: 18px; background: var(--field-fill); }
+.store-details small { font-size: .875rem; line-height: 1.35; }
+.store-options .store-unavailable { margin-top: -8px; color: var(--muted); }
 .store-arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(var(--tint) / .2); color: #ffffffe6; }
 .store-card:active:enabled { filter: brightness(1.15); }
 .store-skip { display: grid; gap: 4px; justify-items: center; text-align: center; }
@@ -499,3 +504,15 @@ a.primary, a.secondary { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .tabs, .tabs .tab-label, .tabs .quick-circle { transition: none; }
 }
+
+.store-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 72px; padding: 15px 18px; background: var(--field-fill); color: inherit; border: 0; border-radius: 18px; text-align: left; }
+.store-row > span:first-child { min-width: 0; display: grid; gap: 5px; overflow-wrap: anywhere; }
+.store-row > span:last-child { font-size: 1.5rem; }
+.store-row small, .store-origin, .order-breakdown small { display: block; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.store-options h2, .order-breakdown h3 { font-size: 1.0625rem; font-weight: 500; margin: 10px 0 0; letter-spacing: -.03em; }
+.store-origin { margin-top: 4px; }
+.order-breakdown { display: grid; gap: 12px; margin: 14px 0; text-align: left; }
+.order-breakdown > div { display: flex; justify-content: space-between; gap: 12px; }
+.order-breakdown > div > span { overflow-wrap: anywhere; }
+.order-breakdown > div > strong { white-space: nowrap; }
+.order-breakdown > p { color: var(--muted); font-size: .875rem; margin: 0; }

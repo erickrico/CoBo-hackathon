@@ -35,7 +35,16 @@ def test_checkout_is_separate_and_scoped():
                     "kms:EncryptionContext:purpose": "cobo-merchant-pey",
                     "kms:EncryptionContext:table": {"Ref": "ApplicationTable"}}
             if actions == "secretsmanager:GetSecretValue":
-                assert name.startswith("RefreshRole") and statement["Resource"] == {"Ref": "BridgeKeyArn"}
+                assert name.startswith("RefreshRole")
+                assert statement["Resource"] == [{"Ref": "BridgeKeyArn"}, {"Ref": "WooBridgeKeyArn"}]
+    functions = template.find_resources("AWS::Lambda::Function")
+    public = functions["Checkout"]["Properties"]["Environment"]["Variables"]
+    private = functions["Refresh"]["Properties"]["Environment"]["Variables"]
+    assert not any("REQUEST_KEY" in key or "ORIGIN" in key for key in public)
+    assert private["WOOCOMMERCE_REQUEST_KEY_ARN"] == {"Ref": "WooBridgeKeyArn"}
+    for env in (public, private):
+        assert env["CHECKOUT_WOO_SITE"] == {"Ref": "WooStore"}
+        assert env["CHECKOUT_WOO_VERSION"] == {"Ref": "WooVersion"}
     invoke, = template.find_resources("AWS::Lambda::Permission").values()
     assert invoke["Properties"]["FunctionName"] == {"Ref": "Checkout"}
     assert invoke["Properties"]["Principal"] == "apigateway.amazonaws.com"

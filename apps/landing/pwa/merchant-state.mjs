@@ -11,8 +11,23 @@ export function merchantErrorText(error) {
     PEY_UNAVAILABLE: 'La conexión con tu cuenta Pey todavía no está disponible.',
     VALIDATION_FAILED: 'Revisa los datos e intenta de nuevo.',
     BANK_ACCOUNT_LOCKED: 'Esta cuenta no se puede registrar de nuevo. Consulta su estado.',
+    COMMERCE_PROVIDER_ALREADY_BOUND: 'Este negocio ya tiene otra tienda vinculada. Revisa la conexión en Ajustes.',
+    WOOCOMMERCE_STORE_ALREADY_BOUND: 'Esta tienda ya está vinculada. Revisa la cuenta con la que entraste.',
+    WOOCOMMERCE_CART_UNSUPPORTED: 'Separa los artículos manuales de los productos de WooCommerce y quita la propina.',
+    MULTISTORE_CART_UNSUPPORTED: 'Combina productos de tiendas conectadas sin propina ni artículos manuales.',
+    STOCK_CHANGED: 'Las existencias cambiaron. Actualiza la tienda antes de cobrar.',
+    PRICE_CHANGED: 'El precio cambió. Actualiza la tienda antes de cobrar.',
+    WOOCOMMERCE_UNCONFIGURED: 'WooCommerce no está disponible en este momento.',
+    WOOCOMMERCE_INVALID_URL: 'Pega la dirección HTTPS de la instalación de WooCommerce.',
+    WOOCOMMERCE_INVALID_AUTH: 'No pudimos verificar el enlace de autorización de WooCommerce.',
+    WOOCOMMERCE_UNAVAILABLE: 'No pudimos consultar WooCommerce. Revisa la dirección y el estado de tu tienda.',
+    PRODUCT_UNAVAILABLE: 'Actualiza el catálogo de tu tienda y revisa las existencias antes de cobrar.',
+    STORE_NOT_ALLOWED: 'Usa el dominio público de tu tienda con HTTPS.',
+    INVALID_STORE_URL: 'Revisa que la dirección de la tienda sea pública y use HTTPS.',
+    REST_BLOCKED: 'Revisa los permisos de la API REST de WooCommerce y la dirección de tu tienda.',
+    CURRENCY_NOT_MXN: 'La tienda debe usar pesos mexicanos (MXN).',
   };
-  const code = /^[A-Z][A-Z0-9_]{0,63}$/.test(error.code || '') ? error.code : '';
+  const code = typeof error.code === 'string' && /^[A-Z][A-Z0-9_]{0,63}$/i.test(error.code || '') ? error.code.toUpperCase() : '';
   const copy = known[code] || (error.ambiguous
     ? 'No pudimos confirmar el resultado de la solicitud. Consulta su estado antes de volver a intentarlo.'
     : code === 'TRANSPORT_ERROR' || error instanceof TypeError || error.name === 'TimeoutError'
@@ -36,13 +51,21 @@ export function checkedCharge(request, total) {
   if (request.kind === 'quick' && request.amountCents !== total) throw Error('El monto cambió.');
   if (request.kind === 'itemized' && (!request.items?.length || request.items.some(i => !i.productId || !Number.isSafeInteger(i.quantity) || i.quantity < 1))) throw Error('Revisa los productos.');
   if (!['quick', 'itemized'].includes(request.kind)) throw Error('Tipo de cobro inválido.');
-  return { ...request, idempotencyKey: crypto.randomUUID() };
+  return { ...request, ...(request.kind === 'itemized' ? { expectedTotalCents: total } : {}), idempotencyKey: crypto.randomUUID() };
 }
-export function importState(result) {
-  const shop = result?.shopify;
+// OAuth expects one store hostname. Never forward a pasted URL's path, query or fragment.
+export function normalizeShopifyDomain(input) {
+  const match = /^(?:https?:\/\/)?([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com)(?:[/?#][^\s\\]*)?$/i.exec(input.trim());
+  return match?.[1].toLowerCase() ?? null;
+}
+export function importState(result, provider = 'shopify', previousSync = null) {
+  const shop = result?.[provider];
   if (shop?.state === 'needs_attention' || shop?.errorCode) return 'error';
-  if (shop?.state === 'connected' && shop.verifiedBinding === true && shop.lastSyncedAt) return 'ready';
-  return 'waiting';
+  if (shop?.state !== 'connected' || shop.verifiedBinding !== true || shop.configured === false ||
+      (shop.commerce?.activeProvider && shop.commerce.activeProvider !== provider)) return 'waiting';
+  if (provider === 'woocommerce' && (!shop.storeUrl || shop.currency !== 'MXN')) return 'error';
+  const updated = Date.parse(shop.lastSyncedAt);
+  return Number.isFinite(updated) && (!previousSync || updated > Date.parse(previousSync)) ? 'ready' : 'waiting';
 }
 export const ownerKey = (owner, kind) => `cobo.merchant.${encodeURIComponent(owner)}.${kind}.v1`;
 export function readOwned(owner, kind) {
@@ -61,14 +84,42 @@ export function activationCopy(snapshot) {
   return 'Puedes preparar tu caja. Los cobros se habilitarán cuando tu cuenta esté activa y autorizada.';
 }
 
+function wooPhoto(external) {
+  try {
+    const image = new URL(external.photoUrl);
+    if (image.protocol === 'https:' && !image.username && !image.password && image.origin === new URL(external.storeUrl).origin) return image.href;
+  } catch { /* Missing or invalid photos use the product icon. */ }
+  return null;
+}
+
 export function catalogProducts(products) {
-  return products.filter(p => !p.hidden && !p.archived).map(p => ({ ...p,
-    photoUrl: p.external?.photoUrl || null,
-    title: p.external?.productTitle || p.name,
-    variant: p.external?.variantTitle || '',
-    // Group only the caller's returned records; never join products from a trial catalog.
-    group: p.external?.source === 'shopify' && p.external.productId ? `shopify:${p.external.shopDomain}:${p.external.productId}` : p.id,
-  }));
+  return products.filter(p => !p.hidden && !p.archived && !(p.external?.source === 'woocommerce' && p.external.eligible === false)).map(p => {
+    const ext = p.external;
+    const woo = ext?.source === 'woocommerce';
+    const store = woo ? ext.storeUrl : ext?.source === 'shopify' ? ext.shopDomain : null;
+    return { ...p,
+      storeLabel: store?.replace(/^https:\/\//, '') || '',
+      photoUrl: woo ? wooPhoto(ext) : ext?.photoUrl || null,
+      title: ext?.productTitle || p.name,
+      variant: ext?.variantTitle || '',
+      group: store && ext.productId ? `${ext.source}:${store}:${ext.productId}` : p.id,
+      ...(woo ? { trackStock: true, stockQuantity: ext.available === true ? p.stockQuantity ?? 0 : 0 } : {}),
+    };
+  });
+}
+
+export function storeBreakdown(items, cart) {
+  const parts = new Map();
+  for (const item of items) {
+    const ext = item.external;
+    const address = ext?.storeUrl || ext?.shopDomain;
+    if (!address || !cart[item.id]) continue;
+    const key = ext.source + ':' + address;
+    const part = parts.get(key) || { key, address: address.replace(/^https:\/\//, ''), totalCents: 0 };
+    part.totalCents += item.priceCents * cart[item.id];
+    parts.set(key, part);
+  }
+  return [...parts.values()];
 }
 
 export async function allPages(read, field, options) {
@@ -95,8 +146,10 @@ export async function submitOwnedCharge(api, owner, request, options = {}) {
     writeOwned(owner, 'pending', null);
     return result;
   } catch (e) {
-    // These client preflight errors are known to precede the write. They cannot resolve an earlier uncertain request.
-    if (!previous && ['PAYMENTS_UNAVAILABLE', 'INVALID_REQUEST'].includes(e.code) && !e.ambiguous) writeOwned(owner, 'pending', null);
+    // These checks precede the sale write. They cannot resolve an earlier uncertain request.
+    const beforeWrite = ['PAYMENTS_UNAVAILABLE', 'INVALID_REQUEST', 'MULTISTORE_CART_UNSUPPORTED',
+      'WOOCOMMERCE_CART_UNSUPPORTED', 'PRODUCT_UNAVAILABLE', 'PRICE_CHANGED', 'STOCK_CHANGED', 'PRODUCT_INELIGIBLE'];
+    if (!previous && beforeWrite.includes(e.code?.toUpperCase?.()) && !e.ambiguous) writeOwned(owner, 'pending', null);
     throw e;
   }
 }

@@ -57,7 +57,7 @@ def variant(provider, value):
     return identity, price if price_ok else 1, qty, external
 
 
-def apply(catalog, user, provider, event, connection):
+def apply(catalog, user, provider, event, connection, store_id=None):
     field = "shopDomain" if provider == "shopify" else "storeUrl"
     store = event[field]
     values = event.get("variants")
@@ -81,6 +81,8 @@ def apply(catalog, user, provider, event, connection):
         ident = existing.get(external_id) or str(uuid5(NAMESPACE_URL, "\n".join((user, provider, store, external_id))))
         if provider == "shopify":
             ext["locationId"] = connection["defaultLocation"]["id"]
+        if store_id:
+            ext["storeId"] = store_id
         ext.update({field: store, "connectionVersion": event["connectionVersion"], "catalogRevision": event["catalogRevision"],
                     "lastSyncedAt": connection.get("lastSyncedAt") or timestamp})
         name = ext["productTitle"]

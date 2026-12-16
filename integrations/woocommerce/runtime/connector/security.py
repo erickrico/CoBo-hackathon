@@ -59,14 +59,25 @@ def canonical_store(value):
 
 
 class DestinationPolicy:
-    def __init__(self, allowed_stores, resolver=socket.getaddrinfo):
+    def __init__(self, allowed_stores, resolver=socket.getaddrinfo, *, allow_public_stores=False):
         self.allowed = {canonical_store(s) for s in allowed_stores}
+        self.allow_public_stores = allow_public_stores
         self.resolver = resolver
 
     def store(self, value):
         value = canonical_store(value)
-        if value not in self.allowed:
+        if value in self.allowed:
+            return value
+        if not self.allow_public_stores:
             raise Fault('store_not_allowlisted', 400)
+        # Merchant-supplied stores need a DNS name; the resolver and transport
+        # independently enforce publicly routable addresses before each connection.
+        host = urlsplit(value).hostname
+        labels = host.split('.')
+        if (not re.fullmatch(r'[a-z][a-z0-9-]*', labels[-1])
+                or any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label) for label in labels)
+                or labels[-1] in ('local', 'localhost', 'internal', 'onion', 'test', 'invalid')):
+            raise Fault('invalid_store_url', 400)
         return value
 
     def address(self, url):
@@ -75,8 +86,13 @@ class DestinationPolicy:
             raise Fault('unsafe_destination', 400)
         try:
             addresses = {r[4][0] for r in self.resolver(p.hostname, 443, type=socket.SOCK_STREAM)}
-            if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):
+            if not addresses:
                 raise Fault('unsafe_destination', 400)
+            for value in addresses:
+                ip = ipaddress.ip_address(value)
+                if (not ip.is_global or ip.is_multicast or ip.is_reserved
+                        or isinstance(ip, ipaddress.IPv6Address) and (ip.ipv4_mapped or ip.sixtofour or ip.teredo)):
+                    raise Fault('unsafe_destination', 400)
         except (OSError, ValueError):
             raise Fault('unsafe_destination', 400) from None
         return sorted(addresses)[0]

@@ -182,15 +182,24 @@ def test_disconnect_refuses_pending_work_before_remote_call(deployment, monkeypa
     assert store.read(USER, record["sk"]) == record
 
 
-def test_reconnected_same_store_rejects_old_or_missing_attempt(deployment, monkeypatch):
-    calls, old = connected_fixture(deployment, monkeypatch, "shopify")
-    commerce.stop(USER, "shopify")
-    commerce.start(USER, "shopify", {"shopDomain": old["shopDomain"]})
+@pytest.mark.parametrize("provider", ["shopify", "woocommerce"])
+def test_same_store_reconnect_restores_catalog_only_after_fresh_authorization(deployment, monkeypatch, provider):
+    _, old = connected_fixture(deployment, monkeypatch, provider)
+    field = commerce.FIELDS[provider]
+    released = commerce.stop(USER, provider)
+    assert released["commerce"]["canSwitchProvider"] and released[provider]["productCount"] == 0
+    commerce.start(USER, provider, {field: old[field]})
+    assert not commerce.status(USER, provider)[provider]["verifiedBinding"]
     fresh = {**old, "eventId": str(uuid4()), "attemptId": store.read(USER, "COMMERCE")["attempt"]}
-    assert commerce.apply_event("shopify", fresh, "fresh")
+    assert fresh["attemptId"] != old["attemptId"]
+    assert commerce.apply_event(provider, fresh, "fresh")
+    restored = commerce.status(USER, provider)
+    assert restored["commerce"]["activeProvider"] == provider
+    assert restored[provider]["verifiedBinding"] and restored[provider][field] == old[field]
+    assert restored[provider]["productCount"] == 1
     for attempt in (old["attemptId"], None):
         stale = {**old, "eventId": str(uuid4()), "attemptId": attempt, "catalogRevision": 100}
-        assert not commerce.apply_event("shopify", stale, "stale")
+        assert not commerce.apply_event(provider, stale, "stale")
 
 
 def test_disconnect_fences_parallel_disconnect_and_catalog_callback(deployment, monkeypatch):
@@ -255,3 +264,62 @@ def test_local_and_quick_checkout_are_fenced_during_disconnect(deployment, monke
         return {}
     monkeypatch.setattr(store_connector, "request", remote)
     commerce.stop(USER, "shopify")
+
+
+def test_terminal_imported_sale_needs_verified_unpaid_qr_not_end_of_watch(deployment, monkeypatch):
+    from demo_payments import future
+    from common import ApiError
+    calls, _ = connected_fixture(deployment, monkeypatch, "shopify")
+    record = {**store.key(USER, "SALE#live#test"), "watchUntil": future(86400), "dueAt": future(60),
+              "sale": {"id": "test", "number": 9, "totalCents": 690, "status": "cancelled",
+                       "items": [{"external": {"source": "shopify"}}], "charge": {"status": "expired", "expiresAt": future(-600)}}}
+    for verified in (None, future(-660), future(-310)):
+        if verified:
+            record["unpaidCheckedAt"] = verified
+        store.table().put_item(Item=record)
+        blocker = commerce.status(USER, "shopify")["shopify"]["commerce"]["disconnectBlocker"]
+        with pytest.raises(ApiError) as exc:
+            commerce.stop(USER, "shopify")
+        assert exc.value.body["error"]["details"] == blocker
+        assert blocker["saleNumber"] == 9 and blocker["saleId"] == "test" and blocker["amountCents"] == 690
+        assert blocker["action"] == "wait_for_reconciliation"
+        assert not any(path == "/v1/disconnect" for path, _ in calls)
+    record["unpaidCheckedAt"] = now()
+    store.table().put_item(Item=record)
+    assert commerce.stop(USER, "shopify")["shopify"]["commerce"]["canSwitchProvider"]
+    assert store.read(USER, record["sk"]) == record
+
+
+def test_late_confirmed_store_sale_is_fenced_or_flagged_for_original_store(deployment, monkeypatch):
+    _, event = connected_fixture(deployment, monkeypatch, "shopify")
+    sale = {"id": "late", "number": 9, "paymentIssues": [], "totalCents": 690, "subtotalCents": 690,
+            "tipCents": 0, "demo": False, "paidAt": now(), "items": [{"productId": "a", "name": "A",
+            "unitPriceCents": 690, "quantity": 1, "external": {"source": "shopify", "shopDomain": event["shopDomain"],
+            "productId": "1", "connectionVersion": 1, "locationId": "L1"}}]}
+    before = commerce_sales.settlement_intent(USER, sale, "tx", True)
+    assert commerce.stop(USER, "shopify")["shopify"]["state"] == "disconnected"
+    assert not store.transact(before)
+    assert store.transact(commerce_sales.settlement_intent(USER, sale, "tx", True))
+    assert sale["paymentIssues"] == ["late_payment_store_review"]
+    assert not list(store.rows(USER, "STORE_SALE#"))
+
+def test_installed_client_reads_release_at_top_level_even_with_woo_disabled(deployment, monkeypatch):
+    connected_fixture(deployment, monkeypatch, "shopify")
+    def request(provider, operation, enabled):
+        monkeypatch.setenv("STORE_PROVIDER", provider)
+        monkeypatch.setenv("CONNECTOR_ENABLED", enabled)
+        result = commerce.merchant({"resource": "/functions/" + provider + "-" + operation + "/invoke",
+                                   "headers": {"Authorization": "Bearer " + deployment[0]},
+                                   "body": '{"payload":{}}'}, None)
+        assert result["statusCode"] == 200
+        payload = json.loads(result["body"])
+        assert payload["commerce"] == payload[provider]["commerce"]
+        return payload
+
+    assert request("shopify", "status", "true")["commerce"]["activeProvider"] == "shopify"
+    released = {"activeProvider": None, "canSwitchProvider": True, "disconnectBlockedReason": None}
+    assert request("shopify", "disconnect", "true")["commerce"] == released
+    for provider, enabled in (("shopify", "true"), ("woocommerce", "false")):
+        payload = request(provider, "status", enabled)
+        assert payload["commerce"] == released
+        assert payload[provider]["productCount"] == 0

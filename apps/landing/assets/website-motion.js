@@ -201,57 +201,44 @@ export function initWebsite(root) {
       node.replaceChildren(current);
       return { node, current };
     });
-    let displayed = Number(slider.value), target = displayed, busy = false, frame = 0, generation = 0;
-    let running = [];
+    let displayed = Number(slider.value), target = displayed, frame = 0, lastTime = 0, changedAt = 0;
     const values = sales => ['$' + format(sales), '−$' + money(Math.round(sales * 2.15) / 100), '−$' + money(Math.round(sales * 3.5) / 100)];
-    function paint(sales, direction = 0) {
-      const labels = values(sales);
-      slots.forEach(({ node, current }, index) => {
-        const old = current.textContent;
-        current.textContent = labels[index];
-        node.setAttribute('aria-label', labels[index]);
-        if (!direction || old === labels[index]) return;
-        const ghost = doc.createElement('span'); ghost.className = 'fee-digit fee-digit-out';
-        ghost.textContent = old; ghost.setAttribute('aria-hidden', 'true'); node.append(ghost);
-        const options = { duration: 150, easing: EASE };
-        running.push(current.animate([
-          { transform: `translateY(${direction * 65}%)`, opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 },
-        ], options), ghost.animate([
-          { transform: 'translateY(0)', opacity: 1 },
-          { transform: `translateY(${-direction * 65}%)`, opacity: 0 },
-        ], { ...options, fill: 'forwards' }));
+    function paint(sales) {
+      const labels = values(Math.round(sales));
+      slots.forEach(({ current }, index) => {
+        if (current.textContent !== labels[index]) current.textContent = labels[index];
       });
     }
-    function clearMotion() {
-      running.forEach(animation => animation.cancel()); running = [];
-      slots.forEach(({ node }) => node.querySelectorAll('.fee-digit-out').forEach(ghost => ghost.remove()));
-    }
-    function flush() {
+    function tick(now) {
       frame = 0;
-      if (dead || busy || target === displayed) return;
-      const direction = Math.sign(target - displayed), version = ++generation;
-      const motion = !reduced.matches && !doc.hidden && typeof slots[0].current.animate === 'function';
-      paint(target, motion ? direction : 0); displayed = target;
-      if (!running.length) return;
-      busy = true;
-      Promise.allSettled(running.map(animation => animation.finished)).then(() => {
-        if (dead || version !== generation) return;
-        clearMotion(); busy = false;
-        if (target !== displayed) frame = win.requestAnimationFrame(flush);
-      });
+      if (dead) return;
+      const dt = lastTime ? Math.min(now - lastTime, 64) : 16;
+      lastTime = now;
+      // One continuous counter follows the thumb, never queues or restarts rolls.
+      // Exponential pursuit stays smooth on reversals and across refresh rates.
+      displayed += (target - displayed) * (1 - Math.exp(-dt / 85));
+      if (Math.abs(target - displayed) < .5 || now - changedAt > 650) {
+        displayed = target; lastTime = 0;
+        calculator.classList.remove('fee-counting');
+      } else frame = win.requestAnimationFrame(tick);
+      paint(displayed);
     }
     function settleNumbers() {
-      generation++; win.cancelAnimationFrame(frame); frame = 0;
-      clearMotion(); busy = false; displayed = target; paint(target);
+      win.cancelAnimationFrame(frame); frame = 0; lastTime = 0;
+      displayed = target; paint(target);
+      calculator.classList.remove('fee-counting');
     }
     function update() {
-      const sales = Number(slider.value); target = sales;
-      slider.setAttribute('aria-valuetext', format(sales) + ' pesos al mes');
-      slider.style.setProperty('--fee-progress', ((sales - 1000) / 99000 * 100) + '%');
-      // Finish the current tiny transition, then render only the newest slider value.
-      // Restarting an animation on every pointer event makes the numbers flicker.
-      if (!busy && !frame) frame = win.requestAnimationFrame(flush);
+      target = Number(slider.value);
+      slider.setAttribute('aria-valuetext', format(target) + ' pesos al mes');
+      slider.style.setProperty('--fee-progress', ((target - 1000) / 99000 * 100) + '%');
+      values(target).forEach((label, index) => slots[index].node.setAttribute('aria-label', label));
+      if (reduced.matches || doc.hidden) { settleNumbers(); return; }
+      changedAt = win.performance.now();
+      if (target !== displayed) {
+        calculator.classList.add('fee-counting');
+        if (!frame) frame = win.requestAnimationFrame(tick);
+      }
     }
     slider.disabled = false;
     listen(slider, 'input', update);
